@@ -11,7 +11,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, LockKeyhole, UserRound } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
-import { CountryFlagIcon } from "@/components/beko-icons";
 import { AuthFieldIcon } from "@/components/auth-field-icon";
 import type { z } from "zod";
 
@@ -79,10 +78,7 @@ export default function LoginPage() {
                             <SelectTrigger className="h-11 w-24 shrink-0 rounded-lg border-0 border-r border-border bg-transparent px-1.5 focus:ring-0">
                               <SelectValue>
                                 {selectedCountry ? (
-                                  <span className="flex items-center gap-1.5">
-                                    <CountryFlagIcon code={selectedCountry.code} className="h-5 w-5" />
-                                    <span>+{selectedCountry.dialCode}</span>
-                                  </span>
+                                  <span>+{selectedCountry.dialCode}</span>
                                 ) : "+225"}
                               </SelectValue>
                             </SelectTrigger>
@@ -90,7 +86,6 @@ export default function LoginPage() {
                               {ELIGIBLE_COUNTRIES.map((country) => (
                                 <SelectItem key={country.code} value={country.code}>
                                   <span className="flex items-center gap-2">
-                                    <CountryFlagIcon code={country.code} />
                                     <span>{country.name}</span>
                                     <span className="ml-auto text-muted-foreground">+{country.dialCode}</span>
                                   </span>

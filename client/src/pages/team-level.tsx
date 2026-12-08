@@ -44,11 +44,6 @@ export default function TeamLevelPage() {
           <span className="beko-action-icon h-10 w-10" aria-hidden="true"><UsersRound size={19} /></span>
         </header>
         <main>
-          <section className="beko-hero">
-            <p className="beko-eyebrow">Détails du parrainage</p>
-            <h2>Les membres de<br />votre réseau.</h2>
-            <p>Consultez leur date d’inscription, leur statut et leurs investissements.</p>
-          </section>
           <div className="nbc-route-content beko-content">
             {!validLevel ? (
               <div className="beko-alert is-danger" role="alert">

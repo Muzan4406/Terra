@@ -17,6 +17,12 @@ When the user provides visual references for authentication, apply them to both 
 
 **How to apply:** Check `/login` and `/register` when implementing authentication changes, using the current NBC identity on both pages.
 
+Page headers across the site show only the page title. Remove introductory slogans and descriptions beneath the title; keep explanatory content needed inside forms and page sections.
+
+**Why:** The user repeatedly asked to remove unnecessary header messages and keep only each page name.
+
+**How to apply:** Before finishing a page update, inspect its top section and remove subtitle, eyebrow, or marketing copy that duplicates the page title.
+
 For app navigation, remove the five-button bottom navigation from all app pages. Keep the hamburger sidebar available throughout signed-in user and admin pages.
 
 **Why:** The user corrected the earlier dashboard-only interpretation and requested the sidebar throughout the app.

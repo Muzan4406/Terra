@@ -124,12 +124,6 @@ export default function MyProductsPage() {
         </header>
 
         <main>
-          <section className="beko-hero">
-            <p className="beko-eyebrow">Votre portefeuille NBC</p>
-            <h2>Suivez vos produits.</h2>
-            <p>Consultez vos produits et leurs gains bloqués. À l’échéance, utilisez le bouton de collecte pour ajouter les gains à votre solde disponible.</p>
-          </section>
-
           <div className="beko-content">
             {isLoading ? (
               <div className="grid gap-3" role="status" aria-label="Chargement des investissements">

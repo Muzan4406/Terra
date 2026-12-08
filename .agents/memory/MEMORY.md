@@ -1,4 +1,4 @@
-- [NBC identity and navigation](site-identity-removal.md) — use the supplied NBC logo and name, keep the sidebar on signed-in pages, and preserve evidence uploads.
+- [NBC identity and navigation](site-identity-removal.md) — keep NBC branding, title-only page headers, signed-in navigation, and evidence uploads.
 - [Unified account balance](separated-account-balances.md) — deposits, earnings, bonuses, purchases, and withdrawals all use one spendable balance.
 - [Conditions des achats existants](purchased-product-terms.md) — modifier ou retirer un produit du catalogue ne doit pas changer les achats déjà souscrits.
 - [Accès par plan fixe](fixed-plan-access.md) — chaque utilisateur doit avoir au moins un plan fixe actif pour accéder aux produits Bien-être et aux Activités.

@@ -176,11 +176,6 @@ export default function HistoryPage() {
           <span className="beko-brand">NBC</span>
         </header>
         <main>
-          <section className="beko-hero">
-            <p className="beko-eyebrow">Toutes vos opérations</p>
-            <h2>Vos finances, au même endroit.</h2>
-            <p>Dépôts, retraits et revenus enregistrés sur votre compte NBC.</p>
-          </section>
           <div className="beko-content">
             <section className="beko-tabs" role="tablist" aria-label="Filtrer par statut">
               {statusTabs.map((tab) => (

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { getTelegramUrl } from "@/lib/telegram-url";
 import { Link } from "wouter";
-import { ArrowDownToLine, ArrowUpFromLine, ArrowRight, CircleHelp, TrendingUp, WalletCards } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, ArrowRight, CircleHelp, TrendingUp } from "lucide-react";
 
 interface PlatformSettings {
   telegramGroup?: string | null;
@@ -57,23 +57,22 @@ export default function HomePage() {
         <header className="dashboard-header flex items-center justify-between">
           <div className="flex items-center gap-3">
             <BrandLogo className="h-11 w-11 rounded-xl object-contain" alt="" />
-            <div><p className="m-0 text-lg font-black tracking-[-.06em]">NBC</p><p className="m-0 text-xs text-muted-foreground">Votre espace financier</p></div>
+            <p className="m-0 text-lg font-black tracking-[-.06em]">NBC</p>
           </div>
           <Link href="/account" className="dashboard-profile" aria-label="Ouvrir mon compte">{user.fullName.slice(0,1).toUpperCase()}</Link>
         </header>
         <section className="dashboard-welcome">
-          <div><p className="dashboard-kicker">ESPACE CLIENT · XOF</p><h1>Bonjour, {user.fullName.split(" ")[0]}.</h1></div>
+          <h1>Bonjour, {user.fullName.split(" ")[0]}.</h1>
           <div className="dashboard-mark" aria-hidden="true"><span>BF</span><span>TG</span><span>BJ</span><span>CI</span></div>
         </section>
         <section className="dashboard-balance" aria-label="Résumé du compte">
-          <div className="flex items-start justify-between gap-3"><div><p className="dashboard-kicker">VOTRE SOLDE DISPONIBLE</p><h2>Un aperçu clair de vos fonds</h2></div><WalletCards className="h-7 w-7 opacity-70" /></div>
           <div className="dashboard-balance-grid">
             <div><span>Solde disponible</span><strong data-testid="text-account-balance">{formatNumber(user.balance)} <small>FCFA</small></strong></div>
           </div>
           <Link href="/account" className="dashboard-balance-link">Détails du compte <ArrowRight size={16}/></Link>
         </section>
         <section className="dashboard-section">
-          <div className="dashboard-section-title"><div><p className="dashboard-kicker">GESTION QUOTIDIENNE</p><h2>Que souhaitez-vous faire ?</h2></div></div>
+          <div className="dashboard-section-title"><h2>Actions</h2></div>
           <div className="dashboard-actions">
             <Link href="/deposit" className="dashboard-action"><span className="dashboard-action-icon"><ArrowDownToLine/></span><strong>Déposer</strong><small>Alimenter le compte</small></Link>
             <Link href="/withdraw" className="dashboard-action"><span className="dashboard-action-icon"><ArrowUpFromLine/></span><strong>Retirer</strong><small>Recevoir vos fonds</small></Link>

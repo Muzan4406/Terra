@@ -53,12 +53,6 @@ export default function CustomerServicePage() {
         </header>
 
         <main className="beko-content">
-          <section className="beko-hero beko-fade-in">
-            <p className="beko-eyebrow">Contact officiel</p>
-            <h2>Choisissez votre lien Telegram.</h2>
-            <p>Retrouvez les annonces de NBC ou contactez l’assistance dans Telegram. La messagerie intégrée à l’application n’est pas utilisée.</p>
-          </section>
-
           <section className="grid gap-3" aria-label="Liens Telegram">
             <div className="beko-section-heading">
               <h2>Nous contacter</h2>

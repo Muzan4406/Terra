@@ -96,12 +96,6 @@ export default function ChangePasswordPage() {
         </header>
 
         <main>
-          <section className="beko-hero beko-fade-in">
-            <p className="beko-eyebrow">Protection du compte</p>
-            <h2>Modifiez votre mot de passe.</h2>
-            <p>Confirmez votre mot de passe actuel, puis choisissez un nouveau mot de passe sécurisé.</p>
-          </section>
-
           <div className="beko-content">
             <section className="beko-panel p-4 sm:p-5">
 

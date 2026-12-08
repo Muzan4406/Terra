@@ -5,8 +5,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getCountryDialCode } from "@/components/country-select";
 import { useToast } from "@/hooks/use-toast";
 import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
   BadgeInfo,
   Check,
   ChevronRight,
@@ -121,6 +119,7 @@ export default function AccountPage() {
     <div className="beko-page">
       <div className="beko-shell">
         <main className="beko-content">
+          <h1 className="nbc-account-page-title">Mon compte</h1>
           <section className="nbc-account-identity">
             <span className="nbc-account-phone">{getCountryDialCode(user.country)} {user.phone}</span>
             <div className="nbc-account-code">
@@ -145,24 +144,6 @@ export default function AccountPage() {
                 <strong>{formatMoney(user.balance)} FCFA</strong>
               </div>
             </div>
-          </section>
-
-          <section className="beko-shortcuts" aria-label="Actions rapides">
-            <button type="button" className="beko-shortcut beko-shortcut--action" onClick={() => navigate("/deposit")} data-testid="button-deposit">
-              <span className="beko-shortcut-icon"><ArrowDownToLine size={21} /></span>
-              <span className="beko-shortcut-copy"><strong>Déposer</strong><small>Ajouter des fonds</small></span>
-              <ChevronRight className="beko-shortcut-arrow" size={20} />
-            </button>
-            <button type="button" className="beko-shortcut beko-shortcut--action" onClick={() => navigate("/withdraw")} data-testid="button-withdraw">
-              <span className="beko-shortcut-icon"><ArrowUpFromLine size={21} /></span>
-              <span className="beko-shortcut-copy"><strong>Retirer</strong><small>Demander un retrait</small></span>
-              <ChevronRight className="beko-shortcut-arrow" size={20} />
-            </button>
-            <button type="button" className="beko-shortcut beko-shortcut--wide" onClick={() => navigate("/history")} data-testid="button-invoice">
-              <span className="beko-shortcut-icon"><FileCheck2 size={21} /></span>
-              <span className="beko-shortcut-copy"><strong>Historique</strong><small>Voir mes opérations</small></span>
-              <ChevronRight className="beko-shortcut-arrow" size={20} />
-            </button>
           </section>
 
           <section className="beko-panel overflow-hidden p-2" aria-label="Actions du compte">

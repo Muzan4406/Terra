@@ -115,12 +115,6 @@ export default function WalletsPage() {
         </header>
 
         <main className="beko-content">
-          <section className="beko-hero beko-fade-in">
-            <p className="beko-eyebrow">Moyens de réception</p>
-            <h2>Vos retraits, en toute simplicité.</h2>
-            <p>Enregistrez vos comptes Mobile Money pour les retrouver lors de vos demandes de retrait.</p>
-          </section>
-
           <section className="grid gap-3" aria-label="Portefeuilles de retrait">
             <div className="beko-section-heading">
               <h2>Mes portefeuilles</h2>

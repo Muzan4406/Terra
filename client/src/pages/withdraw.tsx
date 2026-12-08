@@ -142,16 +142,10 @@ export default function WithdrawPage() {
         </header>
 
         <main>
-          <section className="beko-hero">
-            <p className="beko-eyebrow">Retrait vers votre portefeuille</p>
-            <h2>Recevez vos revenus.</h2>
-            <p>Choisissez votre moyen de réception et le montant à retirer.</p>
-          </section>
           <div className="beko-content">
             <section className="beko-withdraw-balance">
               <span>Solde disponible</span>
               <strong>{formatMoney(user.balance)} FCFA</strong>
-              <span>Utilisez votre solde pour effectuer un retrait.</span>
             </section>
 
             {!user.hasProduct && (

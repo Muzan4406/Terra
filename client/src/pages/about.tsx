@@ -20,8 +20,6 @@ export default function AboutPage() {
         <div className="p-4 space-y-4">
           <div className="text-center py-6">
             <BrandLogo className="mx-auto mb-4 h-24 w-24 rounded-2xl object-contain" alt="Logo NBC" />
-            <h2 className="text-xl font-semibold text-foreground">Votre espace financier</h2>
-            <p className="text-muted-foreground">Un espace pour consulter et gérer votre compte</p>
           </div>
 
 

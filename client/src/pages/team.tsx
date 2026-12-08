@@ -117,9 +117,7 @@ export default function TeamPage() {
       <main className="nbc-team-layout">
         <section className="nbc-team-hero">
           <div className="nbc-team-hero-copy">
-            <p className="nbc-team-eyebrow">NBC <span>•</span> VOTRE RÉSEAU</p>
-            <h1>Votre équipe.<br />Votre progression.</h1>
-            <p>Invitez des membres et suivez les résultats de votre réseau, niveau par niveau.</p>
+            <h1>Mon équipe</h1>
           </div>
           <div className="nbc-team-hero-mark" aria-hidden="true">
             <UsersRound />

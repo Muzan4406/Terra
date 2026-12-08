@@ -1,3 +1,11 @@
+.nbc-account-page-title {
+  margin: 0;
+  color: #202a43;
+  font-size: 1.6rem;
+  font-weight: 850;
+  letter-spacing: -.055em;
+}
+
 .nbc-account-identity {
   display: flex;
   align-items: center;
