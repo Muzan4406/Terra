@@ -72,29 +72,14 @@ export default function RegisterPage() {
 
   return (
     <div className="nbc-auth-page nbc-auth-page--register min-h-[100dvh]">
-      <div className="nbc-auth-intro">
-        <div className="nbc-auth-logo-frame isolate">
+      <div className="nbc-auth-card auth-form-panel">
+        <div className="nbc-auth-logo-frame isolate" aria-hidden="true">
           <BrandLogo className="h-full w-full object-contain mix-blend-multiply" />
         </div>
-        <p className="nbc-auth-kicker">NBC · communauté régionale</p>
-        <h1>Faites grandir<br />vos ambitions.</h1>
-        <p className="nbc-auth-lede">Ouvrez votre compte et commencez à piloter vos projets depuis un seul espace.</p>
-        <div className="nbc-signup-offer">
-          <span>BONUS DE BIENVENUE</span>
-          <strong>{signupBonus.toLocaleString("fr-FR")} <small>FCFA</small></strong>
-          <p>Crédité sur votre compte après inscription.</p>
-        </div>
-        <div className="nbc-auth-ornament" aria-hidden="true">
-          <i /><i /><i /><i /><i /><i />
-        </div>
-      </div>
-
-      <div className="nbc-auth-card auth-form-panel">
         <div className="nbc-auth-form-heading">
-          <span>PREMIÈRE ÉTAPE</span>
-          <h2>Créer un compte</h2>
-          <p>Vos informations restent protégées.</p>
+          <h1>Créer un compte</h1>
         </div>
+        <p className="nbc-auth-bonus">Bonus d’inscription <strong>{signupBonus.toLocaleString("fr-FR")} FCFA</strong></p>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <FormField

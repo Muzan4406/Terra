@@ -1806,14 +1806,18 @@
 }
 
 .nbc-team-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   min-height: 100dvh;
   padding: clamp(1rem, 3.5vw, 2.75rem);
+  overflow-x: hidden;
   color: #202a43;
   background:
     radial-gradient(ellipse at 88% 0%, rgba(35, 162, 199, .12), transparent 25rem),
     #f3f5f8;
 }
-.nbc-team-layout { display: grid; width: min(100%, 65rem); gap: 1.25rem; margin-inline: auto; }
+.nbc-team-layout { display: grid; width: min(100%, 65rem); min-width: 0; gap: 1.25rem; margin-inline: auto; }
 .nbc-team-hero {
   position: relative; display: flex; min-height: 15rem; align-items: center; justify-content: space-between;
   overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1.5rem;
@@ -1875,20 +1879,20 @@
 .nbc-team-error { display: grid; justify-items: start; gap: .5rem; padding: 1.2rem; border: 1px solid #f0c7c7; border-radius: 1rem; color: #872f36; background: #fff4f4; }
 .nbc-team-error span { color: #6d5557; font-size: .84rem; }
 .nbc-team-error button { color: #202a43; font-size: .82rem; font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 700px) {
-  .nbc-team-page { padding: .75rem; }
+@media (max-width: 900px) {
+  .nbc-team-page { padding: 4.25rem 1rem 1rem; }
   .nbc-team-layout { gap: .8rem; }
-  .nbc-team-hero { min-height: 13rem; padding: 1.4rem; border-radius: 1.1rem; }
-  .nbc-team-hero h1 { font-size: clamp(2.05rem, 10vw, 3rem); }
-  .nbc-team-hero-copy>p:last-child { max-width: 19rem; font-size: .83rem; }
+  .nbc-team-hero { min-height: 12rem; padding: 1.35rem; border-radius: 1rem; }
+  .nbc-team-hero h1 { font-size: clamp(2rem, 7vw, 3rem); }
+  .nbc-team-hero-copy>p:last-child { max-width: 25rem; font-size: .85rem; }
   .nbc-team-hero-mark { width: 3.5rem; height: 3.5rem; margin-right: .1rem; border-radius: 1rem; }
   .nbc-team-hero-mark svg { width: 1.7rem; height: 1.7rem; }
   .nbc-team-hero-mark span { width: 1.45rem; height: 1.45rem; right: -.35rem; bottom: -.35rem; font-size: .62rem; }
   .nbc-team-overview { gap: .6rem; }
   .nbc-team-metric { min-height: 8rem; grid-template-columns: 1fr; gap: .3rem; padding: .85rem; }
   .nbc-team-metric-icon { width: 2rem; height: 2rem; grid-row: auto; margin-bottom: .15rem; }
-  .nbc-team-metric-label { min-height: 2rem; font-size: .66rem; line-height: 1.3; }
-  .nbc-team-metric strong { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+  .nbc-team-metric-label { min-height: 2rem; font-size: .72rem; line-height: 1.3; }
+  .nbc-team-metric strong { font-size: clamp(1.15rem, 4vw, 1.5rem); }
   .nbc-team-metric small { font-size: .64rem; }
   .nbc-team-invite { padding: .9rem; }
   .nbc-team-link-row { align-items: stretch; flex-direction: column; }
@@ -1906,4 +1910,18 @@
   .nbc-team-level-stats dt { font-size: .56rem; }
   .nbc-team-level-stats dd { font-size: .64rem; }
 }
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .nbc-team-overview { grid-template-columns: 1fr; }
+  .nbc-team-hero { align-items: flex-start; }
+  .nbc-team-hero-mark { display: none; }
+  .nbc-team-hero h1 { font-size: clamp(1.9rem, 9vw, 2.65rem); }
+  .nbc-team-section-heading { align-items: flex-start; flex-direction: column; gap: .25rem; }
+  .nbc-team-level-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+.nbc-auth-page,.nbc-auth-page--register {
+  grid-template-columns: minmax(0,1fr) !important;
+  align-items: center !important;
+}
+.nbc-auth-page--register .nbc-auth-card { grid-column: auto; grid-row: auto; }
 @media (prefers-reduced-motion: reduce) { .nbc-team-skeleton { animation: none; } }

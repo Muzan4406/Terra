@@ -1112,58 +1112,24 @@ strong, b, label { font-weight: 750; }
   *,*::before,*::after { scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important; }
 }
 
-/* Authentication uses two distinct editorial layouts rather than a stacked logo-and-form card. */
-.nbc-auth-page {
-  display:grid !important; grid-template-columns:minmax(19rem,.9fr) minmax(25rem,1.1fr);
-  align-items:stretch; gap:0; width:100%; min-height:100dvh; margin:0; padding:0;
-  color:#202a43; background:#f4f2eb !important;
-}
-.nbc-auth-intro {
-  position:relative; display:flex; width:100% !important; max-width:none !important; min-height:100dvh;
-  flex-direction:column; justify-content:center; overflow:hidden; margin:0 !important;
-  padding:clamp(2rem,6vw,5rem) !important; border-radius:0; color:#f8f6ed;
-  background:radial-gradient(ellipse at 78% 67%,rgba(241,200,75,.25),transparent 16rem),linear-gradient(145deg,#1c2943,#263b5d 68%,#173d49);
-  text-align:left !important; box-shadow:none;
-}
-.nbc-auth-intro::after { display:none; }
-.nbc-auth-logo-frame { position:relative; z-index:1; width:4.7rem; height:4.7rem; margin-bottom:2.7rem; overflow:hidden; padding:.3rem; border-radius:1rem; background:#f6f3e9; }
-.nbc-auth-intro img { padding:.15rem; border-radius:.9rem; mix-blend-mode:normal !important; }
-.nbc-auth-kicker { position:relative; z-index:1; margin:0 0 1rem; color:#f3cf58; font-size:.68rem; font-weight:850; letter-spacing:.18em; text-transform:uppercase; }
-.nbc-auth-intro h1 { position:relative; z-index:1; max-width:34rem; margin:0; color:#fff; font-size:clamp(2.8rem,6vw,5.4rem); font-weight:850; letter-spacing:-.075em; line-height:.93; }
-.nbc-auth-intro > p { position:relative; z-index:1; max-width:25rem; margin:1.35rem 0 0; color:#d5deea !important; font-size:1rem; font-weight:550; line-height:1.6; }
-.nbc-auth-ornament { position:absolute; right:-4.5rem; bottom:7%; width:19rem; height:19rem; color:#f3cf58; transform:rotate(-19deg); }
-.nbc-auth-ornament i { position:absolute; left:50%; bottom:50%; width:4.2rem; height:8.3rem; border:1px solid currentColor; border-radius:90% 90% 45% 45%; transform-origin:50% 100%; opacity:.26; }
-.nbc-auth-ornament i:nth-child(1) { transform:translateX(-50%) rotate(-62deg); }
-.nbc-auth-ornament i:nth-child(2) { transform:translateX(-50%) rotate(-38deg); }
-.nbc-auth-ornament i:nth-child(3) { transform:translateX(-50%) rotate(-14deg); }
-.nbc-auth-ornament i:nth-child(4) { transform:translateX(-50%) rotate(14deg); }
-.nbc-auth-ornament i:nth-child(5) { transform:translateX(-50%) rotate(38deg); }
-.nbc-auth-ornament i:nth-child(6) { transform:translateX(-50%) rotate(62deg); }
-.nbc-auth-side-note { position:relative; z-index:1; margin:4rem 0 0; color:#d5deea; font-size:.75rem; font-weight:700; line-height:1.5; }
-.nbc-auth-card.auth-form-panel { align-self:center; width:min(calc(100% - 3rem),31rem) !important; max-width:31rem !important; margin:2rem auto !important; padding:clamp(1.5rem,4vw,2.6rem) !important; border:1px solid #e1dfd6; border-radius:1.35rem; background:#fffefa; box-shadow:0 22px 60px rgba(32,42,67,.1); }
-.nbc-auth-form-heading { margin-bottom:1.7rem; }
-.nbc-auth-form-heading>span { color:#798395; font-size:.65rem; font-weight:850; letter-spacing:.16em; }
-.nbc-auth-form-heading h2 { margin:.55rem 0 .25rem; font-size:1.8rem; font-weight:850; letter-spacing:-.055em; }
-.nbc-auth-form-heading p { margin:0; color:#687589; font-size:.86rem; font-weight:550; }
+/* Keep authentication direct: one brand mark, one useful title, and the form. */
+.nbc-auth-page { display:grid !important; place-items:center; width:100%; min-height:100dvh; padding:1.25rem; color:#202a43; background:#202a43 !important; }
+.nbc-auth-page--register { background:#edf1f6 !important; }
+.nbc-auth-card.auth-form-panel { width:min(100%,31rem) !important; max-width:31rem !important; margin:0 auto !important; padding:clamp(1.4rem,4vw,2.25rem) !important; border:1px solid #e0e5ed; border-top:4px solid #f3d34d; border-radius:1.1rem; background:#fff; box-shadow:0 20px 52px rgba(8,20,39,.2); }
+.nbc-auth-page--register .nbc-auth-card.auth-form-panel { width:min(100%,34rem) !important; max-width:34rem !important; border-top-color:#0c9fc2; }
+.nbc-auth-logo-frame { display:grid; width:3.5rem; height:3.5rem; place-items:center; margin:0 auto 1rem; overflow:hidden; padding:.2rem; border-radius:.8rem; background:#171d2a; }
+.nbc-auth-logo-frame img { display:block; width:100%; height:100%; object-fit:contain; }
+.nbc-auth-form-heading { margin:0 0 1.35rem; text-align:center; }
+.nbc-auth-form-heading h1 { margin:0; color:#202a43; font-size:1.65rem; font-weight:850; letter-spacing:-.05em; }
 .nbc-auth-card .space-y-5>:not([hidden])~:not([hidden]),.nbc-auth-card .space-y-4>:not([hidden])~:not([hidden]) { margin-top:1.1rem; }
 .nbc-auth-card p.text-sm.text-gray-600 { color:#29364c; font-weight:750; }
 .nbc-auth-card input { font-weight:600; }
-.nbc-auth-card button[type="submit"] { min-height:3.35rem; margin-top:.75rem; border-radius:.85rem; color:white; background:#202a43; box-shadow:0 8px 18px rgba(32,42,67,.17); font-weight:800; }
+.nbc-auth-card button[type="submit"] { min-height:3.25rem; margin-top:.65rem; border-radius:.8rem; color:white; background:#202a43; box-shadow:none; font-weight:800; }
 .nbc-auth-card button[type="submit"]:hover { background:#303b57; }
-.nbc-auth-switch { display:flex; align-items:center; justify-content:space-between; gap:.8rem; margin-top:1.6rem; padding-top:1.2rem; border-top:1px solid #e8e7df; color:#697688; font-size:.83rem; font-weight:650; }
+.nbc-auth-switch { display:flex; align-items:center; justify-content:space-between; gap:.8rem; margin-top:1.3rem; padding-top:1rem; border-top:1px solid #e8ebf0; color:#697688; font-size:.82rem; font-weight:650; }
 .nbc-auth-switch a { color:#202a43; font-weight:850; text-decoration:underline; text-underline-offset:3px; }
-.nbc-auth-page--register { grid-template-columns:minmax(25rem,1.1fr) minmax(19rem,.9fr); background:#f5f0e4 !important; }
-.nbc-auth-page--register .nbc-auth-intro { grid-column:2; grid-row:1; color:#202a43; background:#f4e4ba; }
-.nbc-auth-page--register .nbc-auth-card { grid-column:1; grid-row:1; }
-.nbc-auth-page--register .nbc-auth-intro h1 { max-width:29rem; color:#202a43; font-size:clamp(2.5rem,4.6vw,4.2rem); }
-.nbc-auth-page--register .nbc-auth-kicker { color:#715c34; }
-.nbc-auth-page--register .nbc-auth-intro>p { color:#5b594f !important; }
-.nbc-auth-page--register .nbc-auth-ornament { color:#b67d31; }
-.nbc-signup-offer { position:relative; z-index:1; width:min(100%,22rem); margin-top:2.3rem; padding:1.1rem 1.25rem; border:1px solid rgba(117,84,30,.2); border-radius:1rem; background:rgba(255,250,240,.66); }
-.nbc-signup-offer>span { display:block; color:#715c34; font-size:.62rem; font-weight:850; letter-spacing:.16em; }
-.nbc-signup-offer strong { display:block; margin-top:.35rem; font-size:2rem; font-weight:900; letter-spacing:-.06em; }
-.nbc-signup-offer strong small { font-size:.78rem; letter-spacing:.05em; }
-.nbc-signup-offer p { margin:.2rem 0 0; color:#69604e !important; font-size:.74rem; font-weight:600; }
+.nbc-auth-bonus { margin:-.45rem 0 1rem; padding:.65rem .8rem; border-radius:.65rem; color:#46566d; background:#f6f3e7; font-size:.78rem; text-align:center; }
+.nbc-auth-bonus strong { margin-left:.25rem; color:#202a43; font-weight:850; }
 .nbc-brand-logo { background:#171d2a; border-radius:18%; }
 
 .nbc-route-page { position:relative;isolation:isolate;background:hsl(var(--background)) !important; }
@@ -1265,18 +1231,8 @@ strong, b, label { font-weight: 750; }
 .nbc-admin-route--bonus-codes .nbc-admin-content>div { border-radius:1rem; }
 
 @media(max-width:767px) {
-  .nbc-auth-page,.nbc-auth-page--register { display:flex !important;width:100%;flex-direction:column;gap:0;padding:0; }
-  .nbc-auth-intro { min-height:17rem;padding:1.5rem 1.5rem 2rem !important;border-radius:0; }
-  .nbc-auth-logo-frame { width:3.6rem;height:3.6rem;margin-bottom:1.35rem; }
-  .nbc-auth-intro h1 { font-size:clamp(2.4rem,12vw,3.75rem); }
-  .nbc-auth-intro>p { max-width:23rem;margin-top:.8rem;font-size:.9rem; }
-  .nbc-auth-side-note { display:none; }
-  .nbc-auth-ornament { right:-6rem;bottom:-7rem;width:15rem;height:15rem;opacity:.8; }
-  .nbc-auth-card.auth-form-panel { width:min(calc(100% - 1.5rem),33rem) !important;margin:-.75rem auto 1rem !important;padding:1.45rem !important; }
-  .nbc-auth-page--register .nbc-auth-intro { order:0;min-height:19rem; }
-  .nbc-auth-page--register .nbc-auth-card { order:1; }
-  .nbc-signup-offer { width:min(75%,19rem);margin-top:1.1rem;padding:.8rem 1rem; }
-  .nbc-signup-offer strong { font-size:1.55rem; }
+  .nbc-auth-page,.nbc-auth-page--register { display:grid !important;width:100%;padding:1rem; }
+  .nbc-auth-card.auth-form-panel { width:min(100%,33rem) !important;margin:auto !important;padding:1.25rem !important; }
   .nbc-route-page--tasks .nbc-route-heading { margin:.75rem .75rem 0;padding:1.2rem; }
   .nbc-task-summary { margin:.75rem .75rem 0; }
   .nbc-route-page--tasks .nbc-route-content { grid-template-columns:1fr; }

@@ -53,24 +53,12 @@ export default function LoginPage() {
 
   return (
     <div className="nbc-auth-page nbc-auth-page--login min-h-[100dvh]">
-      <div className="nbc-auth-intro">
-        <div className="nbc-auth-logo-frame isolate">
+      <div className="nbc-auth-card auth-form-panel">
+        <div className="nbc-auth-logo-frame isolate" aria-hidden="true">
           <BrandLogo className="h-full w-full object-contain mix-blend-multiply" />
         </div>
-        <p className="nbc-auth-kicker">Services financiers · Afrique de l’Ouest</p>
-        <h1>Vos projets<br />commencent ici.</h1>
-        <p className="nbc-auth-lede">Retrouvez votre espace NBC et reprenez le fil de vos opérations.</p>
-        <div className="nbc-auth-ornament" aria-hidden="true">
-          <i /><i /><i /><i /><i /><i />
-        </div>
-        <p className="nbc-auth-side-note">Un espace simple pour gérer<br />votre argent au quotidien.</p>
-      </div>
-
-      <div className="nbc-auth-card auth-form-panel">
         <div className="nbc-auth-form-heading">
-          <span>BIENVENUE</span>
-          <h2>Connexion</h2>
-          <p>Accédez à votre compte sécurisé.</p>
+          <h1>Connexion</h1>
         </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
