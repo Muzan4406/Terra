@@ -1273,18 +1273,51 @@ export async function registerRoutes(
       });
     }
 
+    if (data.requestId) {
+      const existingRequest = await storage.getDeposit(data.requestId);
+      if (existingRequest) {
+        const matchesExistingRequest =
+          existingRequest.userId === userId &&
+          Boolean(existingRequest.ashtechReference) &&
+          existingRequest.amount === data.amount &&
+          existingRequest.country === countryCode &&
+          existingRequest.paymentMethod === data.paymentMethod &&
+          existingRequest.accountNumber === phone;
+        if (!matchesExistingRequest) {
+          return res.status(409).json({
+            message: "Cette demande de dépôt ne peut pas être réutilisée.",
+          });
+        }
+
+        return res.status(existingRequest.status === "pending" ? 202 : 200).json({
+          depositId: existingRequest.id,
+          status: existingRequest.status,
+          verificationPending:
+            existingRequest.status === "pending" &&
+            !existingRequest.ashtechTransactionId,
+          message: existingRequest.status === "approved"
+            ? "Le paiement est déjà confirmé."
+            : existingRequest.status === "rejected"
+              ? "Ce paiement n'a pas été confirmé."
+              : "Cette demande est déjà en cours. Ne relancez pas le paiement.",
+        });
+      }
+    }
+
     const pendingDeposits = await storage.getUserDeposits(userId);
     const openAutomaticDeposit = pendingDeposits.find(
       (deposit) => deposit.status === "pending" && deposit.ashtechReference,
     );
     if (openAutomaticDeposit) {
-      return res.status(409).json({
-        message: "Un dépôt automatique est déjà en attente. Vérifiez son statut avant d'en lancer un autre.",
+      return res.status(202).json({
         depositId: openAutomaticDeposit.id,
+        status: openAutomaticDeposit.status,
+        verificationPending: !openAutomaticDeposit.ashtechTransactionId,
+        message: "Un dépôt automatique est déjà en attente. Son statut sera vérifié sans lancer un nouveau paiement.",
       });
     }
 
-    const reference = randomUUID();
+    const reference = data.requestId || randomUUID();
     const deposit = await storage.createDeposit({
       id: reference,
       userId,

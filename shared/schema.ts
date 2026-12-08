@@ -400,6 +400,7 @@ export const loginSchema = z.object({
 export const depositSchema = z.object({
   amount: z.number().int().min(1, "Le montant doit être supérieur à 0")
     .max(2_147_483_647, "Le montant du dépôt est trop élevé"),
+  requestId: z.string().uuid("Identifiant de demande invalide").optional(),
   channelId: z.string().optional().default(""),
   accountName: z.string().min(2, "Nom du compte requis"),
   accountNumber: z.string().min(8, "Numéro de compte requis"),

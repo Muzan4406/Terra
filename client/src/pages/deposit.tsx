@@ -47,6 +47,24 @@ interface DepositStatus {
   verificationPending: boolean;
 }
 
+interface DepositMutationResponse {
+  depositId?: string;
+  redirectUrl?: string | null;
+  status?: "pending" | "approved" | "rejected";
+  verificationPending?: boolean;
+  otpRequired?: boolean;
+  message?: string;
+  ussdCode?: string | null;
+  waveUrl?: string | null;
+}
+
+function isUncertainPaymentRequestError(error: Error): boolean {
+  const statusCode = (error as Error & { statusCode?: number }).statusCode;
+  return error instanceof TypeError ||
+    /serveur met trop de temps/i.test(error.message) ||
+    (typeof statusCode === "number" && statusCode >= 500 && statusCode !== 503);
+}
+
 export default function DepositPage() {
   const { user, refetchUser } = useAuth();
   const [, navigate] = useLocation();
@@ -58,6 +76,7 @@ export default function DepositPage() {
   const [paymentMethod, setPaymentMethod] = useState<string>("");
   const [selectedChannelId, setSelectedChannelId] = useState<string>("");
   const [automaticDeposit, setAutomaticDeposit] = useState<AutomaticDepositState | null>(null);
+  const [statusPollingEnabled, setStatusPollingEnabled] = useState(false);
   const [otp, setOtp] = useState("");
   const notifiedStatus = useRef<string | null>(null);
 
@@ -97,41 +116,57 @@ export default function DepositPage() {
     refetch: refetchStatus,
   } = useQuery<DepositStatus>({
     queryKey: ["/api/deposits", automaticDeposit?.depositId, "status"],
-    enabled: Boolean(automaticDeposit?.depositId && !automaticDeposit.otpRequired),
+    enabled: Boolean(
+      automaticDeposit?.depositId &&
+      !automaticDeposit.otpRequired &&
+      statusPollingEnabled,
+    ),
     queryFn: async () => {
       const response = await fetchWithTimeout(`/api/deposits/${automaticDeposit!.depositId}/status`);
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || "Impossible de vérifier le statut.");
       return result;
     },
+    refetchOnWindowFocus: true,
+    staleTime: 0,
     refetchInterval: (query) => {
       const current = query.state.data as DepositStatus | undefined;
-      if (
-        current?.status === "approved" ||
-        current?.status === "rejected" ||
-        current?.verificationPending
-      ) return false;
-      return 5000;
+      return current?.status === "approved" || current?.status === "rejected"
+        ? false
+        : 5000;
     },
   });
 
   const depositMutation = useMutation({
-    mutationFn: async () => {
-      const res = await apiRequest("POST", "/api/deposits", {
-        amount: parseInt(amount) || 0,
-        channelId: selectedChannelId,
-        accountName: accountName.trim() || user?.fullName || "Client",
-        accountNumber,
-        country,
-        paymentMethod,
+    mutationFn: async (requestId?: string) => {
+      const response = await fetchWithTimeout("/api/deposits", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: parseInt(amount) || 0,
+          ...(requestId ? { requestId } : {}),
+          channelId: selectedChannelId,
+          accountName: accountName.trim() || user?.fullName || "Client",
+          accountNumber,
+          country,
+          paymentMethod,
+        }),
       });
-      if (!res.ok) {
-        const resData = await res.json();
-        throw new Error(resData.message);
+      const data = await response.json().catch(() => null) as DepositMutationResponse | null;
+      if (!response.ok) {
+        if (response.status === 409 && data?.depositId) {
+          return data;
+        }
+        const error = new Error(
+          typeof data?.message === "string" ? data.message : "Impossible de lancer le dépôt.",
+        ) as Error & { statusCode?: number };
+        error.statusCode = response.status;
+        throw error;
       }
-      return res.json();
+      return data ?? {};
     },
-    onSuccess: (data) => {
+    onSuccess: (data, requestId) => {
       if (data.redirectUrl) {
         window.open(data.redirectUrl, "_blank");
         toast({
@@ -143,22 +178,44 @@ export default function DepositPage() {
         return;
       }
 
-      if (data.depositId) {
+      const depositId = typeof data.depositId === "string"
+        ? data.depositId
+        : requestId;
+      if (depositId) {
         setAutomaticDeposit({
-          depositId: data.depositId,
+          depositId,
           otpRequired: Boolean(data.otpRequired),
-          message: data.message,
+          message: typeof data.message === "string"
+            ? data.message
+            : "Paiement lancé. Validez la demande sur votre téléphone; le site attend la confirmation.",
           ussdCode: data.ussdCode ?? null,
           waveUrl: data.waveUrl ?? null,
         });
+        setStatusPollingEnabled(!data.otpRequired);
         setOtp("");
-        toast({
-          title: data.otpRequired ? "Code de confirmation requis" : "Demande de paiement envoyée",
-          description: data.message || "Le statut sera vérifié automatiquement.",
-        });
+        if (data.otpRequired) {
+          toast({
+            title: "Code de confirmation requis",
+            description: typeof data.message === "string" ? data.message : "Saisissez le code reçu de votre opérateur.",
+          });
+        }
       }
     },
-    onError: (error: Error) => {
+    onError: (error: Error, requestId) => {
+      if (requestId && isUncertainPaymentRequestError(error)) {
+        setAutomaticDeposit((current) => current?.depositId === requestId
+          ? {
+              ...current,
+              message: "La demande a été lancée. Validez-la sur votre téléphone; le site attend la confirmation. Ne relancez pas le paiement.",
+            }
+          : current);
+        setStatusPollingEnabled(true);
+        return;
+      }
+      if (requestId) {
+        setAutomaticDeposit(null);
+        setStatusPollingEnabled(false);
+      }
       toast({
         title: "Erreur",
         description: error.message,
@@ -187,6 +244,7 @@ export default function DepositPage() {
         ussdCode: data.ussdCode ?? current.ussdCode,
         waveUrl: data.waveUrl ?? current.waveUrl,
       } : current);
+      setStatusPollingEnabled(!data.otpRequired);
       setOtp("");
       toast({
         title: data.status === "rejected"
@@ -199,6 +257,16 @@ export default function DepositPage() {
       });
     },
     onError: (error: Error) => {
+      if (isUncertainPaymentRequestError(error)) {
+        setAutomaticDeposit((current) => current ? {
+          ...current,
+          otpRequired: false,
+          message: "Le code a été transmis. Le site attend la confirmation de l'opérateur; ne renvoyez pas le paiement.",
+        } : current);
+        setStatusPollingEnabled(true);
+        setOtp("");
+        return;
+      }
       toast({ title: "Erreur", description: error.message, variant: "destructive" });
     },
   });
@@ -213,8 +281,9 @@ export default function DepositPage() {
       void refetchUser();
       toast({
         title: "Dépôt confirmé",
-        description: "Votre solde de dépôt a été crédité.",
+        description: "Votre paiement est confirmé. Redirection vers le tableau de bord…",
       });
+      window.setTimeout(() => navigate("/"), 1800);
     } else {
       toast({
         title: "Paiement non confirmé",
@@ -222,7 +291,7 @@ export default function DepositPage() {
         variant: "destructive",
       });
     }
-  }, [automaticDeposit, depositStatus, refetchUser, toast]);
+  }, [automaticDeposit, depositStatus, navigate, refetchUser, toast]);
 
   const handleSubmit = () => {
     const amountNum = parseInt(amount) || 0;
@@ -262,7 +331,19 @@ export default function DepositPage() {
       });
       return;
     }
-    depositMutation.mutate();
+    if (isAshtechMode) {
+      const requestId = crypto.randomUUID();
+      notifiedStatus.current = null;
+      setStatusPollingEnabled(false);
+      setAutomaticDeposit({
+        depositId: requestId,
+        otpRequired: false,
+        message: "Demande en cours d'envoi. Validez-la sur votre téléphone; ne relancez pas le paiement.",
+      });
+      depositMutation.mutate(requestId);
+    } else {
+      depositMutation.mutate();
+    }
   };
 
   if (!user) return null;
@@ -284,8 +365,13 @@ export default function DepositPage() {
           ? "Confirmation opérateur requise"
           : "Paiement en attente";
   const statusCopy = verificationPending
-    ? "Le résultat doit être vérifié par le support. Ne lancez pas un second paiement."
-    : automaticDeposit?.message ||
+    ? automaticDeposit?.message ||
+      "Nous attendons la confirmation de l'opérateur. Ne relancez pas le paiement."
+    : automaticStatus === "approved"
+      ? "Paiement confirmé. Redirection vers le tableau de bord…"
+      : automaticStatus === "rejected"
+        ? "Le paiement n'a pas été confirmé. Vous pouvez lancer une nouvelle demande."
+        : automaticDeposit?.message ||
       "Validez la demande sur votre téléphone. Votre solde de dépôt sera crédité après confirmation.";
 
   return (
@@ -311,8 +397,12 @@ export default function DepositPage() {
                 <div>
                   <h2>{statusHeading}</h2>
                   <p>{statusCopy}</p>
-                  {automaticStatus === "pending" && !verificationPending && !automaticDeposit.otpRequired && (
-                    <p className="deposit-live-note">Vérification automatique active · actualisation toutes les 5 secondes</p>
+                  {automaticStatus === "pending" && !automaticDeposit.otpRequired && (
+                    <p className="deposit-live-note">
+                      {statusPollingEnabled
+                        ? "Vérification automatique active · actualisation toutes les 5 secondes"
+                        : "Demande en cours d'envoi · ne relancez pas le paiement"}
+                    </p>
                   )}
                 </div>
               </div>
@@ -360,22 +450,22 @@ export default function DepositPage() {
                 </div>
               )}
 
-              {statusError && automaticStatus === "pending" && (
+              {statusError && automaticStatus === "pending" && depositStatus && (
                 <div className="deposit-options-message deposit-error-box" role="alert">
                   <AlertCircle size={16} aria-hidden="true" />
                   <span>La vérification est temporairement indisponible. Le paiement reste en attente; réessayez dans un instant.</span>
                 </div>
               )}
 
-              {statusError && automaticStatus === "pending" && (
+              {statusError && automaticStatus === "pending" && depositStatus && (
                 <button type="button" onClick={() => void refetchStatus()} className="deposit-status-action">
                   Réessayer la vérification
                 </button>
               )}
 
               {automaticStatus === "approved" && (
-                <button type="button" onClick={() => navigate("/account")} className="deposit-status-action primary">
-                  Retour au compte
+                <button type="button" onClick={() => navigate("/")} className="deposit-status-action primary">
+                  Retour au tableau de bord
                 </button>
               )}
               {automaticStatus === "rejected" && (
@@ -383,6 +473,7 @@ export default function DepositPage() {
                   type="button"
                   onClick={() => {
                     setAutomaticDeposit(null);
+                    setStatusPollingEnabled(false);
                     setOtp("");
                     setPaymentMethod("");
                     setSelectedChannelId("");
