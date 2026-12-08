@@ -100,7 +100,7 @@ export function AshtechCountrySettings() {
             </p>
             {!ready && (
               <p className="mt-1">
-                Configurez ASHTECH_API_KEY, ASHTECH_USER_ID et APP_PUBLIC_URL avant d'activer un pays. ASHTECH_USER_ID est l’identifiant du profil AshTech associé à la clé, pas l’identifiant d’un client Beko. Le secret webhook n’est nécessaire que si AshTech fournit des signatures pour votre compte.
+                Configurez ASHTECH_API_KEY, ASHTECH_USER_ID et APP_PUBLIC_URL avant d'activer un pays. ASHTECH_USER_ID est l’identifiant du profil AshTech associé à la clé, pas l’identifiant d’un client NBC. Le secret webhook n’est nécessaire que si AshTech fournit des signatures pour votre compte.
               </p>
             )}
           </div>

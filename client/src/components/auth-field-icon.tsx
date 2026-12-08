@@ -8,7 +8,7 @@ export function AuthFieldIcon({ icon: Icon }: AuthFieldIconProps) {
   return (
     <span
       aria-hidden="true"
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#dce8db] bg-white text-[#14553f] shadow-sm"
+      className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-border bg-card text-primary shadow-sm"
     >
       <Icon className="h-5 w-5" strokeWidth={2} />
     </span>

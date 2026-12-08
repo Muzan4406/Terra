@@ -5,9 +5,8 @@ import { TelegramChannelPopup } from "@/components/telegram-channel-popup";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { getTelegramUrl } from "@/lib/telegram-url";
-import refrigeratorImage from "@assets/Screenshot_20261003-112959.ChatGPT~2_1791093850642.jpg";
-import coffeeMachineImage from "@assets/Screenshot_20261003-113315.ChatGPT~2_1791093850375.jpg";
-import blenderImage from "@assets/Screenshot_20261003-113248.ChatGPT~2_1791122691899.jpg";
+import { Link } from "wouter";
+import { ArrowDownToLine, ArrowUpFromLine, ArrowRight, CircleHelp, Clock3, Gift, TrendingUp, UsersRound, WalletCards } from "lucide-react";
 
 interface PlatformSettings {
   telegramGroup?: string | null;
@@ -24,7 +23,7 @@ export default function HomePage() {
   useEffect(() => {
     if (!user) return;
     try {
-      setShowTelegramInvite(sessionStorage.getItem(`beko:telegram-invite:${user.id}`) !== "dismissed");
+       setShowTelegramInvite(sessionStorage.getItem(`beko:telegram-invite:${user.id}`) !== "dismissed");
     } catch {
       setShowTelegramInvite(true);
     }
@@ -36,7 +35,7 @@ export default function HomePage() {
     setShowTelegramInvite(false);
     if (!user) return;
     try {
-      sessionStorage.setItem(`beko:telegram-invite:${user.id}`, "dismissed");
+     sessionStorage.setItem(`beko:telegram-invite:${user.id}`, "dismissed");
     } catch {
       // The invitation can still be dismissed for this page view.
     }
@@ -46,95 +45,49 @@ export default function HomePage() {
 
   if (!user) {
     return (
-      <div className="fixed inset-0 flex h-[100dvh] items-center justify-center overflow-hidden bg-[#f3f2e9]">
+      <div className="fixed inset-0 flex h-[100dvh] items-center justify-center overflow-hidden bg-background">
         <Skeleton className="h-screen w-full max-w-md" />
       </div>
     );
   }
 
   return (
-    <div className="site-page fixed inset-0 h-[100dvh] w-full overflow-hidden bg-[#f3f2e9]">
-      <div className="home-shell mx-auto flex h-full max-w-md flex-col overflow-hidden">
-        <header className="home-header flex shrink-0 items-center px-5">
-          <div className="flex items-center gap-2.5">
-            <BrandLogo className="h-11 w-11 rounded-lg object-contain" alt="" />
-            <div>
-              <h1 className="text-sm font-bold uppercase tracking-[0.12em] text-primary">Beko</h1>
-              <p className="text-[11px] text-muted-foreground">Espace financier</p>
-            </div>
+    <div className="site-page dashboard-page min-h-[100dvh] w-full">
+      <main className="dashboard-layout mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-7 lg:px-10">
+        <header className="dashboard-header flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <BrandLogo className="h-11 w-11 rounded-xl object-contain" alt="" />
+            <div><p className="m-0 text-lg font-black tracking-[-.06em]">NBC</p><p className="m-0 text-xs text-muted-foreground">Votre espace financier</p></div>
           </div>
+          <Link href="/account" className="dashboard-profile" aria-label="Ouvrir mon compte">{user.fullName.slice(0,1).toUpperCase()}</Link>
         </header>
-
-        <main className="home-content min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(2rem+env(safe-area-inset-bottom))]">
-          <section className="home-welcome" aria-label="Bienvenue">
-            <h2 className="mt-0.5 text-[25px] font-bold leading-[1.15] tracking-[-0.045em] text-[#14553f]">
-              Bienvenue, {user.fullName.split(" ")[0]} !
-            </h2>
-            <p className="mt-1.5 text-sm text-[#687a70]">Suivez vos soldes et vos produits en toute simplicité.</p>
-          </section>
-
-          <section className="home-appliance-section" aria-labelledby="home-appliances-title">
-            <div className="home-appliance-heading">
-              <h2 id="home-appliances-title">Le confort de la maison</h2>
-              <span>Inspirations Beko</span>
-            </div>
-            <div className="home-appliance-grid">
-              <article className="home-appliance-card">
-                <img src={refrigeratorImage} alt="Réfrigérateur moderne dans une cuisine lumineuse" />
-                <div className="home-appliance-copy">
-                  <strong>Réfrigérateurs</strong>
-                  <span>Fraîcheur au quotidien</span>
-                </div>
-              </article>
-              <article className="home-appliance-card">
-                <img src={coffeeMachineImage} alt="Machine à café moderne posée sur un plan de cuisine" />
-                <div className="home-appliance-copy">
-                  <strong>Machines à café</strong>
-                  <span>Les petits plaisirs du matin</span>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section
-            aria-label="Résumé du compte"
-            className="home-account-summary relative isolate mt-5 overflow-hidden rounded-[1.35rem] p-5 text-white shadow-[0_12px_25px_rgba(17,65,49,0.16)]"
-          >
-            <div className="relative z-10">
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-[12px] font-semibold tracking-[0.025em] text-white/80">
-                  Soldes disponibles
-                </p>
-                <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] text-white/85">
-                  XOF
-                </span>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <div className="min-w-0 rounded-xl border border-white/20 bg-white/10 p-3">
-                  <p className="text-[11px] text-white/75">Solde dépôt</p>
-                  <p className="mt-1 truncate text-lg font-bold tabular-nums" data-testid="text-deposit-balance">
-                    {formatNumber(user.depositBalance)} F
-                  </p>
-                </div>
-                <div className="min-w-0 rounded-xl border border-white/20 bg-white/10 p-3">
-                  <p className="text-[11px] text-white/75">Solde retrait</p>
-                  <p className="mt-1 truncate text-lg font-bold tabular-nums" data-testid="text-withdrawal-balance">
-                    {formatNumber(user.withdrawalBalance)} F
-                  </p>
-                </div>
-              </div>
-
-            </div>
-          </section>
-          <article className="home-appliance-card home-appliance-card--featured" aria-label="Blender Beko">
-            <img src={blenderImage} alt="Blender posé dans une cuisine lumineuse avec des boissons préparées" />
-            <div className="home-appliance-copy">
-              <strong>Blenders et mixeurs</strong>
-              <span>Des recettes maison au quotidien</span>
-            </div>
-          </article>
-        </main>
-      </div>
+        <section className="dashboard-welcome">
+          <div><p className="dashboard-kicker">ESPACE CLIENT · XOF</p><h1>Bonjour, {user.fullName.split(" ")[0]}.</h1><p>Vos opérations et vos placements, réunis au même endroit.</p></div>
+          <div className="dashboard-mark" aria-hidden="true"><span>BF</span><span>TG</span><span>BJ</span><span>CI</span></div>
+        </section>
+        <section className="dashboard-balance" aria-label="Résumé du compte">
+          <div className="flex items-start justify-between gap-3"><div><p className="dashboard-kicker">VOTRE SOLDE DISPONIBLE</p><h2>Un aperçu clair de vos fonds</h2></div><WalletCards className="h-7 w-7 opacity-70" /></div>
+          <div className="dashboard-balance-grid">
+            <div><span>Solde dépôt</span><strong data-testid="text-deposit-balance">{formatNumber(user.depositBalance)} <small>FCFA</small></strong></div>
+            <div><span>Solde retrait</span><strong data-testid="text-withdrawal-balance">{formatNumber(user.withdrawalBalance)} <small>FCFA</small></strong></div>
+          </div>
+          <Link href="/account" className="dashboard-balance-link">Détails du compte <ArrowRight size={16}/></Link>
+        </section>
+        <section className="dashboard-section">
+          <div className="dashboard-section-title"><div><p className="dashboard-kicker">GESTION QUOTIDIENNE</p><h2>Que souhaitez-vous faire ?</h2></div></div>
+          <div className="dashboard-actions">
+            <Link href="/deposit" className="dashboard-action"><span className="dashboard-action-icon"><ArrowDownToLine/></span><strong>Déposer</strong><small>Alimenter le compte</small></Link>
+            <Link href="/withdraw" className="dashboard-action"><span className="dashboard-action-icon"><ArrowUpFromLine/></span><strong>Retirer</strong><small>Recevoir vos fonds</small></Link>
+            <Link href="/invest" className="dashboard-action"><span className="dashboard-action-icon"><TrendingUp/></span><strong>Investir</strong><small>Voir les plans fixes</small></Link>
+            <Link href="/tasks" className="dashboard-action"><span className="dashboard-action-icon"><Gift/></span><strong>Récompenses</strong><small>Suivre vos défis</small></Link>
+          </div>
+        </section>
+        <section className="dashboard-lower">
+          <Link href="/history" className="dashboard-feature-link"><span className="dashboard-feature-icon"><Clock3/></span><span><strong>Activité du compte</strong><small>Consulter les dépôts, retraits et revenus</small></span><ArrowRight className="ml-auto" size={17}/></Link>
+          <Link href="/team" className="dashboard-feature-link"><span className="dashboard-feature-icon feature-cyan"><UsersRound/></span><span><strong>Votre équipe</strong><small>Parrainage et commissions par niveau</small></span><ArrowRight className="ml-auto" size={17}/></Link>
+          <Link href="/about" className="dashboard-feature-link"><span className="dashboard-feature-icon feature-gold"><CircleHelp/></span><span><strong>À propos de NBC</strong><small>Services disponibles dans quatre pays</small></span><ArrowRight className="ml-auto" size={17}/></Link>
+        </section>
+      </main>
 
       <TelegramChannelPopup
         isOpen={showTelegramInvite && !!telegramChannelUrl}

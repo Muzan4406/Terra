@@ -52,16 +52,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
-      <div className="px-6 pt-6 pb-2 max-w-md mx-auto w-full text-center">
-        <div className="mx-auto mb-2 h-28 w-28 isolate bg-background">
+    <div className="nbc-auth-page nbc-auth-page--login min-h-screen bg-white flex flex-col">
+      <div className="nbc-auth-intro px-6 pt-6 pb-2 max-w-md mx-auto w-full text-center">
+        <div className="nbc-auth-logo-frame mx-auto mb-2 h-28 w-28 isolate">
           <BrandLogo className="h-full w-full object-contain mix-blend-multiply" />
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Connexion</h1>
         <p className="mt-2 text-sm text-gray-500">Accédez à votre espace personnel</p>
       </div>
 
-      <div className="auth-form-panel px-6 py-8 max-w-md mx-auto w-full">
+      <div className="nbc-auth-card auth-form-panel px-6 py-8 max-w-md mx-auto w-full">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
@@ -71,14 +71,14 @@ export default function LoginPage() {
                 <FormItem>
                   <p className="text-sm text-gray-600 mb-2">Numéro de téléphone</p>
                   <FormControl>
-                    <div className="flex min-w-0 items-center gap-1.5 rounded-2xl border border-[#dce8db] bg-[#f3f8f2] p-1.5 transition-colors focus-within:border-[#a8c9ad] focus-within:ring-2 focus-within:ring-[#dcebdd]">
+                    <div className="flex min-w-0 items-center gap-1.5 rounded-2xl border border-border bg-muted/70 p-1.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20">
                       <AuthFieldIcon icon={UserRound} />
                       <FormField
                         control={form.control}
                         name="country"
                         render={({ field: countryField }) => (
                           <Select value={countryField.value} onValueChange={countryField.onChange}>
-                            <SelectTrigger className="h-11 w-24 shrink-0 rounded-lg border-0 border-r border-[#dce8db] bg-transparent px-1.5 focus:ring-0">
+                            <SelectTrigger className="h-11 w-24 shrink-0 rounded-lg border-0 border-r border-border bg-transparent px-1.5 focus:ring-0">
                               <SelectValue>
                                 {selectedCountry ? (
                                   <span className="flex items-center gap-1.5">
@@ -126,7 +126,7 @@ export default function LoginPage() {
                 <FormItem>
                   <p className="text-sm text-gray-600 mb-2">Mot de passe du compte</p>
                   <FormControl>
-                    <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-[#dce8db] bg-[#f3f8f2] p-1.5 transition-colors focus-within:border-[#a8c9ad] focus-within:ring-2 focus-within:ring-[#dcebdd]">
+                    <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-border bg-muted/70 p-1.5 transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20">
                       <FormControl>
                         <Input
                           {...field}

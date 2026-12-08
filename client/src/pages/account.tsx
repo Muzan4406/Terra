@@ -100,7 +100,7 @@ export default function AccountPage() {
     {
       icon: BadgeInfo,
       customImage: aboutIcon,
-      title: "À propos de Beko",
+      title: "À propos de NBC",
       detail: "En savoir plus sur nos services",
       action: () => navigate("/about"),
     },
@@ -131,7 +131,7 @@ export default function AccountPage() {
     <div className="beko-page">
       <div className="beko-shell">
         <header className="beko-topbar">
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
           <h1>Mon compte</h1>
           <span className="beko-icon-button" aria-hidden="true"><WalletCards size={17} /></span>
         </header>
@@ -153,7 +153,7 @@ export default function AccountPage() {
             <div className="beko-balance-top">
               <div>
                 <p>Vos soldes disponibles</p>
-                <strong>Compte Beko</strong>
+                <strong>Compte NBC</strong>
               </div>
               <span className="beko-balance-mark"><WalletCards size={21} /></span>
             </div>
@@ -194,7 +194,7 @@ export default function AccountPage() {
                 key={item.title}
                 onClick={item.action}
                 className={`beko-action border-0 bg-transparent shadow-none ${index ? "border-t border-[#e3eee0]" : ""}`}
-                data-testid={`menu-${item.title === "Lier / gérer un portefeuille de retrait" ? "wallets" : item.title === "Service client" ? "support" : item.title === "Mes produits" ? "products" : item.title === "À propos de Beko" ? "about" : item.title === "Preuves de retrait" ? "withdrawal-proofs" : item.title === "Utiliser un code bonus" ? "exchange" : "password"}`}
+                data-testid={`menu-${item.title === "Lier / gérer un portefeuille de retrait" ? "wallets" : item.title === "Service client" ? "support" : item.title === "Mes produits" ? "products" : item.title === "À propos de NBC" ? "about" : item.title === "Preuves de retrait" ? "withdrawal-proofs" : item.title === "Utiliser un code bonus" ? "exchange" : "password"}`}
               >
                 {item.customImage ? (
                   <img

@@ -120,12 +120,12 @@ export default function MyProductsPage() {
             <ArrowLeft size={19} />
           </Link>
           <h1>Mes investissements</h1>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
         </header>
 
         <main>
           <section className="beko-hero">
-            <p className="beko-eyebrow">Votre portefeuille Beko</p>
+            <p className="beko-eyebrow">Votre portefeuille NBC</p>
             <h2>Suivez vos produits.</h2>
             <p>Consultez vos produits et leurs gains bloqués. À l’échéance, utilisez le bouton de collecte pour créditer les gains sur votre solde de retrait.</p>
           </section>

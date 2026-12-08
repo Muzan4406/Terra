@@ -65,7 +65,7 @@ export default function AdminUserTeamPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-100 p-4">
+      <div className="nbc-admin-route nbc-admin-route--user-team min-h-screen bg-gray-100 p-4">
         <div className="max-w-4xl mx-auto space-y-4">
           <Skeleton className="h-12 w-full" />
           <Skeleton className="h-32 w-full" />
@@ -77,7 +77,7 @@ export default function AdminUserTeamPage() {
 
   if (!user || !teamStats) {
     return (
-      <div className="min-h-screen bg-gray-100 p-4">
+      <div className="nbc-admin-route nbc-admin-route--user-team min-h-screen bg-gray-100 p-4">
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-xl p-8 text-center">
             <p className="text-gray-500">Utilisateur non trouvé</p>
@@ -173,9 +173,9 @@ export default function AdminUserTeamPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="max-w-4xl mx-auto">
-        <header className="bg-white p-4 flex items-center gap-4 shadow-sm">
+    <div className="nbc-admin-route nbc-admin-route--user-team min-h-screen bg-gray-100">
+      <div className="nbc-admin-layout max-w-4xl mx-auto">
+        <header className="nbc-admin-header bg-white p-4 flex items-center gap-4 shadow-sm">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin/users")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
@@ -185,7 +185,7 @@ export default function AdminUserTeamPage() {
           </div>
         </header>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-admin-content p-4 space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-blue-500 rounded-xl p-4 text-white">
               <div className="flex items-center gap-2 mb-2">

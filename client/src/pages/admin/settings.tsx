@@ -182,16 +182,16 @@ export default function AdminSettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto">
-        <header className="flex items-center gap-4 p-4 bg-card border-b border-card-border">
+    <div className="nbc-admin-route nbc-admin-route--settings min-h-screen bg-background">
+      <div className="nbc-admin-layout max-w-4xl mx-auto">
+        <header className="nbc-admin-header flex items-center gap-4 p-4 bg-card border-b border-card-border">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <h1 className="text-xl font-bold">Configuration de la plateforme</h1>
         </header>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-admin-content p-4 space-y-4">
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">Liens de contact et d’information</CardTitle>

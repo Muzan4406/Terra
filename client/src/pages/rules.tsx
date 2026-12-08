@@ -108,16 +108,16 @@ export default function RulesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="nbc-route-page nbc-route-page--rules min-h-screen bg-background">
       <div className="max-w-md mx-auto">
-        <header className="flex items-center gap-4 p-4 bg-card border-b border-card-border">
+        <header className="nbc-route-heading flex items-center gap-4 p-4 bg-card border-b border-card-border">
           <Button variant="ghost" size="icon" onClick={() => navigate("/account")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <h1 className="text-xl font-bold">Règles de la plateforme</h1>
         </header>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-route-content p-4 space-y-4">
           <Card className="border-amber-500/30 bg-amber-500/10">
             <CardContent className="p-4 flex items-start gap-3">
               <AlertCircle className="h-5 w-5 text-amber-500 mt-0.5 flex-shrink-0" />

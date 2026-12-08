@@ -241,9 +241,9 @@ export default function AdminProductsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto">
-        <header className="flex items-center gap-2 p-4 bg-card border-b border-card-border">
+    <div className="nbc-admin-route nbc-admin-route--products min-h-screen bg-background">
+      <div className="nbc-admin-layout max-w-4xl mx-auto">
+        <header className="nbc-admin-header flex items-center gap-2 p-4 bg-card border-b border-card-border">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")} aria-label="Retour">
             <ArrowLeft className="h-5 w-5" />
           </Button>
@@ -254,7 +254,7 @@ export default function AdminProductsPage() {
           </Button>
         </header>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-admin-content p-4 space-y-4">
           <Card className="border-amber-500/40 bg-amber-500/5">
             <CardContent className="flex items-start gap-3 p-4 text-sm">
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />

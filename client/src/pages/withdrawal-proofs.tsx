@@ -110,9 +110,9 @@ export default function WithdrawalProofsPage() {
   };
 
   return (
-    <div className="site-page min-h-screen bg-background">
-      <main className="mx-auto w-full max-w-2xl space-y-5 px-4 py-5 sm:px-6">
-        <header className="flex items-center gap-3">
+    <div className="site-page nbc-route-page nbc-route-page--proof-submit min-h-screen bg-background">
+      <main className="nbc-route-layout mx-auto w-full max-w-2xl space-y-5 px-4 py-5 sm:px-6">
+        <header className="nbc-route-heading flex items-center gap-3">
           <Link href="/withdrawal-proofs" className="rounded-full p-2 text-muted-foreground hover:bg-muted" aria-label="Retour aux preuves de retrait">
             <ArrowLeft className="h-5 w-5" />
           </Link>

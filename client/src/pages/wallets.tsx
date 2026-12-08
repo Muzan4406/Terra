@@ -107,7 +107,7 @@ export default function WalletsPage() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
           <h1>Mes portefeuilles</h1>
           <span className="beko-balance-mark" aria-hidden="true">
             <CreditCard size={19} />

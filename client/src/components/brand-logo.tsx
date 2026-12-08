@@ -1,15 +1,15 @@
 export function BrandLogo({
   className,
-  alt = "Beko — Appareils électroménagers",
+  alt = "NBC — Services financiers",
 }: {
   className?: string;
   alt?: string;
 }) {
   return (
     <img
-      src="/beko-logo.png"
+      src="/nbc-logo.png"
       alt={alt}
-      className={className ?? "h-24 w-24 object-contain"}
+      className={`nbc-brand-logo ${className ?? "h-24 w-24 object-contain"}`}
       draggable={false}
     />
   );

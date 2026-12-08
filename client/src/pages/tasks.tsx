@@ -48,7 +48,7 @@ export default function TasksPage() {
 
   if (!user || isLoading) {
     return (
-      <div className="min-h-screen bg-gray-100">
+      <div className="nbc-route-page nbc-route-page--tasks min-h-screen bg-gray-100">
         <div className="max-w-md mx-auto">
           <Skeleton className="h-48 w-full" />
           <div className="p-4 space-y-4">
@@ -90,13 +90,13 @@ export default function TasksPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="max-w-md mx-auto">
-        <div className="bg-white px-4 py-6 border-b border-gray-200">
+    <div className="nbc-route-page nbc-route-page--tasks min-h-screen bg-gray-100">
+      <div className="nbc-route-layout max-w-md mx-auto">
+        <div className="nbc-route-heading bg-white px-4 py-6 border-b border-gray-200">
           <h1 className="text-xl font-bold text-gray-800">Défis et récompenses</h1>
           <p className="text-sm text-gray-500 mt-1">Consultez vos objectifs, votre progression et les récompenses disponibles.</p>
         </div>
-        <div className="bg-white border-b border-gray-200">
+        <div className="nbc-task-summary bg-white border-b border-gray-200">
           <div className="flex">
             <div className="flex-1 py-4 text-center border-r border-gray-200">
               <p className="text-3xl font-bold text-gray-800">{totalReferrals}</p>
@@ -109,11 +109,11 @@ export default function TasksPage() {
           </div>
         </div>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-route-content p-4 space-y-4">
           {allTasks.map((task) => (
             <div 
               key={`${task.type}-${task.id}`}
-              className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden"
+              className="nbc-task-card bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden"
             >
               <div className="p-4">
                 <div className="flex items-start justify-between mb-4">

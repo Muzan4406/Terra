@@ -1,15 +1,15 @@
 ---
-name: Site identity removal
-description: Project-specific requirement to keep the interface free of the former brand identity and decorative imagery.
+name: NBC identity and navigation
+description: Current project brand and navigation requirements after replacing Beko with NBC.
 ---
 
-Do not reuse former page presentations or decorative imagery. Use Beko branding where the user explicitly requests it, including the site logo on À propos. For Beko UI, use the icons the user supplied, not Signa Group icons. Preserve user-submitted support attachments and withdrawal-proof screenshots.
+Use the user-supplied NBC logo and NBC name instead of the former Beko identity throughout the interface. Do not reuse Beko-specific page presentations or appliance imagery. Preserve existing product, account, payment, and support behavior when changing presentation.
 
 When redesigning a page, replace its previous visual presentation completely; do not leave visible fragments of the old page. Apply this rule to future modifications as well.
 
-**Why:** The user requested full page redesigns, clarified that the site logo should appear on À propos, and explicitly rejected Signa Group icons for Beko.
+**Why:** The user explicitly requested a new NBC logo and name, a distinct redesign across all pages, and removal of the user-facing Wellness and Activities product pages while keeping configuration and business behavior.
 
-**How to apply:** Replace old layouts and styling rather than layering over them. Keep requested Beko identity on the pages the user names, use user-supplied Beko icons instead of Signa Group assets, and preserve user-uploaded evidence in support and proof workflows.
+**How to apply:** Use the supplied NBC logo, replace Beko branding and appliance imagery, and hide Wellness and Activities from user-facing product browsing without deleting server-side configuration, stored data, or admin controls. Keep user-uploaded evidence in support and proof workflows.
 
 When the user provides visual references for authentication, apply them to both the login and registration pages; changing another shared surface such as navigation is not a substitute.
 

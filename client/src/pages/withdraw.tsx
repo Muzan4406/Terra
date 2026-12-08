@@ -138,7 +138,7 @@ export default function WithdrawPage() {
             <ArrowLeft size={19} />
           </button>
           <h1>Demander un retrait</h1>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
         </header>
 
         <main>

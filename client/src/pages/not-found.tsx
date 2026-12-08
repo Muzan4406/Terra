@@ -4,8 +4,8 @@ import { ArrowLeft, CircleHelp } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50 p-4">
-      <Card className="w-full max-w-md border-0 bg-card/90 shadow-xl">
+    <div className="nbc-route-page nbc-route-page--not-found min-h-screen w-full flex items-center justify-center bg-gray-50 p-4">
+      <Card className="nbc-not-found-card w-full max-w-md border-0 bg-card/90 shadow-xl">
         <CardContent className="px-7 py-9 text-center">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/70 text-primary">
             <CircleHelp className="h-7 w-7" />

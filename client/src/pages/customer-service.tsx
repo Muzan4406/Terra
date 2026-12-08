@@ -20,7 +20,7 @@ export default function CustomerServicePage() {
   const contactLinks = [
     {
       title: "Chaîne Telegram",
-      description: "Suivez les annonces et informations officielles de Beko.",
+      description: "Suivez les annonces et informations officielles de NBC.",
       href: getTelegramUrl(settings?.telegramGroup),
       testId: "link-beko-telegram-channel",
     },
@@ -45,7 +45,7 @@ export default function CustomerServicePage() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
           <h1>Service client</h1>
           <span className="beko-balance-mark" aria-hidden="true">
             <SiTelegram className="h-5 w-5" />
@@ -56,7 +56,7 @@ export default function CustomerServicePage() {
           <section className="beko-hero beko-fade-in">
             <p className="beko-eyebrow">Contact officiel</p>
             <h2>Choisissez votre lien Telegram.</h2>
-            <p>Retrouvez les annonces de Beko ou contactez l’assistance dans Telegram. La messagerie intégrée à l’application n’est pas utilisée.</p>
+            <p>Retrouvez les annonces de NBC ou contactez l’assistance dans Telegram. La messagerie intégrée à l’application n’est pas utilisée.</p>
           </section>
 
           <section className="grid gap-3" aria-label="Liens Telegram">

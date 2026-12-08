@@ -82,9 +82,9 @@ export default function AdminWithdrawalProofsPage() {
   });
 
   return (
-    <div className="site-page min-h-screen bg-background">
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6">
-        <header className="flex items-center gap-3">
+    <div className="site-page nbc-admin-route nbc-admin-route--proofs min-h-screen bg-background">
+      <main className="nbc-admin-layout mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6">
+        <header className="nbc-admin-header flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")} aria-label="Retour à l’administration">
             <ArrowLeft className="h-5 w-5" />
           </Button>

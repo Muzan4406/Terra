@@ -88,7 +88,7 @@ export default function ChangePasswordPage() {
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
           <h1>Sécurité du compte</h1>
           <span className="beko-balance-mark" aria-hidden="true">
             <LockKeyhole className="h-5 w-5" />

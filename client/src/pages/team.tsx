@@ -113,20 +113,20 @@ export default function TeamPage() {
   };
 
   return (
-    <div className="beko-page beko-page--dark">
+    <div className="nbc-route-page nbc-route-page--team beko-page beko-page--dark">
       <div className="beko-shell">
-        <header className="beko-topbar">
-          <span className="beko-brand">BEKO</span>
+        <header className="nbc-route-heading beko-topbar">
+          <span className="beko-brand">NBC</span>
           <h1>Mon équipe</h1>
           <span className="beko-action-icon h-10 w-10"><UsersRound size={19} /></span>
         </header>
         <main>
           <section className="beko-hero">
-            <p className="beko-eyebrow">Votre réseau Beko</p>
+            <p className="beko-eyebrow">Votre réseau NBC</p>
             <h2>Grandissons ensemble.</h2>
             <p>Suivez les membres invités, leurs investissements et vos commissions par niveau.</p>
           </section>
-          <div className="beko-content">
+          <div className="nbc-route-content beko-content">
             <section className="beko-referral-card">
               <p className="beko-referral-label">Votre lien de parrainage</p>
               <div className="beko-referral-row">

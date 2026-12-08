@@ -42,7 +42,7 @@ export default function WithdrawalProofFeedPage() {
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Communauté Beko</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">Communauté NBC</p>
               <h1 className="text-2xl font-bold">Preuves de retrait</h1>
             </div>
           </div>

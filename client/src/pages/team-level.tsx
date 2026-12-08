@@ -34,14 +34,14 @@ export default function TeamLevelPage() {
   });
 
   return (
-    <div className="beko-page beko-page--dark">
+    <div className="nbc-route-page nbc-route-page--team-level beko-page beko-page--dark">
       <div className="beko-shell">
-        <header className="beko-topbar">
+        <header className="nbc-route-heading beko-topbar">
           <Link href="/team" className="beko-back" aria-label="Retour à l’équipe">
             <ArrowLeft size={19} />
           </Link>
           <h1>{levelName}</h1>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
         </header>
         <main>
           <section className="beko-hero">
@@ -49,7 +49,7 @@ export default function TeamLevelPage() {
             <h2>Membres du niveau {validLevel ? level : "—"}.</h2>
             <p>Consultez leur date d’inscription, leur statut et leurs investissements.</p>
           </section>
-          <div className="beko-content">
+          <div className="nbc-route-content beko-content">
             {!validLevel ? (
               <div className="beko-alert is-danger" role="alert">
                 <strong>Niveau invalide</strong>

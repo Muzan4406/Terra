@@ -316,7 +316,7 @@ export default function DepositPage() {
 
         <main className={`beko-content deposit-content ${!automaticDeposit ? "has-action-dock" : ""}`}>
           <section className="beko-hero" aria-label="Créer un dépôt">
-            <p className="beko-eyebrow">BEKO · PAIEMENT SÉCURISÉ</p>
+            <p className="beko-eyebrow">NBC · PAIEMENT SÉCURISÉ</p>
             <h2>Rechargez votre compte</h2>
             <p>Choisissez votre moyen de paiement et confirmez la demande depuis votre téléphone.</p>
           </section>

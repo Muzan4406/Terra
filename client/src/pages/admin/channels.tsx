@@ -170,16 +170,16 @@ export default function AdminChannelsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto">
-        <header className="flex items-center gap-4 p-4 bg-card border-b border-card-border">
+    <div className="nbc-admin-route nbc-admin-route--channels min-h-screen bg-background">
+      <div className="nbc-admin-layout max-w-4xl mx-auto">
+        <header className="nbc-admin-header flex items-center gap-4 p-4 bg-card border-b border-card-border">
           <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <h1 className="text-xl font-bold">Moyens de paiement</h1>
         </header>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-admin-content p-4 space-y-4">
           <AshtechCountrySettings />
 
           <Dialog open={isDialogOpen} onOpenChange={(open) => {

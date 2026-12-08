@@ -173,13 +173,13 @@ export default function HistoryPage() {
             <ArrowLeft size={19} />
           </button>
           <h1>Historique du compte</h1>
-          <span className="beko-brand">BEKO</span>
+          <span className="beko-brand">NBC</span>
         </header>
         <main>
           <section className="beko-hero">
             <p className="beko-eyebrow">Toutes vos opérations</p>
             <h2>Vos finances, au même endroit.</h2>
-            <p>Dépôts, retraits et revenus enregistrés sur votre compte Beko.</p>
+            <p>Dépôts, retraits et revenus enregistrés sur votre compte NBC.</p>
           </section>
           <div className="beko-content">
             <section className="beko-tabs" role="tablist" aria-label="Filtrer par statut">

@@ -54,9 +54,9 @@ export default function CustomerServiceChatPage() {
   });
 
   return (
-    <div className="min-h-[100dvh] bg-[#f1f3ec]">
-      <div className="mx-auto flex h-[100dvh] max-w-md flex-col overflow-hidden bg-[#f7f8f3]">
-        <header className="flex shrink-0 items-center gap-3 border-b border-[#e0e8df] bg-white px-4 py-3.5">
+    <div className="nbc-route-page nbc-route-page--support-chat min-h-[100dvh] bg-[#f1f3ec]">
+      <div className="nbc-chat-layout mx-auto flex h-[100dvh] max-w-md flex-col overflow-hidden bg-[#f7f8f3]">
+        <header className="nbc-route-heading flex shrink-0 items-center gap-3 border-b border-[#e0e8df] bg-white px-4 py-3.5">
           <Button
             type="button"
             variant="ghost"

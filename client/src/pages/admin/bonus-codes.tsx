@@ -167,9 +167,9 @@ export default function AdminBonusCodesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto">
-        <header className="flex items-center justify-between gap-4 p-4 bg-card border-b border-card-border">
+    <div className="nbc-admin-route nbc-admin-route--bonus-codes min-h-screen bg-background">
+      <div className="nbc-admin-layout max-w-4xl mx-auto">
+        <header className="nbc-admin-header flex items-center justify-between gap-4 p-4 bg-card border-b border-card-border">
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
               <ArrowLeft className="h-5 w-5" />
@@ -285,7 +285,7 @@ export default function AdminBonusCodesPage() {
           </Dialog>
         </header>
 
-        <div className="p-4 space-y-4">
+        <div className="nbc-admin-content p-4 space-y-4">
           {isLoading ? (
             [1, 2, 3].map((i) => <Skeleton key={i} className="h-24" />)
           ) : bonusCodes && bonusCodes.length > 0 ? (

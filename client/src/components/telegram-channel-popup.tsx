@@ -62,7 +62,7 @@ export function TelegramChannelPopup({
               </div>
 
               <h2 id="telegram-invite-title" className="mb-2 text-center text-xl font-extrabold text-[#14392f]">
-                Rejoignez la chaîne Telegram de Beko
+                Rejoignez la chaîne Telegram de NBC
               </h2>
               <p className="mb-5 text-center text-sm leading-relaxed text-[#668078]">
                 Recevez nos actualités et informations officielles directement sur Telegram.
