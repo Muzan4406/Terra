@@ -5,7 +5,7 @@ import { WhatsAppInvitePopup } from "@/components/whatsapp-invite-popup";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { Link } from "wouter";
-import { ArrowDownToLine, ArrowUpFromLine, ArrowRight, ChartNoAxesCombined, Info } from "lucide-react";
+import { ArrowRight, ChartNoAxesCombined, Info } from "lucide-react";
 
 interface PlatformSettings {
   customerService?: string | null;
@@ -74,10 +74,10 @@ export default function HomePage() {
         </section>
         <section className="dashboard-quick-actions" aria-label="Actions principales">
           <Link href="/deposit" className="dashboard-quick-action">
-            <span className="dashboard-quick-icon"><ArrowDownToLine size={20} /></span><span>Dépôt</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+            <img className="dashboard-quick-icon-image" src="/dashboard-deposit-icon.png" alt="" width="280" height="280" /><span>Dépôt</span><ArrowRight className="dashboard-quick-arrow" size={16} />
           </Link>
           <Link href="/withdraw" className="dashboard-quick-action">
-            <span className="dashboard-quick-icon"><ArrowUpFromLine size={20} /></span><span>Retrait</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+            <img className="dashboard-quick-icon-image" src="/dashboard-withdraw-icon.png" alt="" width="280" height="280" /><span>Retrait</span><ArrowRight className="dashboard-quick-arrow" size={16} />
           </Link>
           <Link href="/invest" className="dashboard-quick-action">
             <span className="dashboard-quick-icon"><ChartNoAxesCombined size={20} /></span><span>Investir</span><ArrowRight className="dashboard-quick-arrow" size={16} />
@@ -85,6 +85,14 @@ export default function HomePage() {
           <Link href="/about" className="dashboard-quick-action">
             <span className="dashboard-quick-icon"><Info size={20} /></span><span>À propos</span><ArrowRight className="dashboard-quick-arrow" size={16} />
           </Link>
+        </section>
+        <section className="dashboard-showcase" aria-label="Images NBC">
+          <img
+            src="/dashboard-nbc-showcase.webp"
+            alt="Régie NBC avec des écrans de diffusion et le logo NBC"
+            loading="lazy"
+            decoding="async"
+          />
         </section>
       </main>
 
