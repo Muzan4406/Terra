@@ -1,104 +1,79 @@
 import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { SiTelegram } from "react-icons/si";
+import { ArrowUpRight, Headset, MessageCircle, UsersRound } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getTelegramUrl } from "@/lib/telegram-url";
 import "./beko-pages.css";
 
 interface PlatformSettings {
   customerService?: string | null;
-  telegramGroup?: string | null;
+  officialChannel?: string | null;
+  discussionGroup?: string | null;
 }
 
 export default function CustomerServicePage() {
-  const [, navigate] = useLocation();
-  const { data: settings, isLoading } = useQuery<PlatformSettings>({
+  const { data: settings, isLoading, isError, refetch } = useQuery<PlatformSettings>({
     queryKey: ["/api/settings/public"],
   });
-
   const contactLinks = [
     {
-      title: "Chaîne Telegram",
-      description: "Suivez les annonces et informations officielles de NBC.",
-      href: getTelegramUrl(settings?.telegramGroup),
-      testId: "link-beko-telegram-channel",
+      title: "Canal WhatsApp officiel",
+      description: "Recevez les annonces et informations officielles de NBC.",
+      href: settings?.officialChannel?.trim(),
+      testId: "link-beko-whatsapp-channel",
+      Icon: MessageCircle,
     },
     {
-      title: "Assistance Telegram",
-      description: "Ouvrir Telegram pour contacter notre équipe d’assistance.",
-      href: getTelegramUrl(settings?.customerService),
-      testId: "link-beko-telegram-support",
+      title: "Groupe de discussion WhatsApp",
+      description: "Échangez avec la communauté NBC.",
+      href: settings?.discussionGroup?.trim(),
+      testId: "link-beko-whatsapp-group",
+      Icon: UsersRound,
+    },
+    {
+      title: "Assistance WhatsApp",
+      description: "Contactez directement notre équipe de support.",
+      href: settings?.customerService?.trim(),
+      testId: "link-beko-whatsapp-support",
+      Icon: Headset,
     },
   ];
 
   return (
     <div className="beko-page">
       <div className="beko-shell">
-        <header className="beko-topbar">
-          <button
-            type="button"
-            className="beko-back"
-            onClick={() => navigate("/account")}
-            aria-label="Retour au compte"
-            data-testid="button-back"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <span className="beko-brand">NBC</span>
-          <h1>Service client</h1>
-          <span className="beko-balance-mark" aria-hidden="true">
-            <SiTelegram className="h-5 w-5" />
-          </span>
-        </header>
-
+        <header className="beko-topbar"><h1>Service client</h1></header>
         <main className="beko-content">
-          <section className="grid gap-3" aria-label="Liens Telegram">
+          <section className="grid gap-3" aria-label="Liens WhatsApp">
             <div className="beko-section-heading">
               <h2>Nous contacter</h2>
-              <span>Telegram</span>
+              <span>WhatsApp</span>
             </div>
-
             {isLoading ? (
-              <div className="grid gap-3" aria-label="Chargement des liens Telegram">
-                <Skeleton className="h-28 rounded-2xl" />
-                <Skeleton className="h-28 rounded-2xl" />
+              <div className="grid gap-3" aria-label="Chargement des liens WhatsApp">
+                {[1, 2, 3].map((item) => <Skeleton key={item} className="h-24 rounded-2xl" />)}
+              </div>
+            ) : isError ? (
+              <div className="beko-alert is-danger" role="alert">
+                Impossible de charger les liens de contact.
+                <button type="button" className="beko-inline-link mt-2 block" onClick={() => void refetch()}>Réessayer</button>
               </div>
             ) : (
-              contactLinks.map((link) => {
+              contactLinks.map(({ title, description, href, testId, Icon }) => {
                 const content = (
                   <>
-                    <span className="beko-telegram-brand" aria-hidden="true">
-                      <SiTelegram />
-                    </span>
+                    <span className="beko-whatsapp-brand" aria-hidden="true"><Icon /></span>
                     <span className="beko-action-copy">
-                      <strong>{link.title}</strong>
-                      <small>{link.href ? link.description : "Lien Telegram non configuré pour le moment."}</small>
+                      <strong>{title}</strong>
+                      <small>{href ? description : "Lien WhatsApp non configuré pour le moment."}</small>
                     </span>
-                    {link.href ? (
-                      <ArrowUpRight className="beko-arrow h-5 w-5" aria-hidden="true" />
-                    ) : null}
+                    {href && <ArrowUpRight className="beko-arrow h-5 w-5" aria-hidden="true" />}
                   </>
                 );
-
-                return link.href ? (
-                  <a
-                    key={link.title}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="beko-action beko-telegram-link min-h-28 rounded-2xl px-4 py-4"
-                    data-testid={link.testId}
-                  >
+                return href ? (
+                  <a key={title} href={href} target="_blank" rel="noopener noreferrer" className="beko-action beko-whatsapp-link rounded-2xl px-4 py-4" data-testid={testId}>
                     {content}
                   </a>
                 ) : (
-                  <div
-                    key={link.title}
-                    className="beko-action beko-telegram-link min-h-28 cursor-not-allowed rounded-2xl px-4 py-4 opacity-70"
-                    aria-disabled="true"
-                    data-testid={`${link.testId}-unavailable`}
-                  >
+                  <div key={title} className="beko-action beko-whatsapp-link cursor-not-allowed rounded-2xl px-4 py-4 opacity-70" aria-disabled="true" data-testid={`${testId}-unavailable`}>
                     {content}
                   </div>
                 );

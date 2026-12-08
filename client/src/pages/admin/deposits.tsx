@@ -8,10 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MoneyDisplay } from "@/components/money-display";
-import { CountryFlagIcon, getCountryName } from "@/components/country-select";
+import { getCountryName } from "@/components/country-select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { ArrowLeft, Search, Check, X, Ban, Clock, Loader2 } from "lucide-react";
+import { Search, Check, X, Ban, Clock, Loader2 } from "lucide-react";
 import type { ClientUser, Deposit } from "@shared/schema";
 
 interface DepositWithUser extends Deposit {
@@ -76,9 +76,6 @@ export default function AdminDepositsPage() {
     <div className="nbc-admin-route nbc-admin-route--deposits min-h-screen bg-background">
       <div className="nbc-admin-layout max-w-4xl mx-auto">
         <header className="nbc-admin-header flex items-center gap-4 p-4 bg-card border-b border-card-border">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
           <h1 className="text-xl font-bold">Demandes de dépôt</h1>
         </header>
 
@@ -145,7 +142,7 @@ export default function AdminDepositsPage() {
                         <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                           <p><span className="text-muted-foreground">Nom:</span> {deposit.accountName}</p>
                           <p><span className="text-muted-foreground">Numéro:</span> {deposit.accountNumber}</p>
-                          <p className="flex items-center gap-1.5"><span className="text-muted-foreground">Pays:</span> <CountryFlagIcon code={deposit.country} className="h-5 w-5" /> {getCountryName(deposit.country)}</p>
+                          <p><span className="text-muted-foreground">Pays:</span> {getCountryName(deposit.country)}</p>
                           <p><span className="text-muted-foreground">Moyen:</span> {deposit.paymentMethod}</p>
                           <p><span className="text-muted-foreground">Utilisateur:</span> {deposit.user.fullName}</p>
                           <p><span className="text-muted-foreground">Tél:</span> {deposit.user.phone}</p>

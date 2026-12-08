@@ -1,20 +1,21 @@
 import { useAuth } from "@/lib/auth";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
-import { TelegramChannelPopup } from "@/components/telegram-channel-popup";
+import { WhatsAppInvitePopup } from "@/components/whatsapp-invite-popup";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
-import { getTelegramUrl } from "@/lib/telegram-url";
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, ArrowRight, ChartNoAxesCombined, Info } from "lucide-react";
 
 interface PlatformSettings {
-  telegramGroup?: string | null;
+  customerService?: string | null;
+  officialChannel?: string | null;
+  discussionGroup?: string | null;
 }
 
 export default function HomePage() {
   const { user } = useAuth();
-  const [showTelegramInvite, setShowTelegramInvite] = useState(false);
+  const [showWhatsAppInvite, setShowWhatsAppInvite] = useState(false);
 
   const { data: settings } = useQuery<PlatformSettings>({
     queryKey: ["/api/settings/public"],
@@ -23,19 +24,20 @@ export default function HomePage() {
   useEffect(() => {
     if (!user) return;
     try {
-       setShowTelegramInvite(sessionStorage.getItem(`beko:telegram-invite:${user.id}`) !== "dismissed");
+       setShowWhatsAppInvite(sessionStorage.getItem(`nbc:whatsapp-invite:${user.id}`) !== "dismissed");
     } catch {
-      setShowTelegramInvite(true);
+      setShowWhatsAppInvite(true);
     }
   }, [user?.id]);
 
-  const telegramChannelUrl = getTelegramUrl(settings?.telegramGroup);
+  const officialChannel = settings?.officialChannel?.trim() || "";
+  const discussionGroup = settings?.discussionGroup?.trim() || "";
 
-  const handleCloseTelegramInvite = () => {
-    setShowTelegramInvite(false);
+  const handleCloseWhatsAppInvite = () => {
+    setShowWhatsAppInvite(false);
     if (!user) return;
     try {
-     sessionStorage.setItem(`beko:telegram-invite:${user.id}`, "dismissed");
+     sessionStorage.setItem(`nbc:whatsapp-invite:${user.id}`, "dismissed");
     } catch {
       // The invitation can still be dismissed for this page view.
     }
@@ -63,7 +65,6 @@ export default function HomePage() {
         </header>
         <section className="dashboard-welcome">
           <h1>Bonjour, {user.fullName.split(" ")[0]}.</h1>
-          <div className="dashboard-mark" aria-hidden="true"><span>BF</span><span>TG</span><span>BJ</span><span>CI</span></div>
         </section>
         <section className="dashboard-balance" aria-label="Résumé du compte">
           <div className="dashboard-balance-grid">
@@ -71,12 +72,27 @@ export default function HomePage() {
           </div>
           <Link href="/account" className="dashboard-balance-link">Détails du compte <ArrowRight size={16}/></Link>
         </section>
+        <section className="dashboard-quick-actions" aria-label="Actions principales">
+          <Link href="/deposit" className="dashboard-quick-action">
+            <span className="dashboard-quick-icon"><ArrowDownToLine size={20} /></span><span>Dépôt</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+          </Link>
+          <Link href="/withdraw" className="dashboard-quick-action">
+            <span className="dashboard-quick-icon"><ArrowUpFromLine size={20} /></span><span>Retrait</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+          </Link>
+          <Link href="/invest" className="dashboard-quick-action">
+            <span className="dashboard-quick-icon"><ChartNoAxesCombined size={20} /></span><span>Investir</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+          </Link>
+          <Link href="/about" className="dashboard-quick-action">
+            <span className="dashboard-quick-icon"><Info size={20} /></span><span>À propos</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+          </Link>
+        </section>
       </main>
 
-      <TelegramChannelPopup
-        isOpen={showTelegramInvite && !!telegramChannelUrl}
-        onClose={handleCloseTelegramInvite}
-        telegramLink={telegramChannelUrl || ""}
+      <WhatsAppInvitePopup
+        isOpen={showWhatsAppInvite && Boolean(officialChannel || discussionGroup)}
+        onClose={handleCloseWhatsAppInvite}
+        officialChannel={officialChannel}
+        discussionGroup={discussionGroup}
       />
     </div>
   );

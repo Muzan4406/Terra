@@ -397,3 +397,97 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Deposit flow: bright, legible surfaces with the payment steps kept in focus. */
+.deposit-page {
+  color: #202a43;
+  background: #f1f3f8 !important;
+}
+.deposit-page .beko-shell { background: transparent; }
+.deposit-page .beko-topbar {
+  background: #fff;
+  border-color: #dce1eb;
+}
+.deposit-page .deposit-amount-card {
+  border-color: #dce1eb;
+  background: linear-gradient(125deg, #202a43, #344562);
+  box-shadow: 0 12px 26px rgba(32, 42, 67, .12);
+}
+.deposit-page .deposit-form-card,
+.deposit-page .deposit-guidance,
+.deposit-page .deposit-status-card {
+  border-color: #dce1eb;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(32, 42, 67, .055);
+}
+.deposit-page .deposit-field label,
+.deposit-page .deposit-otp label,
+.deposit-page .deposit-status-head h2 { color: #202a43; }
+.deposit-page .deposit-control,
+.deposit-page [role="combobox"] {
+  border-color: #cbd3df !important;
+  color: #202a43 !important;
+  background: #fff !important;
+}
+.deposit-page .deposit-control::placeholder { color: #7b8798; }
+.deposit-page .deposit-options-message,
+.deposit-page .deposit-mode-note {
+  border-color: #dce1eb;
+  color: #536176;
+  background: #fff;
+}
+.deposit-page .deposit-error-box {
+  border-color: #edc7c3;
+  color: #8a3f3a;
+  background: #fff2ef;
+}
+.deposit-page .deposit-channel {
+  border-color: #dce1eb;
+  color: #202a43;
+  background: #fff;
+}
+.deposit-page .deposit-channel.is-selected {
+  border-color: #147f70;
+  background: #eef7f4;
+  box-shadow: inset 0 0 0 1px #147f70;
+}
+.deposit-page .deposit-channel-name { color: #202a43; }
+.deposit-page .deposit-channel-tag {
+  color: #176b5e;
+  background: #e5f3ed;
+}
+.deposit-page .deposit-guidance { color: #5b687b; }
+.deposit-page .deposit-guidance svg { color: #147f70; }
+.deposit-page .deposit-history-link,
+.deposit-page .deposit-status-links button,
+.deposit-page .deposit-live-note { color: #147f70 !important; }
+.deposit-page .deposit-status-head p { color: #5b687b; }
+.deposit-page .deposit-ussd {
+  border-color: #cbd3df;
+  color: #536176;
+  background: #f4f6f8;
+}
+.deposit-page .deposit-ussd strong { color: #202a43; }
+.deposit-page .deposit-status-action {
+  border-color: #dce1eb;
+  color: #202a43;
+  background: #f3f5f8;
+}
+.deposit-page .deposit-status-action.primary,
+.deposit-page .deposit-wave-link {
+  color: #fff;
+  background: #147f70;
+}
+.deposit-page .beko-withdraw-dock {
+  border-color: #dce1eb;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 -10px 28px rgba(32, 42, 67, .08);
+}
+.deposit-page .beko-withdraw-summary span { color: #687589; }
+.deposit-page .beko-withdraw-summary strong { color: #202a43; }
+.deposit-page button:focus-visible,
+.deposit-page input:focus-visible,
+.deposit-page a:focus-visible,
+.deposit-page [role="combobox"]:focus-visible {
+  outline-color: #147f70;
+}

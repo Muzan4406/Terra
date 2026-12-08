@@ -8,17 +8,21 @@ import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { ArrowLeft, Save, MessageCircle, Radio, Send, Loader2, History, Clock, User } from "lucide-react";
+import { Save, MessageCircle, Radio, UsersRound, Loader2, History, Clock, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DEFAULT_BUSINESS_SETTINGS } from "@shared/schema";
+import { isWhatsAppUrl } from "@shared/whatsapp-url";
 
+const whatsappUrlSchema = z.string().trim().refine(
+  isWhatsAppUrl,
+  "Utilisez un lien HTTPS officiel de WhatsApp.",
+);
 const settingsSchema = z.object({
-  customerService: z.string().url("URL invalide").or(z.literal("")),
-  officialChannel: z.string().url("URL invalide").or(z.literal("")),
-  discussionGroup: z.string().url("URL invalide").or(z.literal("")),
-  telegramGroup: z.string().url("URL invalide").or(z.literal("")),
+  customerService: whatsappUrlSchema,
+  officialChannel: whatsappUrlSchema,
+  discussionGroup: whatsappUrlSchema,
   referralLevel1Percentage: z.number().int().min(0).max(100),
   referralLevel2Percentage: z.number().int().min(0).max(100),
   referralLevel3Percentage: z.number().int().min(0).max(100),
@@ -77,7 +81,6 @@ interface PlatformSettings {
   customerService: string;
   officialChannel: string;
   discussionGroup: string;
-  telegramGroup: string;
   referralLevel1Percentage: number;
   referralLevel2Percentage: number;
   referralLevel3Percentage: number;
@@ -100,10 +103,9 @@ interface SettingsAuditEntry {
 }
 
 const settingLabels: Record<string, string> = {
-  customerService: "Support Telegram",
+  customerService: "Assistance WhatsApp publique",
   officialChannel: "Chaîne WhatsApp officielle",
-  discussionGroup: "Ancien groupe de discussion",
-  telegramGroup: "Chaîne Telegram officielle",
+  discussionGroup: "Groupe de discussion WhatsApp",
   referralLevel1Percentage: "Commission de niveau 1",
   referralLevel2Percentage: "Commission de niveau 2",
   referralLevel3Percentage: "Commission de niveau 3",
@@ -146,7 +148,6 @@ export default function AdminSettingsPage() {
       customerService: settings?.customerService || "",
       officialChannel: settings?.officialChannel || "",
       discussionGroup: settings?.discussionGroup || "",
-      telegramGroup: settings?.telegramGroup || "",
       ...DEFAULT_BUSINESS_SETTINGS,
     },
     values: settings,
@@ -185,9 +186,6 @@ export default function AdminSettingsPage() {
     <div className="nbc-admin-route nbc-admin-route--settings min-h-screen bg-background">
       <div className="nbc-admin-layout max-w-4xl mx-auto">
         <header className="nbc-admin-header flex items-center gap-4 p-4 bg-card border-b border-card-border">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
           <h1 className="text-xl font-bold">Configuration de la plateforme</h1>
         </header>
 
@@ -213,18 +211,18 @@ export default function AdminSettingsPage() {
                         <FormItem>
                           <FormLabel className="flex items-center gap-2">
                             <MessageCircle className="h-4 w-4 text-primary" />
-                              Support Telegram
+                              Assistance WhatsApp publique
                           </FormLabel>
                           <FormControl>
                             <Input 
                               {...field} 
-                              placeholder="https://t.me/nomdusupport"
+                               placeholder="https://wa.me/..."
                               data-testid="input-customer-service"
                             />
                           </FormControl>
                           <FormMessage />
                           <p className="text-xs text-muted-foreground">
-                            Ce lien ouvre l’assistance Telegram depuis la page Service client.
+                            Lien public permettant de contacter directement le support NBC sur WhatsApp.
                           </p>
                         </FormItem>
                       )}
@@ -237,12 +235,12 @@ export default function AdminSettingsPage() {
                         <FormItem>
                           <FormLabel className="flex items-center gap-2">
                             <Radio className="h-4 w-4 text-primary" />
-                              Chaîne WhatsApp historique
+                              Canal WhatsApp officiel
                           </FormLabel>
                           <FormControl>
                             <Input 
                               {...field} 
-                              placeholder="Lien historique, non affiché dans l’accueil"
+                               placeholder="https://whatsapp.com/channel/..."
                               data-testid="input-official-channel"
                             />
                           </FormControl>
@@ -253,19 +251,15 @@ export default function AdminSettingsPage() {
 
                     <FormField
                       control={form.control}
-                      name="telegramGroup"
+                      name="discussionGroup"
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="flex items-center gap-2">
-                            <Send className="h-4 w-4 text-[#229ED9]" />
-                            Chaîne Telegram officielle
+                            <UsersRound className="h-4 w-4 text-primary" />
+                            Groupe de discussion WhatsApp
                           </FormLabel>
                           <FormControl>
-                            <Input 
-                              {...field} 
-                              placeholder="https://t.me/..."
-                              data-testid="input-telegram-group"
-                            />
+                            <Input {...field} placeholder="https://chat.whatsapp.com/..." data-testid="input-discussion-group" />
                           </FormControl>
                           <FormMessage />
                           <p className="text-xs text-muted-foreground">
@@ -351,9 +345,9 @@ export default function AdminSettingsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {settingsHistory && settingsHistory.length > 0 ? (
+              {settingsHistory && settingsHistory.filter((entry) => entry.settingKey !== "telegramGroup").length > 0 ? (
                 <div className="space-y-3">
-                  {settingsHistory.map((entry) => (
+                  {settingsHistory.filter((entry) => entry.settingKey !== "telegramGroup").map((entry) => (
                     <div key={entry.id} className="p-3 bg-muted/50 rounded-lg border border-border">
                       <div className="flex items-center justify-between mb-2">
                         <Badge className="bg-blue-500">

@@ -104,7 +104,7 @@ export default function AccountPage() {
     {
       icon: Headphones,
       title: "Service client",
-      detail: "Chaîne et assistance sur Telegram",
+      detail: "Canal, groupe et assistance sur WhatsApp",
       action: () => navigate("/customer-service"),
     },
     {

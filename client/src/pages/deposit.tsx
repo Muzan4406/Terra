@@ -5,18 +5,15 @@ import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, fetchWithTimeout } from "@/lib/queryClient";
 import {
-  ArrowLeft,
   ArrowRight,
   AlertCircle,
   CheckCircle2,
-  Clock3,
   Info,
   Loader2,
   ShieldCheck,
 } from "lucide-react";
 import { CountrySelect } from "@/components/country-select";
 import { PaymentMethodSelect } from "@/components/payment-method-select";
-import { PaymentMethodPngIcon } from "@/components/beko-icons";
 import { DEFAULT_BUSINESS_SETTINGS } from "@shared/schema";
 import "./beko-pages.css";
 import "./deposit-page.css";
@@ -295,23 +292,7 @@ export default function DepositPage() {
     <div className="beko-page beko-page--dark beko-page--deposit deposit-page">
       <div className="beko-shell">
         <header className="beko-topbar">
-          <button
-            type="button"
-            onClick={() => navigate("/account")}
-            className="beko-back"
-            aria-label="Retour au compte"
-          >
-            <ArrowLeft size={19} aria-hidden="true" />
-          </button>
           <h1>Nouveau dépôt</h1>
-          <button
-            type="button"
-            onClick={() => navigate("/history")}
-            className="beko-back beko-deposit-history"
-            aria-label="Voir l'historique"
-          >
-            <Clock3 size={18} aria-hidden="true" />
-          </button>
         </header>
 
         <main className={`beko-content deposit-content ${!automaticDeposit ? "has-action-dock" : ""}`}>
@@ -534,9 +515,6 @@ export default function DepositPage() {
                           data-testid={`channel-${channel.id}`}
                         >
                           <span className="deposit-channel-main">
-                            <span className="deposit-channel-icon">
-                              <PaymentMethodPngIcon method={channel.name} className="h-9 w-9 rounded-lg border-0 bg-transparent p-0" />
-                            </span>
                             <span className="deposit-channel-name">{channel.name}</span>
                           </span>
                           <span className="deposit-channel-tag">

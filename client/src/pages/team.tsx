@@ -4,13 +4,9 @@ import { useToast } from "@/hooks/use-toast";
 import { DEFAULT_BUSINESS_SETTINGS } from "@shared/schema";
 import {
   ArrowRight,
-  CircleDollarSign,
   Copy,
   Link2,
-  ShoppingCart,
-  UserRoundCheck,
   UsersRound,
-  UserX,
 } from "lucide-react";
 import { Link } from "wouter";
 import "./beko-pages.css";
@@ -82,9 +78,6 @@ export default function TeamPage() {
     },
   ];
   const totalMembers = referralLevels.reduce((sum, item) => sum + item.count, 0);
-  const activeMembers = referralLevels.reduce((sum, item) => sum + item.investors, 0);
-  const teamInvestment = referralLevels.reduce((sum, item) => sum + item.investment, 0);
-  const inactiveMembers = Math.max(0, totalMembers - activeMembers);
 
   const copyReferralLink = async () => {
     if (!referralLink) return;
@@ -128,7 +121,6 @@ export default function TeamPage() {
     <div className="nbc-team-page">
       <main className="nbc-team-shell">
         <header className="nbc-team-header">
-          <span className="nbc-team-header-icon" aria-hidden="true"><UsersRound size={22} /></span>
           <h1>Équipe</h1>
         </header>
 
@@ -187,31 +179,6 @@ export default function TeamPage() {
           </div>
         ) : (
           <>
-            <section className="nbc-team-summary" aria-label="Résumé de l’équipe">
-              <article className="nbc-team-summary-card nbc-team-summary-card--blue">
-                <span className="nbc-team-summary-icon"><ShoppingCart size={19} /></span>
-                <span className="nbc-team-summary-label">Achats de l’équipe</span>
-                <strong>{isLoading ? "…" : formatMoney(teamInvestment)}</strong>
-                <small>FCFA</small>
-              </article>
-              <article className="nbc-team-summary-card nbc-team-summary-card--green">
-                <span className="nbc-team-summary-icon"><CircleDollarSign size={19} /></span>
-                <span className="nbc-team-summary-label">Revenu de l’équipe</span>
-                <strong>{isLoading ? "…" : formatMoney(stats?.totalCommissions ?? 0)}</strong>
-                <small>FCFA</small>
-              </article>
-              <article className="nbc-team-summary-card nbc-team-summary-card--violet">
-                <span className="nbc-team-summary-icon"><UserRoundCheck size={19} /></span>
-                <span className="nbc-team-summary-label">Membres actifs</span>
-                <strong>{isLoading ? "…" : activeMembers}</strong>
-              </article>
-              <article className="nbc-team-summary-card nbc-team-summary-card--orange">
-                <span className="nbc-team-summary-icon"><UserX size={19} /></span>
-                <span className="nbc-team-summary-label">Membres sans investissement</span>
-                <strong>{isLoading ? "…" : inactiveMembers}</strong>
-              </article>
-            </section>
-
             <section className="nbc-team-levels" aria-label="Niveaux de parrainage">
               <div className="nbc-team-level-tabs">
                 {referralLevels.map((item) => (

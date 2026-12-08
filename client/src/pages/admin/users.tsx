@@ -12,11 +12,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { MoneyDisplay } from "@/components/money-display";
-import { CountryFlagIcon } from "@/components/country-select";
+import { getCountryName } from "@/components/country-select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest, fetchWithTimeout } from "@/lib/queryClient";
 import { 
-  ArrowLeft, Search, Edit, Ban, Users, ShoppingBag, Lock, 
+  Search, Edit, Ban, Users, ShoppingBag, Lock,
   Unlock, Award, Key, Wallet, Loader2, ChevronRight, Trash2, Crown,
   TrendingUp, ArrowDownCircle, UserCheck, CreditCard
 } from "lucide-react";
@@ -230,9 +230,6 @@ export default function AdminUsersPage() {
     <div className="nbc-admin-route nbc-admin-route--users min-h-screen bg-background">
       <div className="nbc-admin-layout max-w-4xl mx-auto">
         <header className="nbc-admin-header flex items-center gap-4 p-4 bg-card border-b border-card-border">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
           <h1 className="text-xl font-bold">Comptes utilisateurs</h1>
         </header>
 
@@ -322,8 +319,7 @@ export default function AdminUsersPage() {
                           {u.isAdmin && !u.isSuperAdmin && <Badge>Admin</Badge>}
                         </div>
                         <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                          <CountryFlagIcon code={u.country} className="h-5 w-5" />
-                          {u.phone}
+                          {getCountryName(u.country)} · {u.phone}
                         </p>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
                           <span className="flex items-center gap-1">

@@ -236,38 +236,6 @@
   background: #e6f3d8;
 }
 
-.beko-telegram-link {
-  min-height: 7rem;
-  gap: 1rem;
-  background: linear-gradient(115deg, #fbfff8, #f0f8ed);
-}
-
-.beko-telegram-link .beko-action-copy strong {
-  font-size: 1rem;
-}
-
-.beko-telegram-link .beko-action-copy small {
-  margin-top: .35rem;
-  font-size: .78rem;
-  line-height: 1.45;
-}
-
-.beko-telegram-brand {
-  display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 1.1rem;
-  color: #229ed9;
-  background: #e4f4fc;
-}
-
-.beko-telegram-brand svg {
-  width: 1.9rem;
-  height: 1.9rem;
-}
-
 .beko-action-copy {
   min-width: 0;
   flex: 1;
@@ -1734,6 +1702,89 @@
   background: #edf2ed;
 }
 
+/* Light financial flow surfaces for withdrawal: retain all gates and fee notices. */
+.nbc-light-financial {
+  color: #202a43;
+  background: #f1f3f8 !important;
+}
+.nbc-light-financial .beko-topbar {
+  background: #fff;
+  border-color: #dce1eb;
+}
+.nbc-light-financial .beko-content { color: #202a43; }
+.nbc-light-financial .beko-withdraw-balance {
+  color: #fff;
+  border-color: #35415d;
+  background: linear-gradient(125deg, #202a43, #344562);
+  box-shadow: 0 12px 26px rgba(32, 42, 67, .13);
+}
+.nbc-light-financial .beko-input {
+  border-color: #cbd3df;
+  color: #202a43;
+  background: #fff;
+}
+.nbc-light-financial .beko-section-heading h2,
+.nbc-light-financial .beko-field-label { color: #202a43; }
+.nbc-light-financial .beko-section-heading span,
+.nbc-light-financial .beko-content .text-\[\#a9b4cf\],
+.nbc-light-financial .beko-content .text-\[\#668078\] { color: #687589 !important; }
+.nbc-light-financial .beko-wallet-option,
+.nbc-light-financial .beko-panel {
+  border-color: #dce1eb;
+  color: #202a43;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(32, 42, 67, .05);
+}
+.nbc-light-financial .beko-wallet-option.is-selected {
+  border-color: #147f70;
+  background: #eef7f4;
+  box-shadow: inset 0 0 0 1px #147f70;
+}
+.nbc-light-financial .beko-wallet-option small { color: #687589 !important; }
+.nbc-light-financial .beko-notice {
+  border-color: #dce1eb;
+  color: #536176;
+  background: #fff;
+}
+.nbc-light-financial .beko-notice strong,
+.nbc-light-financial .beko-panel strong { color: #202a43; }
+.nbc-light-financial .beko-alert {
+  border-color: #e8d6b4;
+  color: #725525;
+  background: #fff8e9;
+}
+.nbc-light-financial .beko-alert.is-danger {
+  border-color: #edc7c3;
+  color: #8a3f3a;
+  background: #fff2ef;
+}
+.nbc-light-financial .beko-inline-link { color: #147f70; }
+.nbc-light-financial .beko-primary-button { color: #fff; background: #147f70; }
+.nbc-light-financial .beko-primary-button:hover:not(:disabled) { background: #106b5e; }
+.nbc-light-financial .beko-withdraw-dock {
+  border-color: #dce1eb;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 -10px 28px rgba(32, 42, 67, .08);
+}
+.nbc-light-financial .beko-withdraw-summary span { color: #687589; }
+.nbc-light-financial .beko-withdraw-summary strong { color: #202a43; }
+
+.beko-whatsapp-link {
+  min-height: 6rem;
+  background: linear-gradient(115deg, #fffefa, #f1f7f3);
+}
+.beko-whatsapp-brand {
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 1rem;
+  color: #147f70;
+  background: #e5f3ed;
+}
+.beko-whatsapp-brand svg { width: 1.55rem; height: 1.55rem; }
+
 .beko-product-days {
   display: flex;
   align-items: center;
@@ -2151,73 +2202,6 @@
   font-size: .72rem;
   letter-spacing: .025em;
 }
-.nbc-team-summary {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .7rem;
-  margin-top: .9rem;
-}
-.nbc-team-summary-card {
-  position: relative;
-  display: grid;
-  min-width: 0;
-  min-height: 7.8rem;
-  align-content: start;
-  padding: .85rem .9rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .44);
-  border-radius: 1.2rem;
-  color: #fff;
-  box-shadow: 0 7px 16px rgba(27, 40, 69, .13);
-}
-.nbc-team-summary-card::after {
-  position: absolute;
-  right: -1.6rem;
-  bottom: -2.7rem;
-  width: 6.4rem;
-  height: 6.4rem;
-  border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 50%;
-  box-shadow: 0 0 0 .85rem rgba(255, 255, 255, .05);
-  content: "";
-  pointer-events: none;
-}
-.nbc-team-summary-card--blue { background: linear-gradient(135deg, #397edb, #2454b3); }
-.nbc-team-summary-card--green { background: linear-gradient(135deg, #13ad87, #07866e); }
-.nbc-team-summary-card--violet { background: linear-gradient(135deg, #8755de, #6833bd); }
-.nbc-team-summary-card--orange { background: linear-gradient(135deg, #f4863e, #d85924); }
-.nbc-team-summary-icon {
-  display: grid;
-  width: 2.15rem;
-  height: 2.15rem;
-  place-items: center;
-  margin-bottom: .35rem;
-  border-radius: .75rem;
-  color: white;
-  background: rgba(255, 255, 255, .19);
-}
-.nbc-team-summary-label {
-  position: absolute;
-  top: 1rem;
-  right: .6rem;
-  left: 3.35rem;
-  color: rgba(255, 255, 255, .89);
-  font-size: .7rem;
-  line-height: 1.25;
-}
-.nbc-team-summary-card strong {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  margin-top: .48rem;
-  font-size: clamp(1.15rem, 5vw, 1.48rem);
-  font-weight: 900;
-  letter-spacing: -.045em;
-  font-variant-numeric: tabular-nums;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.nbc-team-summary-card small { position: relative; z-index: 1; margin-top: -.08rem; color: rgba(255, 255, 255, .86); font-size: .68rem; font-weight: 700; }
 .nbc-team-levels { margin-top: 1.05rem; }
 .nbc-team-level-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-bottom: 1.2rem; }
 .nbc-team-level-tab {
@@ -2339,8 +2323,6 @@
   .nbc-team-page { padding-inline: 1.5rem; }
   .nbc-team-header { min-height: 5.6rem; }
   .nbc-team-page .nbc-team-invite { padding: 1.35rem; }
-  .nbc-team-summary { gap: .85rem; }
-  .nbc-team-summary-card { min-height: 8.2rem; padding: 1rem; }
   .nbc-team-level-card { padding: 1rem; }
 }
 @media (max-width: 380px) {
@@ -2348,9 +2330,6 @@
   .nbc-team-page .nbc-team-invite { padding: .85rem; }
   .nbc-team-invite-watermark { display: none; }
   .nbc-team-invite-meta > div { padding-inline: .45rem; }
-  .nbc-team-summary { gap: .55rem; }
-  .nbc-team-summary-card { min-height: 7.4rem; padding: .72rem; }
-  .nbc-team-summary-label { right: .35rem; left: 3rem; font-size: .65rem; }
   .nbc-team-level-tabs { gap: .35rem; }
   .nbc-team-level-tab { gap: .2rem; padding-inline: .25rem; }
   .nbc-team-level-tab span { font-size: .69rem; }

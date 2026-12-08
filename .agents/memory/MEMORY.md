@@ -8,4 +8,4 @@
 - [Plesk frontend/API readiness](plesk-frontend-api-split.md) — probe the API separately; background default seeding must not block requests once core dependencies are ready.
 - [AshTech webhook signatures](ashtech-webhook-signatures.md) — signatures are account-optional; unsigned callbacks must only trigger server-side transaction verification.
 - [AshTech status aliases](ashtech-status-aliases.md) — verified transaction responses may use `success` where Direct API docs list `completed`.
-- [Telegram support policy](beko-telegram-support.md) — use external Telegram channel/support links instead of in-app user/admin chat; preserve historical chat data.
+- [NBC WhatsApp support](whatsapp-support.md) — configure only a WhatsApp channel, discussion group, and public support link; preserve historical support data.

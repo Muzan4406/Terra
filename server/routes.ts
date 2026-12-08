@@ -44,16 +44,16 @@ import {
 import { z } from "zod";
 import connectPgSimple from "connect-pg-simple";
 import multer from "multer";
+import { getWhatsAppUrl, isWhatsAppUrl } from "@shared/whatsapp-url";
 
 const SessionStore = connectPgSimple(session);
 const ELIGIBLE_COUNTRY_CODES = new Set<string>(
   ELIGIBLE_COUNTRIES.map((country) => country.code),
 );
 const adminSettingsPatchSchema = z.object({
-  customerService: z.string().url("URL invalide").or(z.literal("")).optional(),
-  officialChannel: z.string().url("URL invalide").or(z.literal("")).optional(),
-  discussionGroup: z.string().url("URL invalide").or(z.literal("")).optional(),
-  telegramGroup: z.string().url("URL invalide").or(z.literal("")).optional(),
+  customerService: z.string().trim().refine(isWhatsAppUrl, "Utilisez un lien WhatsApp officiel.").optional(),
+  officialChannel: z.string().trim().refine(isWhatsAppUrl, "Utilisez un lien WhatsApp officiel.").optional(),
+  discussionGroup: z.string().trim().refine(isWhatsAppUrl, "Utilisez un lien WhatsApp officiel.").optional(),
   ...businessSettingsFieldsSchema.partial().shape,
 });
 const ASHTECH_COUNTRIES_SETTING = "ashtechEnabledCountries";
@@ -1976,10 +1976,9 @@ export async function registerRoutes(
     const settings = await storage.getAllSettings();
     const businessSettings = resolvePlatformBusinessSettings(settings);
     res.json({
-      customerService: settings.customerService || "",
-      officialChannel: settings.officialChannel || "",
-      discussionGroup: settings.discussionGroup || "",
-      telegramGroup: settings.telegramGroup || "",
+      customerService: getWhatsAppUrl(settings.customerService) || "",
+      officialChannel: getWhatsAppUrl(settings.officialChannel) || "",
+      discussionGroup: getWhatsAppUrl(settings.discussionGroup) || "",
       ...businessSettings,
     });
   }));
@@ -2578,10 +2577,9 @@ export async function registerRoutes(
     const settings = await storage.getAllSettings();
     const businessSettings = resolvePlatformBusinessSettings(settings);
     res.json({
-      customerService: settings.customerService || "",
-      officialChannel: settings.officialChannel || "",
-      discussionGroup: settings.discussionGroup || "",
-      telegramGroup: settings.telegramGroup || "",
+      customerService: getWhatsAppUrl(settings.customerService) || "",
+      officialChannel: getWhatsAppUrl(settings.officialChannel) || "",
+      discussionGroup: getWhatsAppUrl(settings.discussionGroup) || "",
       ...businessSettings,
     });
   }));
@@ -2629,7 +2627,6 @@ export async function registerRoutes(
       "customerService",
       "officialChannel",
       "discussionGroup",
-      "telegramGroup",
     ] as const) {
       if (payload[key] !== undefined) {
         settingsToSave[key] = payload[key];

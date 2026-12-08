@@ -8,10 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MoneyDisplay } from "@/components/money-display";
-import { CountryFlagIcon, getCountryName } from "@/components/country-select";
+import { getCountryName } from "@/components/country-select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { ArrowLeft, Search, Check, X, Clock, Loader2 } from "lucide-react";
+import { Search, Check, X, Clock, Loader2 } from "lucide-react";
 import type { ClientUser, Withdrawal, Wallet } from "@shared/schema";
 
 interface WithdrawalWithDetails extends Withdrawal {
@@ -76,9 +76,6 @@ export default function AdminWithdrawalsPage() {
     <div className="nbc-admin-route nbc-admin-route--withdrawals min-h-screen bg-background">
       <div className="nbc-admin-layout max-w-4xl mx-auto">
         <header className="nbc-admin-header flex items-center gap-4 p-4 bg-card border-b border-card-border">
-          <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
           <h1 className="text-xl font-bold">Demandes de retrait</h1>
         </header>
 
@@ -151,7 +148,7 @@ export default function AdminWithdrawalsPage() {
                         <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                           <p><span className="text-muted-foreground">Nom compte:</span> {withdrawal.wallet.accountName}</p>
                           <p><span className="text-muted-foreground">Numéro:</span> {withdrawal.wallet.accountNumber}</p>
-                          <p className="flex items-center gap-1.5"><span className="text-muted-foreground">Pays:</span> <CountryFlagIcon code={withdrawal.wallet.country} className="h-5 w-5" /> {getCountryName(withdrawal.wallet.country)}</p>
+                          <p><span className="text-muted-foreground">Pays:</span> {getCountryName(withdrawal.wallet.country)}</p>
                           <p><span className="text-muted-foreground">Moyen:</span> {withdrawal.wallet.paymentMethod}</p>
                           <p><span className="text-muted-foreground">Frais:</span> <MoneyDisplay amount={withdrawal.feeAmount} /></p>
                           <p><span className="text-muted-foreground">Utilisateur:</span> {withdrawal.user.fullName}</p>

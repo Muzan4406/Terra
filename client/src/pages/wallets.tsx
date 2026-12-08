@@ -3,18 +3,16 @@ import { useAuth } from "@/lib/auth";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useLocation } from "wouter";
 import { walletSchema } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { CountryFlagIcon, CountrySelect, getCountryName } from "@/components/country-select";
+import { CountrySelect, getCountryName } from "@/components/country-select";
 import { PaymentMethodSelect } from "@/components/payment-method-select";
-import { PaymentMethodPngIcon } from "@/components/beko-icons";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { ArrowLeft, Plus, CreditCard, Trash2, Loader2 } from "lucide-react";
+import { Plus, CreditCard, Trash2, Loader2 } from "lucide-react";
 import type { z } from "zod";
 import type { Wallet } from "@shared/schema";
 import "./beko-pages.css";
@@ -23,7 +21,6 @@ type WalletFormData = z.infer<typeof walletSchema>;
 
 export default function WalletsPage() {
   const { user } = useAuth();
-  const [, navigate] = useLocation();
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -99,19 +96,7 @@ export default function WalletsPage() {
     <div className="beko-page">
       <div className="beko-shell">
         <header className="beko-topbar">
-          <button
-            type="button"
-            className="beko-back"
-            onClick={() => navigate("/account")}
-            aria-label="Retour au compte"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <span className="beko-brand">NBC</span>
           <h1>Mes portefeuilles</h1>
-          <span className="beko-balance-mark" aria-hidden="true">
-            <CreditCard size={19} />
-          </span>
         </header>
 
         <main className="beko-content">
@@ -235,14 +220,12 @@ export default function WalletsPage() {
                 {wallets?.map((wallet) => (
                   <article key={wallet.id} className="beko-panel p-3">
                     <div className="flex items-center gap-3">
-                      <PaymentMethodPngIcon method={wallet.paymentMethod} className="h-12 w-12 rounded-2xl p-1.5" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-bold text-[#14392f]">{wallet.accountName}</p>
                         <p className="truncate text-sm text-[#527268]">
                           {wallet.paymentMethod} · {wallet.accountNumber}
                         </p>
                         <p className="mt-1 flex items-center gap-1.5 text-xs text-[#668078]">
-                          <CountryFlagIcon code={wallet.country} className="h-4 w-4" />
                           {getCountryName(wallet.country)}
                         </p>
                       </div>
