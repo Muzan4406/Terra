@@ -22,6 +22,10 @@ import {
   type ProductCategory,
 } from "@shared/schema";
 import { getProductImageMap } from "@shared/product-images";
+import {
+  hasConsistentProductReturns,
+  PRODUCT_RETURN_TERMS_ERROR,
+} from "@shared/product-returns";
 
 const productFormSchema = z.object({
   name: z.string().trim().min(1, "Le nom du produit est requis"),
@@ -226,6 +230,20 @@ export default function AdminProductsPage() {
   };
 
   const onSubmit = (data: ProductFormData) => {
+    const returnTermsChanged =
+      !editingProduct ||
+      data.dailyReturn !== editingProduct.dailyReturn ||
+      data.duration !== editingProduct.duration ||
+      data.totalReturn !== editingProduct.totalReturn;
+    if (returnTermsChanged && !hasConsistentProductReturns(data)) {
+      form.setError("totalReturn", {
+        type: "manual",
+        message: PRODUCT_RETURN_TERMS_ERROR,
+      });
+      return;
+    }
+    form.clearErrors("totalReturn");
+
     const saveData: ProductSaveData = {
       ...data,
       activityAvailableAt:

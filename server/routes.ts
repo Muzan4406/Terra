@@ -17,6 +17,10 @@ import { getWithdrawalHoursForCountry, isWithdrawalWindowOpen } from "@shared/wi
 import { getNextProductImage } from "@shared/product-images";
 import { PRODUCT_CYCLE_DAY_MS } from "@shared/product-maturity";
 import {
+  hasConsistentProductReturns,
+  PRODUCT_RETURN_TERMS_ERROR,
+} from "@shared/product-returns";
+import {
   getProductPurchaseBlockReason,
   hasActiveFixedPlan,
 } from "@shared/product-purchase-policy";
@@ -971,6 +975,11 @@ export async function registerRoutes(
         }
         if (result.reason === "product_not_found") {
           return res.status(404).json({ message: "Produit non trouvé" });
+        }
+        if (result.reason === "invalid_return_terms") {
+          return res.status(409).json({
+            message: "Ce produit a des paramètres de rendement incohérents. L’administration doit corriger le total annoncé.",
+          });
         }
         if (result.reason === "user_not_found") {
           return res.status(404).json({ message: "Utilisateur non trouvé" });
@@ -2057,6 +2066,13 @@ export async function registerRoutes(
     activityAvailableAt: z.string().datetime({ offset: true }).nullable().optional(),
     isActive: z.boolean().default(true),
   }).strict().superRefine((data, context) => {
+    if (!hasConsistentProductReturns(data)) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: PRODUCT_RETURN_TERMS_ERROR,
+        path: ["totalReturn"],
+      });
+    }
     if (data.category === "activities" && data.isActive && !data.activityAvailableAt) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
@@ -2104,6 +2120,21 @@ export async function registerRoutes(
       const existingProduct = await storage.getProduct(req.params.id);
       if (!existingProduct) {
         return res.status(404).json({ message: "Produit non trouvé" });
+      }
+
+      const returnTermsChanged =
+        (updates.dailyReturn !== undefined && updates.dailyReturn !== existingProduct.dailyReturn) ||
+        (updates.duration !== undefined && updates.duration !== existingProduct.duration) ||
+        (updates.totalReturn !== undefined && updates.totalReturn !== existingProduct.totalReturn);
+      if (
+        returnTermsChanged &&
+        !hasConsistentProductReturns({
+          dailyReturn: updates.dailyReturn ?? existingProduct.dailyReturn,
+          duration: updates.duration ?? existingProduct.duration,
+          totalReturn: updates.totalReturn ?? existingProduct.totalReturn,
+        })
+      ) {
+        return res.status(400).json({ message: PRODUCT_RETURN_TERMS_ERROR });
       }
 
       const nextCategory = updates.category ?? existingProduct.category;

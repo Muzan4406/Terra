@@ -18,6 +18,7 @@ import {
   getProductPurchaseBlockReason,
 } from "@shared/product-purchase-policy";
 import { PRODUCT_CYCLE_DAY_MS } from "@shared/product-maturity";
+import { hasConsistentProductReturns } from "@shared/product-returns";
 import {
   calculateDailyProductCredit,
   calculatePendingProductCredit,
@@ -57,6 +58,7 @@ export type ProductPurchaseResult =
       reason:
         | "user_not_found"
         | "product_not_found"
+        | "invalid_return_terms"
         | "insufficient_balance"
         | "fixed_plan_required"
         | "activity_schedule_required"
@@ -615,6 +617,9 @@ export class DatabaseStorage implements IStorage {
         .where(and(eq(products.id, productId), eq(products.isActive, true)))
         .for("update");
       if (!product) return { success: false, reason: "product_not_found" };
+      if (!hasConsistentProductReturns(product)) {
+        return { success: false, reason: "invalid_return_terms" };
+      }
 
       const [launchSetting] = await tx.select()
         .from(platformSettings)
