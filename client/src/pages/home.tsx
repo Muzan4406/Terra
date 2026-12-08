@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { getTelegramUrl } from "@/lib/telegram-url";
 import { Link } from "wouter";
-import { ArrowDownToLine, ArrowUpFromLine, ArrowRight, CircleHelp, TrendingUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface PlatformSettings {
   telegramGroup?: string | null;
@@ -70,15 +70,6 @@ export default function HomePage() {
             <div><span>Solde disponible</span><strong data-testid="text-account-balance">{formatNumber(user.balance)} <small>FCFA</small></strong></div>
           </div>
           <Link href="/account" className="dashboard-balance-link">Détails du compte <ArrowRight size={16}/></Link>
-        </section>
-        <section className="dashboard-section">
-          <div className="dashboard-section-title"><h2>Actions</h2></div>
-          <div className="dashboard-actions">
-            <Link href="/deposit" className="dashboard-action"><span className="dashboard-action-icon"><ArrowDownToLine/></span><strong>Déposer</strong><small>Alimenter le compte</small></Link>
-            <Link href="/withdraw" className="dashboard-action"><span className="dashboard-action-icon"><ArrowUpFromLine/></span><strong>Retirer</strong><small>Recevoir vos fonds</small></Link>
-            <Link href="/invest" className="dashboard-action"><span className="dashboard-action-icon"><TrendingUp/></span><strong>Investir</strong><small>Voir les plans fixes</small></Link>
-            <Link href="/about" className="dashboard-action"><span className="dashboard-action-icon"><CircleHelp/></span><strong>À propos</strong><small>Découvrir NBC</small></Link>
-          </div>
         </section>
       </main>
 
