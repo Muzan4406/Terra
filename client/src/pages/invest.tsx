@@ -6,7 +6,6 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { Loader2, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandLogo } from "@/components/brand-logo";
-import { getProductImageMap } from "@shared/product-images";
 import { type Product, type UserProduct } from "@shared/schema";
 import type { ProductPurchaseBlockReason } from "@shared/product-purchase-policy";
 
@@ -74,7 +73,6 @@ export default function InvestPage() {
   };
 
   const products = catalog?.products;
-  const productImageMap = getProductImageMap(products ?? []);
   const visibleProducts = (products ?? []).filter((product) => product.category === "fixed");
 
   if (!user || isLoading) {
@@ -130,7 +128,6 @@ export default function InvestPage() {
             </div>
           ) : (
           visibleProducts.map((product) => {
-            const imageUrl = productImageMap.get(product.id);
             return (
               <div
                 key={product.id}
@@ -138,16 +135,7 @@ export default function InvestPage() {
               >
                 <div className="flex items-start gap-3">
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-100 bg-white">
-                    {imageUrl ? (
-                      <img
-                        src={imageUrl}
-                        alt={product.name}
-                        className="h-full w-full object-contain"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <Package className="h-8 w-8 text-gray-300" aria-hidden="true" />
-                    )}
+                    <BrandLogo className="h-16 w-16 object-contain" alt="" />
                   </div>
 
                   <div className="min-w-0 flex-1">
