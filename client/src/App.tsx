@@ -9,7 +9,6 @@ import NotFound from "@/pages/not-found";
 import LoginPage from "@/pages/auth/login";
 import RegisterPage from "@/pages/auth/register";
 import HomePage from "@/pages/home";
-import TasksPage from "@/pages/tasks";
 import InvestPage from "@/pages/invest";
 import AccountPage from "@/pages/account";
 import DepositPage from "@/pages/deposit";
@@ -173,11 +172,6 @@ function Router() {
       <Route path="/">
         <ProtectedRoute>
           <HomePage />
-        </ProtectedRoute>
-      </Route>
-      <Route path="/tasks">
-        <ProtectedRoute>
-          <TasksPage />
         </ProtectedRoute>
       </Route>
       <Route path="/invest">

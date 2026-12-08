@@ -121,8 +121,8 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
   referralCode: text("referral_code").notNull().unique(),
   referrerId: varchar("referrer_id", { length: 36 }),
-  depositBalance: integer("balance").notNull().default(0),
-  withdrawalBalance: integer("withdrawal_balance").notNull().default(0),
+  balance: integer("balance").notNull().default(0),
+  legacyWithdrawalBalance: integer("withdrawal_balance").notNull().default(0),
   todayEarnings: integer("today_earnings").notNull().default(0),
   totalEarnings: integer("total_earnings").notNull().default(0),
   totalDeposits: integer("total_deposits").notNull().default(0),
@@ -364,8 +364,8 @@ export const bonusCodeUsagesRelations = relations(bonusCodeUsages, ({ one }) => 
 
 export const insertUserSchema = createInsertSchema(users).omit({ 
   id: true, 
-  depositBalance: true,
-  withdrawalBalance: true,
+  balance: true,
+  legacyWithdrawalBalance: true,
   todayEarnings: true,
   totalEarnings: true,
   totalDeposits: true,
@@ -500,6 +500,7 @@ export const supportAttachmentsRelations = relations(supportAttachments, ({ one 
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+export type ClientUser = Omit<User, "legacyWithdrawalBalance" | "password">;
 export type Product = typeof products.$inferSelect;
 export type UserProduct = typeof userProducts.$inferSelect;
 export function createProductTermsSnapshot(product: Product): ProductTermsSnapshot {

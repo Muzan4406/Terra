@@ -20,7 +20,7 @@ import {
   Unlock, Award, Key, Wallet, Loader2, ChevronRight, Trash2, Crown,
   TrendingUp, ArrowDownCircle, UserCheck, CreditCard
 } from "lucide-react";
-import type { User, Product } from "@shared/schema";
+import type { ClientUser, Product } from "@shared/schema";
 
 interface UserProductItem {
   id: string;
@@ -35,7 +35,7 @@ interface UserProductItem {
   };
 }
 
-interface UserWithDetails extends User {
+interface UserWithDetails extends ClientUser {
   referralCount: number;
   productCount: number;
   totalInvestment: number;
@@ -60,8 +60,7 @@ export default function AdminUsersPage() {
     "all" | "active_products" | "banned" | "blocked" | "promoter" | "admin"
   >("all");
   const [selectedUser, setSelectedUser] = useState<UserWithDetails | null>(null);
-  const [editDepositBalance, setEditDepositBalance] = useState("");
-  const [editWithdrawalBalance, setEditWithdrawalBalance] = useState("");
+  const [editBalance, setEditBalance] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [selectedProductId, setSelectedProductId] = useState("");
   const [managingUserId, setManagingUserId] = useState<string | null>(null);
@@ -205,7 +204,7 @@ export default function AdminUsersPage() {
   const activeUsersInResults =
     filteredUsers?.filter((candidate) => candidate.activeProducts.length > 0) ?? [];
   const activeAccountsTotalBalance = activeUsersInResults.reduce(
-    (total, candidate) => total + candidate.depositBalance + candidate.withdrawalBalance,
+    (total, candidate) => total + candidate.balance,
     0,
   );
 
@@ -329,11 +328,7 @@ export default function AdminUsersPage() {
                         <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
                           <span className="flex items-center gap-1">
                             <Wallet className="h-3 w-3" />
-                            Dépôt <MoneyDisplay amount={u.depositBalance} />
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Wallet className="h-3 w-3" />
-                            Retrait <MoneyDisplay amount={u.withdrawalBalance} />
+                            Solde <MoneyDisplay amount={u.balance} />
                           </span>
                           <span className="flex items-center gap-1">
                             <TrendingUp className="h-3 w-3 text-green-600" />
@@ -394,8 +389,7 @@ export default function AdminUsersPage() {
                             className="gap-1"
                             onClick={() => {
                               setSelectedUser(u);
-                              setEditDepositBalance(u.depositBalance.toString());
-                              setEditWithdrawalBalance(u.withdrawalBalance.toString());
+                              setEditBalance(u.balance.toString());
                               setManagingUserId(u.id);
                             }}
                           >
@@ -409,29 +403,21 @@ export default function AdminUsersPage() {
                           </DialogHeader>
                           <div className="space-y-4">
                             <div className="space-y-2">
-                              <Label>Modifier le solde</Label>
+                              <Label htmlFor="edit-account-balance">Solde disponible</Label>
                               <div className="flex gap-2">
                                 <Input
-                                  type="number"
-                                  value={editDepositBalance}
-                                  onChange={(e) => setEditDepositBalance(e.target.value)}
-                                  data-testid="input-deposit-balance"
-                                />
-                                <Label htmlFor="edit-withdrawal-balance">Solde retrait</Label>
-                                <Input
-                                  id="edit-withdrawal-balance"
+                                  id="edit-account-balance"
                                   type="number"
                                   min="0"
-                                  value={editWithdrawalBalance}
-                                  onChange={(e) => setEditWithdrawalBalance(e.target.value)}
-                                  data-testid="input-withdrawal-balance"
+                                  value={editBalance}
+                                  onChange={(e) => setEditBalance(e.target.value)}
+                                  data-testid="input-account-balance"
                                 />
                                 <Button
                                   onClick={() => updateUserMutation.mutate({
                                     userId: u.id,
                                     updates: {
-                                      depositBalance: parseInt(editDepositBalance),
-                                      withdrawalBalance: parseInt(editWithdrawalBalance),
+                                      balance: parseInt(editBalance),
                                     }
                                   })}
                                   disabled={updateUserMutation.isPending}

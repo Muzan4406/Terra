@@ -26,6 +26,7 @@ Terra is an investment platform for 4 French-speaking African countries: Burkina
 - **Withdrawal Limit**: 3 per day
 - **Withdrawal Hours**: 10h-17h
 - **Withdrawal Requirements**: User must have made a deposit AND purchased a VIP product
+- **Unified balance**: Deposits, bonuses, commissions, and investment gains share one available balance; purchases and withdrawals use that same balance.
 - **Effective date**: Updated bonus, commission, minimum-withdrawal, and fee settings apply to future operations; existing balances, commissions, and withdrawal requests are not recalculated.
 - **Fixed products**: Repeat purchases are unlimited.
 - **Wellness products**: A user may buy another Wellness product only after the active one has completed.
@@ -56,7 +57,6 @@ Terra is an investment platform for 4 French-speaking African countries: Burkina
 │   └── pages/
 │       ├── auth/         # Login, Register
 │       ├── home.tsx      # Dashboard
-│       ├── tasks.tsx     # Task rewards
 │       ├── invest.tsx    # VIP products
 │       ├── team.tsx      # Referral stats
 │       ├── account.tsx   # User profile

@@ -1,3 +1,31 @@
+.nbc-account-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 2.5rem;
+  padding: 0 .2rem;
+  color: #667589;
+}
+.nbc-account-phone { font-size: .86rem; font-weight: 750; }
+.nbc-account-code {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: #667589;
+  font-size: .72rem;
+}
+.nbc-account-code button {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid #dce2eb;
+  border-radius: 50%;
+  color: #202a43;
+  background: white;
+}
+
 .beko-page {
   --beko-ink: #14392f;
   --beko-muted: #668078;
@@ -299,6 +327,15 @@
 .beko-balance-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.beko-balance-grid.nbc-single-balance {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.beko-balance-grid.nbc-single-balance .beko-balance-cell {
+  padding-left: .4rem;
+  border: 0;
 }
 
 .beko-balance-cell {
@@ -1879,9 +1916,10 @@
 .nbc-team-error { display: grid; justify-items: start; gap: .5rem; padding: 1.2rem; border: 1px solid #f0c7c7; border-radius: 1rem; color: #872f36; background: #fff4f4; }
 .nbc-team-error span { color: #6d5557; font-size: .84rem; }
 .nbc-team-error button { color: #202a43; font-size: .82rem; font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .nbc-team-page { padding: 4.25rem 1rem 1rem; }
   .nbc-team-layout { gap: .8rem; }
+  .nbc-team-overview { grid-template-columns: 1fr; gap: .65rem; }
   .nbc-team-hero { min-height: 12rem; padding: 1.35rem; border-radius: 1rem; }
   .nbc-team-hero h1 { font-size: clamp(2rem, 7vw, 3rem); }
   .nbc-team-hero-copy>p:last-child { max-width: 25rem; font-size: .85rem; }

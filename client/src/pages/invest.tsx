@@ -98,14 +98,10 @@ export default function InvestPage() {
           <h1 className="text-base font-bold text-gray-800">Investir</h1>
         </header>
 
-        <div className="mx-4 mt-3 grid grid-cols-2 gap-3">
+        <div className="mx-4 mt-3">
           <div className="rounded-2xl border border-border bg-card p-3">
-            <p className="text-xs text-muted-foreground">Solde dépôt</p>
-            <p className="mt-1 text-lg font-bold tabular-nums">{formatNumber(user.depositBalance)} F</p>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-3">
-            <p className="text-xs text-muted-foreground">Solde retrait</p>
-            <p className="mt-1 text-lg font-bold tabular-nums">{formatNumber(user.withdrawalBalance)} F</p>
+            <p className="text-xs text-muted-foreground">Solde disponible</p>
+            <p className="mt-1 text-lg font-bold tabular-nums">{formatNumber(user.balance)} F</p>
           </div>
         </div>
 

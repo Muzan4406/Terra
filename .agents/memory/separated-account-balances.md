@@ -1,10 +1,10 @@
 ---
-name: Separated account balances
-description: User-approved rules for how the app treats deposits, withdrawals, and financial credits.
+name: Unified account balance
+description: User-approved rule for making deposits, earnings, and withdrawals share one balance.
 ---
 
-Existing account balances remain in the deposit balance. Product purchases spend from the deposit balance first, then the withdrawal balance. Withdrawal requests debit only the withdrawal balance. Product gains stay locked throughout the administrator-defined product duration; after maturity, the user must collect them manually. Credit the product's total announced return saved at purchase only to the withdrawal balance, and never pay it automatically. Approved proof commissions also credit the withdrawal balance.
+The user chose one fungible balance for every account. Deposits, bonuses, commissions, and collected investment gains all add to it; investments and withdrawals debit from it. Historic funds in the former withdrawal balance remain available as part of the unified total. Keep the old database column only as a compatibility store until its values have been consumed or safely migrated; never expose it as a separate user balance.
 
-**Why:** The user requested manual collection at maturity and selected the product's total announced amount as the payout. Existing account balances and historical records must remain unchanged.
+**Why:** The user explicitly chose to merge both account balances so every fund can be used for any eligible account operation.
 
-**How to apply:** Use the purchase snapshot for the duration and payout amount. Enforce maturity and one-time collection on the server in a transaction; credit withdrawal balance and record one earnings entry. Do not move historical balances automatically.
+**How to apply:** Show and return one total balance. Credit new funds to the canonical balance, and allow both canonical and legacy amounts to fund purchases and withdrawals. Preserve the existing maturity and manual collection rules for investment gains.

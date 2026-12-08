@@ -85,13 +85,13 @@ export default function MyProductsPage() {
       );
       return response.json() as Promise<{
         amount: number;
-        withdrawalBalance: number;
+        balance: number;
       }>;
     },
     onSuccess: (result) => {
       toast({
         title: "Gains collectés",
-        description: `${formatMoney(result.amount)} FCFA ont été crédités sur votre solde de retrait.`,
+        description: `${formatMoney(result.amount)} FCFA ont été ajoutés à votre solde disponible.`,
       });
       void queryClient.invalidateQueries({
         queryKey: ["/api/user/products"],
@@ -127,7 +127,7 @@ export default function MyProductsPage() {
           <section className="beko-hero">
             <p className="beko-eyebrow">Votre portefeuille NBC</p>
             <h2>Suivez vos produits.</h2>
-            <p>Consultez vos produits et leurs gains bloqués. À l’échéance, utilisez le bouton de collecte pour créditer les gains sur votre solde de retrait.</p>
+            <p>Consultez vos produits et leurs gains bloqués. À l’échéance, utilisez le bouton de collecte pour ajouter les gains à votre solde disponible.</p>
           </section>
 
           <div className="beko-content">
@@ -228,7 +228,7 @@ export default function MyProductsPage() {
                             <LockKeyhole size={18} aria-hidden="true" />
                             <span>
                               {maturity.isMatured
-                                ? "Le cycle est terminé. Collectez vos gains pour les créditer sur votre solde de retrait."
+                                ? "Le cycle est terminé. Collectez vos gains pour les ajouter à votre solde disponible."
                                 : `Les gains restent bloqués jusqu’à la fin du cycle de ${duration} jours défini par l’administration.`}
                             </span>
                           </div>
@@ -310,9 +310,9 @@ export default function MyProductsPage() {
                             <LockKeyhole size={18} aria-hidden="true" />
                             <span>
                               {payoutAlreadyCollected
-                                ? "Les gains ont déjà été crédités sur votre solde de retrait."
+                                ? "Les gains ont déjà été ajoutés à votre solde disponible."
                                 : maturity.isMatured
-                                  ? "Le cycle est terminé. Collectez vos gains pour les créditer sur votre solde de retrait."
+                                  ? "Le cycle est terminé. Collectez vos gains pour les ajouter à votre solde disponible."
                                   : "La collecte sera disponible à la fin du cycle."}
                             </span>
                           </div>

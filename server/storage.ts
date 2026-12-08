@@ -49,8 +49,7 @@ export type ProductPurchaseResult =
   | {
       success: true;
       userProduct: UserProduct;
-      depositBalance: number;
-      withdrawalBalance: number;
+      balance: number;
     }
   | {
       success: false;
@@ -69,7 +68,7 @@ export type ProductCollectionResult =
   | {
       success: true;
       amount: number;
-      withdrawalBalance: number;
+      balance: number;
     }
   | {
       success: false;
@@ -148,6 +147,7 @@ export interface IStorage {
   getUserByReferralCode(code: string): Promise<User | undefined>;
   createUser(user: Omit<InsertUser, "referralCode"> & { referralCode?: string }): Promise<User>;
   updateUser(id: string, updates: Partial<User>): Promise<User | undefined>;
+  creditUserBalance(id: string, amount: number): Promise<User | undefined>;
   getAllUsers(filter?: string): Promise<User[]>;
   getUsersByIds(userIds: string[]): Promise<User[]>;
   getAdminUserMetrics(userIds: string[]): Promise<Map<string, {
@@ -353,7 +353,7 @@ export class DatabaseStorage implements IStorage {
       ...userData,
       password: hashedPassword,
       referralCode,
-      withdrawalBalance: signupBonus,
+      balance: signupBonus,
     }).returning();
     
     await this.createEarning({
@@ -372,6 +372,14 @@ export class DatabaseStorage implements IStorage {
       updates.password = await bcrypt.hash(updates.password, 10);
     }
     const [user] = await db.update(users).set(updates).where(eq(users.id, id)).returning();
+    return user || undefined;
+  }
+
+  async creditUserBalance(id: string, amount: number): Promise<User | undefined> {
+    const [user] = await db.update(users).set({
+      balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${amount}`,
+      legacyWithdrawalBalance: 0,
+    }).where(eq(users.id, id)).returning();
     return user || undefined;
   }
 
@@ -671,18 +679,18 @@ export class DatabaseStorage implements IStorage {
       );
       if (blockReason) return { success: false, reason: blockReason };
 
-      const available = user.depositBalance + user.withdrawalBalance;
+      const available = user.balance + user.legacyWithdrawalBalance;
       if (available < product.price) {
         return { success: false, reason: "insufficient_balance" };
       }
 
-      const depositSpend = Math.min(user.depositBalance, product.price);
-      const withdrawalSpend = product.price - depositSpend;
-      const depositBalance = user.depositBalance - depositSpend;
-      const withdrawalBalance = user.withdrawalBalance - withdrawalSpend;
+      const balanceSpend = Math.min(user.balance, product.price);
+      const legacySpend = product.price - balanceSpend;
+      const balance = user.balance - balanceSpend;
+      const legacyWithdrawalBalance = user.legacyWithdrawalBalance - legacySpend;
       await tx.update(users).set({
-        depositBalance,
-        withdrawalBalance,
+        balance,
+        legacyWithdrawalBalance,
         hasProduct: true,
       }).where(eq(users.id, user.id));
 
@@ -718,7 +726,8 @@ export class DatabaseStorage implements IStorage {
           );
           if (commission > 0) {
             await tx.update(users).set({
-              withdrawalBalance: sql`${users.withdrawalBalance} + ${commission}`,
+              balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${commission}`,
+              legacyWithdrawalBalance: 0,
               referralEarnings: sql`${users.referralEarnings} + ${commission}`,
               todayEarnings: sql`${users.todayEarnings} + ${commission}`,
               totalEarnings: sql`${users.totalEarnings} + ${commission}`,
@@ -738,8 +747,7 @@ export class DatabaseStorage implements IStorage {
       return {
         success: true,
         userProduct,
-        depositBalance,
-        withdrawalBalance,
+        balance: balance + legacyWithdrawalBalance,
       };
     });
   }
@@ -873,12 +881,13 @@ export class DatabaseStorage implements IStorage {
       const [updatedUser] = await tx
         .update(users)
         .set({
-          withdrawalBalance: sql`${users.withdrawalBalance} + ${amount}`,
+          balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${amount}`,
+          legacyWithdrawalBalance: 0,
           totalEarnings: sql`${users.totalEarnings} + ${amount}`,
           todayEarnings: sql`${users.todayEarnings} + ${amount}`,
         })
         .where(eq(users.id, userId))
-        .returning({ withdrawalBalance: users.withdrawalBalance });
+        .returning({ balance: users.balance });
       if (!updatedUser) return { success: false, reason: "user_not_found" };
 
       await tx.insert(earnings).values({
@@ -892,7 +901,7 @@ export class DatabaseStorage implements IStorage {
       return {
         success: true,
         amount,
-        withdrawalBalance: updatedUser.withdrawalBalance,
+        balance: updatedUser.balance,
       };
     });
   }
@@ -1133,7 +1142,8 @@ export class DatabaseStorage implements IStorage {
 
       const [creditedUser] = await tx.update(users)
         .set({
-          depositBalance: sql`${users.depositBalance} + ${deposit.amount}`,
+          balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${deposit.amount}`,
+          legacyWithdrawalBalance: 0,
           totalDeposits: sql`${users.totalDeposits} + ${deposit.amount}`,
           hasDeposited: true,
         })
@@ -1252,7 +1262,8 @@ export class DatabaseStorage implements IStorage {
       if (user.withdrawalBlocked) {
         return { success: false, reason: "withdrawal_blocked" };
       }
-      if (user.withdrawalBalance < data.grossAmount) {
+      const availableBalance = user.balance + user.legacyWithdrawalBalance;
+      if (availableBalance < data.grossAmount) {
         return { success: false, reason: "insufficient_balance" };
       }
 
@@ -1260,8 +1271,11 @@ export class DatabaseStorage implements IStorage {
         ...data,
         status: "pending",
       }).returning();
+      const balanceSpend = Math.min(user.balance, data.grossAmount);
+      const legacySpend = data.grossAmount - balanceSpend;
       await tx.update(users).set({
-        withdrawalBalance: user.withdrawalBalance - data.grossAmount,
+        balance: user.balance - balanceSpend,
+        legacyWithdrawalBalance: user.legacyWithdrawalBalance - legacySpend,
       }).where(eq(users.id, user.id));
       return { success: true, withdrawal };
     });
@@ -1290,7 +1304,8 @@ export class DatabaseStorage implements IStorage {
       if (!rejected) return undefined;
 
       await tx.update(users).set({
-        withdrawalBalance: sql`${users.withdrawalBalance} + ${existing.grossAmount}`,
+        balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${existing.grossAmount}`,
+        legacyWithdrawalBalance: 0,
       }).where(eq(users.id, existing.userId));
       return rejected;
     });
@@ -1426,7 +1441,8 @@ export class DatabaseStorage implements IStorage {
 
       if (commission > 0) {
         await tx.update(users).set({
-          withdrawalBalance: sql`${users.withdrawalBalance} + ${commission}`,
+          balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${commission}`,
+          legacyWithdrawalBalance: 0,
           totalEarnings: sql`${users.totalEarnings} + ${commission}`,
           todayEarnings: sql`${users.todayEarnings} + ${commission}`,
         }).where(eq(users.id, approved.userId));
@@ -1702,8 +1718,7 @@ export class DatabaseStorage implements IStorage {
         referralCode: "ADMIN001",
         isAdmin: true,
         isSuperAdmin: true,
-        depositBalance: 0,
-        withdrawalBalance: 0,
+        balance: 0,
       });
     } else if (existingAdmin.isAdmin && !existingAdmin.isSuperAdmin) {
       onProgress?.("defaults.admin.update");

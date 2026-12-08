@@ -588,7 +588,7 @@ export default function DepositPage() {
             </div>
             <div>
               <span>Crédité sur</span>
-              <strong>Solde dépôt</strong>
+              <strong>Solde disponible</strong>
             </div>
           </div>
           <button

@@ -121,12 +121,9 @@ export default function AccountPage() {
     <div className="beko-page">
       <div className="beko-shell">
         <main className="beko-content">
-          <section className="beko-hero beko-fade-in">
-            <p className="beko-eyebrow">Votre espace personnel</p>
-            <h1>Mon compte</h1>
-            <p>Heureux de vous revoir.</p>
-            <p>{getCountryDialCode(user.country)} {user.phone}</p>
-            <div className="beko-profile-id">
+          <section className="nbc-account-identity">
+            <span className="nbc-account-phone">{getCountryDialCode(user.country)} {user.phone}</span>
+            <div className="nbc-account-code">
               <span>Code · {user.referralCode}</span>
               <button type="button" onClick={() => void copyReferralCode()} aria-label="Copier le code de parrainage" data-testid="button-copy-id">
                 <Copy size={14} />
@@ -134,22 +131,18 @@ export default function AccountPage() {
             </div>
           </section>
 
-          <section className="beko-balance-card" aria-label="Soldes du compte">
+          <section className="beko-balance-card" aria-label="Solde du compte">
             <div className="beko-balance-top">
               <div>
-                <p>Vos soldes disponibles</p>
+                <p>Votre solde disponible</p>
                 <strong>Compte NBC</strong>
               </div>
               <span className="beko-balance-mark"><WalletCards size={21} /></span>
             </div>
-            <div className="beko-balance-grid">
+            <div className="beko-balance-grid nbc-single-balance">
               <div className="beko-balance-cell" data-testid="text-balance">
-                <span>Solde dépôt</span>
-                <strong>{formatMoney(user.depositBalance)} FCFA</strong>
-              </div>
-              <div className="beko-balance-cell" data-testid="text-withdrawal-balance">
-                <span>Solde retrait</span>
-                <strong>{formatMoney(user.withdrawalBalance)} FCFA</strong>
+                <span>Solde disponible</span>
+                <strong>{formatMoney(user.balance)} FCFA</strong>
               </div>
             </div>
           </section>

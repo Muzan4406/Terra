@@ -11,8 +11,7 @@ interface User {
   phone: string;
   country: string;
   referralCode: string;
-  depositBalance: number;
-  withdrawalBalance: number;
+  balance: number;
   totalEarnings: number;
   isAdmin: boolean;
   hasProduct: boolean;
@@ -24,8 +23,7 @@ interface TeamMember {
   fullName: string;
   phone: string;
   country: string;
-  depositBalance: number;
-  withdrawalBalance: number;
+  balance: number;
   hasProduct: boolean;
   totalInvestment: number;
   createdAt: string;

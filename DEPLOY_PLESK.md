@@ -76,6 +76,8 @@ Avant de déployer le code qui utilise ces fonctions en production :
 
 Cette migration est additive. Elle conserve chaque valeur historique de `users.balance`, désormais traitée comme le solde dépôt, et initialise le nouveau solde retrait à zéro. Elle ajoute aussi la catégorie des produits, les gains en attente jusqu’à l’échéance et la table des preuves quotidiennes. N’exécutez pas `db:push:supabase` pour cette mise à jour et refusez tout plan qui propose de supprimer `public.session`. La migration de production n’a pas été exécutée pendant cette session.
 
+Le fonctionnement actuel de l’application réunit ces deux montants dans un seul solde disponible. Le code additionne le solde historique `users.withdrawal_balance` au solde `users.balance` et conserve l’ancienne colonne pour ne perdre aucun fonds. Ne supprimez pas cette colonne sans avoir d’abord transféré ses valeurs.
+
 ### Lancements Activité et conditions figées à l’achat
 
 Avant de déployer le code correspondant sur Plesk :

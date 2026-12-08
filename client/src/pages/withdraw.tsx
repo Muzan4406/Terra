@@ -119,7 +119,7 @@ export default function WithdrawPage() {
       });
       return;
     }
-    if (amountNum > user.withdrawalBalance) {
+    if (amountNum > user.balance) {
       toast({
         title: "Solde insuffisant",
         description: "Le montant demandé dépasse votre solde disponible pour retrait.",
@@ -149,9 +149,9 @@ export default function WithdrawPage() {
           </section>
           <div className="beko-content">
             <section className="beko-withdraw-balance">
-              <span>Disponible pour retrait</span>
-              <strong>{formatMoney(user.withdrawalBalance)} FCFA</strong>
-              <span>Votre solde dépôt reste séparé de ce montant.</span>
+              <span>Solde disponible</span>
+              <strong>{formatMoney(user.balance)} FCFA</strong>
+              <span>Utilisez votre solde pour effectuer un retrait.</span>
             </section>
 
             {!user.hasProduct && (
@@ -283,7 +283,7 @@ export default function WithdrawPage() {
         <button
           type="button"
           onClick={handleSubmit}
-          disabled={!canWithdraw || !walletReady || !platformSettings || settingsLoading || walletsLoading || walletsError || settingsError || withdrawMutation.isPending || amountNum < withdrawalMinimum || amountNum > user.withdrawalBalance}
+          disabled={!canWithdraw || !walletReady || !platformSettings || settingsLoading || walletsLoading || walletsError || settingsError || withdrawMutation.isPending || amountNum < withdrawalMinimum || amountNum > user.balance}
           className="beko-primary-button"
           data-testid="button-submit"
         >

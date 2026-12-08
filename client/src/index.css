@@ -1039,7 +1039,7 @@ strong, b, label { font-weight: 750; }
 .dashboard-action-icon svg { width:1.15rem;height:1.15rem; }
 .dashboard-action:nth-child(2) .dashboard-action-icon { color:#df2451;background:hsl(350 83% 51% / .11); }
 .dashboard-action:nth-child(3) .dashboard-action-icon { color:#158baf;background:hsl(196 92% 43% / .12); }
-.dashboard-action:nth-child(4) .dashboard-action-icon { color:#508a28;background:hsl(145 89% 36% / .11); }
+.dashboard-action:nth-child(4) .dashboard-action-icon { color:#684bc1;background:hsl(261 67% 59% / .12); }
 .dashboard-action strong { font-size:.88rem; }
 .dashboard-action small { color:hsl(var(--muted-foreground));font-size:.69rem; }
 .dashboard-lower { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem; }

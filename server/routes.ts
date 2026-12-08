@@ -11,7 +11,7 @@ import {
   REFERRAL_TASKS, PRODUCT_TASK,
   businessSettingsFieldsSchema, platformBusinessSettingsSchema,
   ELIGIBLE_COUNTRIES, productCategorySchema, createProductTermsSnapshot,
-  type Deposit, type Product, type ProductCategory,
+  type Deposit, type Product, type ProductCategory, type User,
 } from "@shared/schema";
 import { getWithdrawalHoursForCountry, isWithdrawalWindowOpen } from "@shared/withdrawal-time";
 import { getNextProductImage } from "@shared/product-images";
@@ -65,6 +65,14 @@ function isEligibleCountryCode(countryCode: string): boolean {
 function rejectSession(req: Request, res: Response) {
   req.session.destroy(() => undefined);
   return res.status(401).json({ message: "Non authentifié" });
+}
+
+function serializeUser(user: User) {
+  const { password: _password, legacyWithdrawalBalance, ...safeUser } = user;
+  return {
+    ...safeUser,
+    balance: user.balance + legacyWithdrawalBalance,
+  };
 }
 
 function asNonEmptyString(value: unknown): string | undefined {
@@ -708,7 +716,7 @@ export async function registerRoutes(
       req.session.userId = user.id;
       req.session.country = user.country;
       await saveSession(req);
-      res.json({ user: { ...user, password: undefined } });
+      res.json({ user: serializeUser(user) });
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: error.errors[0].message });
@@ -747,7 +755,7 @@ export async function registerRoutes(
       req.session.userId = user.id;
       req.session.country = user.country;
       await saveSession(req);
-      res.json({ user: { ...user, password: undefined } });
+      res.json({ user: serializeUser(user) });
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: error.errors[0].message });
@@ -775,7 +783,7 @@ export async function registerRoutes(
       return rejectSession(req, res);
     }
     req.session.country = user.country.trim().toUpperCase();
-    res.json({ user: { ...user, password: undefined } });
+    res.json({ user: serializeUser(user) });
   }));
 
   app.get("/api/products", requireAuth, asyncRoute(async (req, res) => {
@@ -990,7 +998,7 @@ export async function registerRoutes(
       if (!result.success) {
         if (result.reason === "insufficient_balance") {
           return res.status(400).json({
-            message: "Solde insuffisant. Le solde dépôt est utilisé en premier, puis le solde retrait.",
+            message: "Solde disponible insuffisant.",
           });
         }
         if (result.reason === "product_not_found") {
@@ -1017,8 +1025,7 @@ export async function registerRoutes(
       res.json({
         success: true,
         userProduct: result.userProduct,
-        depositBalance: result.depositBalance,
-        withdrawalBalance: result.withdrawalBalance,
+        balance: result.balance,
       });
     } catch (error) {
       console.error("Purchase error:", error);
@@ -1677,7 +1684,7 @@ export async function registerRoutes(
         return res.status(400).json({ message: "Vous avez atteint la limite de 3 retraits par jour" });
       }
 
-      if (user.withdrawalBalance < data.amount) {
+      if (user.balance + user.legacyWithdrawalBalance < data.amount) {
         return res.status(400).json({ message: "Solde insuffisant" });
       }
 
@@ -1700,7 +1707,7 @@ export async function registerRoutes(
         const message = result.reason === "withdrawal_blocked"
           ? "Les retraits sont désactivés pour ce compte"
           : result.reason === "insufficient_balance"
-            ? "Solde retrait insuffisant"
+            ? "Solde disponible insuffisant"
             : "Utilisateur non trouvé";
         return res.status(400).json({ message });
       }
@@ -1787,9 +1794,7 @@ export async function registerRoutes(
           reward: PRODUCT_TASK.reward,
         });
 
-        await storage.updateUser(user.id, {
-          withdrawalBalance: user.withdrawalBalance + PRODUCT_TASK.reward,
-        });
+        await storage.creditUserBalance(user.id, PRODUCT_TASK.reward);
 
         await storage.createEarning({
           userId: user.id,
@@ -1826,9 +1831,7 @@ export async function registerRoutes(
           reward: task.reward,
         });
 
-        await storage.updateUser(user.id, {
-          withdrawalBalance: user.withdrawalBalance + task.reward,
-        });
+        await storage.creditUserBalance(user.id, task.reward);
 
         await storage.createEarning({
           userId: user.id,
@@ -2152,7 +2155,10 @@ export async function registerRoutes(
   app.get("/api/admin/deposits", requireAdmin, async (req, res) => {
     const filter = req.query.filter as string || "pending";
     const deposits = await storage.getDeposits(filter);
-    res.json(deposits);
+    res.json(deposits.map(({ user, ...deposit }) => ({
+      ...deposit,
+      user: serializeUser(user),
+    })));
   });
 
   app.post("/api/admin/deposits/:id/approve", requireAdmin, async (req, res) => {
@@ -2296,7 +2302,10 @@ export async function registerRoutes(
   app.get("/api/admin/withdrawals", requireAdmin, async (req, res) => {
     const filter = req.query.filter as string || "pending";
     const withdrawals = await storage.getWithdrawals(filter);
-    res.json(withdrawals);
+    res.json(withdrawals.map(({ user, ...withdrawal }) => ({
+      ...withdrawal,
+      user: serializeUser(user),
+    })));
   });
 
   app.post("/api/admin/withdrawals/:id/approve", requireAdmin, async (req, res) => {
@@ -2353,8 +2362,7 @@ export async function registerRoutes(
       const summary = metrics.get(user.id);
       const referrer = user.referrerId ? referrersById.get(user.referrerId) : undefined;
       return {
-        ...user,
-        password: undefined,
+        ...serializeUser(user),
         referralCount: summary?.referralCount || 0,
         productCount: summary?.productCount || 0,
         totalInvestment: summary?.totalInvestment || 0,
@@ -2373,7 +2381,7 @@ export async function registerRoutes(
     if (!user) {
       return res.status(404).json({ message: "Utilisateur non trouvé" });
     }
-    res.json({ ...user, password: undefined });
+    res.json(serializeUser(user));
   });
 
   app.get("/api/admin/users/:id/team", asyncRoute(requireAdmin), asyncRoute(async (req, res) => {
@@ -2397,8 +2405,7 @@ export async function registerRoutes(
       fullName: member.fullName,
       phone: member.phone,
       country: member.country,
-      depositBalance: member.depositBalance,
-      withdrawalBalance: member.withdrawalBalance,
+      balance: member.balance + member.legacyWithdrawalBalance,
       hasProduct: member.hasProduct,
       totalInvestment: investmentTotals.get(member.id) || 0,
       createdAt: member.createdAt,
@@ -2435,8 +2442,23 @@ export async function registerRoutes(
       await storage.revokeAdminAppointment(req.params.id);
     }
     
-    const user = await storage.updateUser(req.params.id, updates);
-    res.json({ ...user, password: undefined });
+    const { balance, legacyWithdrawalBalance: _legacyBalance, ...safeUpdates } = updates;
+    if (
+      balance !== undefined &&
+      (typeof balance !== "number" || !Number.isSafeInteger(balance) || balance < 0)
+    ) {
+      return res.status(400).json({ message: "Solde invalide" });
+    }
+    const user = await storage.updateUser(req.params.id, {
+      ...safeUpdates,
+      ...(balance !== undefined
+        ? { balance, legacyWithdrawalBalance: 0 }
+        : {}),
+    });
+    if (!user) {
+      return res.status(404).json({ message: "Utilisateur non trouvé" });
+    }
+    res.json(serializeUser(user));
   });
   
   app.get("/api/admin/users/:id/appointment", requireAdmin, async (req, res) => {
@@ -2704,9 +2726,7 @@ export async function registerRoutes(
         currentUses: bonusCode.currentUses + 1,
       });
 
-      await storage.updateUser(user.id, {
-        withdrawalBalance: user.withdrawalBalance + bonusCode.amount,
-      });
+      await storage.creditUserBalance(user.id, bonusCode.amount);
 
       await storage.createEarning({
         userId: user.id,

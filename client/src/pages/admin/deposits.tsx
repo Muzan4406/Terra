@@ -12,10 +12,10 @@ import { CountryFlagIcon, getCountryName } from "@/components/country-select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { ArrowLeft, Search, Check, X, Ban, Clock, Loader2 } from "lucide-react";
-import type { Deposit, User } from "@shared/schema";
+import type { ClientUser, Deposit } from "@shared/schema";
 
 interface DepositWithUser extends Deposit {
-  user: User;
+  user: ClientUser;
 }
 
 export default function AdminDepositsPage() {

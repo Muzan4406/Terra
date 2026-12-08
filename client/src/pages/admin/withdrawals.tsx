@@ -12,10 +12,10 @@ import { CountryFlagIcon, getCountryName } from "@/components/country-select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { ArrowLeft, Search, Check, X, Clock, Loader2 } from "lucide-react";
-import type { Withdrawal, User, Wallet } from "@shared/schema";
+import type { ClientUser, Withdrawal, Wallet } from "@shared/schema";
 
 interface WithdrawalWithDetails extends Withdrawal {
-  user: User;
+  user: ClientUser;
   wallet: Wallet;
 }
 

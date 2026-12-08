@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import type { User } from "@shared/schema";
+import type { ClientUser } from "@shared/schema";
 import { apiRequest, fetchWithTimeout } from "./queryClient";
 
 interface AuthContextType {
-  user: User | null;
+  user: ClientUser | null;
   isLoading: boolean;
   authError: string | null;
   login: (phone: string, country: string, password: string) => Promise<void>;
@@ -21,7 +21,7 @@ async function fetchSessionStatus() {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<ClientUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
 
