@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
-import { apiRequest, queryClient } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   ArrowLeft,
   CalendarDays,
   CheckCircle2,
   Clock3,
-  LockKeyhole,
+  CircleDollarSign,
   Package,
-  PackageCheck,
   TrendingUp,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -22,7 +19,9 @@ interface UserProduct {
   id: string;
   productId: string;
   purchasedAt: string;
+  nextPayoutAt: string;
   pendingReturns: number;
+  creditedReturns: number;
   cyclesCompleted: number;
   isActive: boolean;
   assignedByAdmin: boolean;
@@ -51,6 +50,20 @@ function formatDate(value: string | Date) {
       });
 }
 
+function formatDateTime(value: string | Date) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "Date indisponible"
+    : new Intl.DateTimeFormat("fr-FR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).format(date);
+}
+
 function getCycleEndDate(purchasedAt: string, durationDays: number) {
   const purchaseDate = new Date(purchasedAt);
   if (Number.isNaN(purchaseDate.getTime())) return "Date indisponible";
@@ -59,8 +72,7 @@ function getCycleEndDate(purchasedAt: string, durationDays: number) {
 }
 
 export default function MyProductsPage() {
-  const { user, refetchUser } = useAuth();
-  const { toast } = useToast();
+  const { user } = useAuth();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const {
     data: products,
@@ -70,42 +82,13 @@ export default function MyProductsPage() {
   } = useQuery<UserProduct[]>({
     queryKey: ["/api/user/products"],
     enabled: Boolean(user),
+    refetchInterval: 60_000,
   });
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 30_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  const collectMutation = useMutation({
-    mutationFn: async (userProductId: string) => {
-      const response = await apiRequest(
-        "POST",
-        `/api/user/products/${encodeURIComponent(userProductId)}/collect`,
-      );
-      return response.json() as Promise<{
-        amount: number;
-        balance: number;
-      }>;
-    },
-    onSuccess: (result) => {
-      toast({
-        title: "Gains collectés",
-        description: `${formatMoney(result.amount)} FCFA ont été ajoutés à votre solde disponible.`,
-      });
-      void queryClient.invalidateQueries({
-        queryKey: ["/api/user/products"],
-      });
-      void refetchUser();
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Collecte impossible",
-        description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
 
   const activeProducts = products?.filter((product) => product.isActive) ?? [];
   const completedProducts = products?.filter((product) => !product.isActive) ?? [];
@@ -154,22 +137,10 @@ export default function MyProductsPage() {
                         duration,
                         new Date(nowMs),
                       );
-                      const payoutAlreadyCollected =
-                        !investment.isActive && investment.pendingReturns <= 0;
-                      const canCollect =
-                        maturity.isMatured && !payoutAlreadyCollected;
-                      const displayedPendingReturns = payoutAlreadyCollected
-                        ? 0
-                        : maturity.isMatured
-                          ? investment.product.totalReturn
-                          : Math.min(
-                              investment.product.totalReturn,
-                              Math.max(
-                                Number(investment.pendingReturns) || 0,
-                                maturity.elapsedCycles *
-                                  investment.product.dailyReturn,
-                              ),
-                            );
+                      const payoutDue =
+                        new Date(investment.nextPayoutAt).getTime() <= nowMs;
+                      const creditedReturns = Number(investment.creditedReturns) || 0;
+                      const pendingReturns = Number(investment.pendingReturns) || 0;
 
                       return (
                         <article
@@ -182,9 +153,9 @@ export default function MyProductsPage() {
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="m-0 truncate text-base font-extrabold">{investment.product.name}</h3>
-                                <span className={`beko-product-status${maturity.isMatured ? " is-completed" : ""}`}>
-                                  {maturity.isMatured ? <CheckCircle2 size={12} /> : <TrendingUp size={12} />}
-                                  {maturity.isMatured ? "À collecter" : "Actif"}
+                                <span className="beko-product-status">
+                                  <TrendingUp size={12} />
+                                  Actif
                                 </span>
                               </div>
                               <p className="mt-1 text-xs text-[#668078]">Produit niveau {investment.product.level}</p>
@@ -205,45 +176,33 @@ export default function MyProductsPage() {
                               <strong>{formatMoney(investment.product.price)} FCFA</strong>
                             </div>
                             <div className="beko-product-stat">
-                              <span>{maturity.isMatured ? "Gain quotidien" : "Gain quotidien bloqué"}</span>
+                              <span>Gain journalier</span>
                               <strong>+{formatMoney(investment.product.dailyReturn)} FCFA</strong>
                             </div>
                             <div className="beko-product-stat">
-                              <span>{maturity.isMatured ? "Gains à collecter" : "Gains bloqués"}</span>
-                              <strong data-testid="text-cumulative-revenue">{formatMoney(displayedPendingReturns)} FCFA</strong>
+                              <span>Gains déjà versés</span>
+                              <strong data-testid="text-cumulative-revenue">{formatMoney(creditedReturns)} FCFA</strong>
                             </div>
                             <div className="beko-product-stat">
-                              <span>Total à maturité</span>
+                              <span>Total prévu</span>
                               <strong>{formatMoney(investment.product.totalReturn)} FCFA</strong>
                             </div>
                           </div>
 
                           <div className="beko-product-lock-note">
-                            <LockKeyhole size={18} aria-hidden="true" />
+                            <CircleDollarSign size={18} aria-hidden="true" />
                             <span>
-                              {maturity.isMatured
-                                ? "Le cycle est terminé. Collectez vos gains pour les ajouter à votre solde disponible."
-                                : `Les gains restent bloqués jusqu’à la fin du cycle de ${duration} jours défini par l’administration.`}
+                              {pendingReturns > 0
+                                ? `Le reliquat de ${formatMoney(pendingReturns)} FCFA déjà accumulé est en cours de versement.`
+                                : `Chaque gain rejoint votre solde après 24 h. Le dernier versement complète le total prévu du cycle de ${duration} jours.`}
                             </span>
                           </div>
 
                           <div className="beko-product-dates">
                             <span><CalendarDays size={14} /> Acheté le {formatDate(investment.purchasedAt)}</span>
-                            <span><Clock3 size={14} /> Fin du cycle prévue : {getCycleEndDate(investment.purchasedAt, duration)}</span>
+                            <span><Clock3 size={14} /> {payoutDue ? "Gain en cours de crédit" : `Prochain gain : ${formatDateTime(investment.nextPayoutAt)}`}</span>
+                            <span><CalendarDays size={14} /> Fin du cycle : {getCycleEndDate(investment.purchasedAt, duration)}</span>
                           </div>
-                          <button
-                            type="button"
-                            className="beko-primary-button"
-                            data-testid={`button-collect-${investment.id}`}
-                            disabled={!canCollect || collectMutation.isPending}
-                            onClick={() => collectMutation.mutate(investment.id)}
-                          >
-                            {payoutAlreadyCollected
-                              ? "Gains déjà collectés"
-                              : maturity.isMatured
-                                ? `Collecter ${formatMoney(investment.product.totalReturn)} FCFA`
-                                : "Collecter à l’échéance"}
-                          </button>
                           {investment.assignedByAdmin && (
                             <span className="beko-product-admin-note">Produit attribué par l’administration</span>
                           )}
@@ -261,15 +220,8 @@ export default function MyProductsPage() {
                     </div>
                     {completedProducts.map((investment) => {
                       const duration = Math.max(1, Number(investment.product.duration) || 1);
-                      const maturity = getProductMaturityInfo(
-                        investment.purchasedAt,
-                        duration,
-                        new Date(nowMs),
-                      );
-                      const payoutAlreadyCollected =
-                        !investment.isActive && investment.pendingReturns <= 0;
-                      const canCollect =
-                        maturity.isMatured && !payoutAlreadyCollected;
+                      const creditedReturns = Number(investment.creditedReturns) || 0;
+                      const pendingReturns = Number(investment.pendingReturns) || 0;
 
                       return (
                         <article
@@ -278,13 +230,13 @@ export default function MyProductsPage() {
                           data-testid={`card-product-completed-${investment.id}`}
                         >
                           <div className="beko-product-card-head">
-                            <span className="beko-action-icon h-11 w-11"><PackageCheck size={20} /></span>
+                            <span className="beko-action-icon h-11 w-11"><CheckCircle2 size={20} /></span>
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="m-0 truncate text-base font-extrabold">{investment.product.name}</h3>
                                 <span className="beko-product-status is-completed">
                                   <CheckCircle2 size={12} />
-                                  {payoutAlreadyCollected ? "Collecté" : "À collecter"}
+                                  Terminé
                                 </span>
                               </div>
                               <p className="mt-1 text-xs text-[#668078]">Produit niveau {investment.product.level}</p>
@@ -296,37 +248,22 @@ export default function MyProductsPage() {
                               <strong>{formatMoney(investment.product.price)} FCFA</strong>
                             </div>
                             <div className="beko-product-stat">
-                              <span>{payoutAlreadyCollected ? "Gain collecté" : "Gains à collecter"}</span>
-                              <strong>{formatMoney(investment.product.totalReturn)} FCFA</strong>
+                              <span>Gains versés</span>
+                              <strong>{formatMoney(creditedReturns)} FCFA</strong>
                             </div>
                           </div>
                           <div className="beko-product-lock-note">
-                            <LockKeyhole size={18} aria-hidden="true" />
+                            <CircleDollarSign size={18} aria-hidden="true" />
                             <span>
-                              {payoutAlreadyCollected
-                                ? "Les gains ont déjà été ajoutés à votre solde disponible."
-                                : maturity.isMatured
-                                  ? "Le cycle est terminé. Collectez vos gains pour les ajouter à votre solde disponible."
-                                  : "La collecte sera disponible à la fin du cycle."}
+                              {pendingReturns > 0
+                                ? `Le reliquat de ${formatMoney(pendingReturns)} FCFA est en cours de versement automatique.`
+                                : "Les gains journaliers ont été ajoutés au solde. Aucun versement supplémentaire n’est dû à la fin du cycle."}
                             </span>
                           </div>
                           <div className="beko-product-dates">
                             <span><CalendarDays size={14} /> Acheté le {formatDate(investment.purchasedAt)}</span>
                             <span><CheckCircle2 size={14} /> Cycle de {duration} jours terminé</span>
                           </div>
-                          <button
-                            type="button"
-                            className="beko-primary-button"
-                            data-testid={`button-collect-${investment.id}`}
-                            disabled={!canCollect || collectMutation.isPending}
-                            onClick={() => collectMutation.mutate(investment.id)}
-                          >
-                            {payoutAlreadyCollected
-                              ? "Gains déjà collectés"
-                              : canCollect
-                                ? `Collecter ${formatMoney(investment.product.totalReturn)} FCFA`
-                                : "Collecter à l’échéance"}
-                          </button>
                         </article>
                       );
                     })}

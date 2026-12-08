@@ -4,7 +4,7 @@ import { getProductMaturityInfo, PRODUCT_CYCLE_DAY_MS } from "./product-maturity
 
 const purchasedAt = new Date("2026-10-05T05:00:00.000Z");
 
-test("a product becomes collectible at the exact end of its duration", () => {
+test("a product reaches maturity at the exact end of its duration", () => {
   const maturityAt = new Date(
     purchasedAt.getTime() + 2 * PRODUCT_CYCLE_DAY_MS,
   );
@@ -34,7 +34,7 @@ test("maturity is calculated from purchase time when scheduled cycle updates wer
   assert.equal(info.elapsedCycles, 90);
 });
 
-test("invalid dates or durations are never collectible", () => {
+test("invalid dates or durations are never mature", () => {
   assert.equal(
     getProductMaturityInfo("not-a-date", 2, new Date()).isMatured,
     false,

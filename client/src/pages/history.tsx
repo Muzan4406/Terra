@@ -137,6 +137,8 @@ export default function HistoryPage() {
       );
     }
     const earning = entry.data;
+    const earningTypeLabel =
+      earning.type === "product_payout" ? "Gain journalier" : earning.type;
     return (
       <article key={`earning-${earning.id}`} className="beko-record beko-fade-in" data-testid={`earning-${earning.id}`}>
         <div className="beko-record-head">
@@ -150,7 +152,7 @@ export default function HistoryPage() {
           <div className="beko-record-amount">+{formatMoney(earning.amount)}<small>FCFA</small></div>
         </div>
         <div className="beko-record-details">
-          <div className="beko-record-detail"><span>Type de revenu</span><strong>{earning.type}</strong></div>
+          <div className="beko-record-detail"><span>Type de revenu</span><strong>{earningTypeLabel}</strong></div>
         </div>
       </article>
     );

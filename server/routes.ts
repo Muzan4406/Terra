@@ -15,6 +15,7 @@ import {
 } from "@shared/schema";
 import { getWithdrawalHoursForCountry, isWithdrawalWindowOpen } from "@shared/withdrawal-time";
 import { getNextProductImage } from "@shared/product-images";
+import { PRODUCT_CYCLE_DAY_MS } from "@shared/product-maturity";
 import {
   getProductPurchaseBlockReason,
   hasActiveFixedPlan,
@@ -839,39 +840,6 @@ export async function registerRoutes(
     const userProducts = await storage.getUserProducts(req.session.userId!);
     res.json(userProducts);
   }));
-
-  app.post(
-    "/api/user/products/:id/collect",
-    requireAuth,
-    asyncRoute(async (req, res) => {
-      const result = await storage.collectMaturedProduct(
-        req.session.userId!,
-        req.params.id,
-      );
-
-      if (!result.success) {
-        const messages = {
-          user_not_found: "Compte utilisateur introuvable.",
-          product_not_found: "Investissement introuvable.",
-          not_matured: "La collecte sera disponible à la fin du cycle.",
-          already_collected: "Les gains de cet investissement ont déjà été collectés.",
-          invalid_payout: "Le montant des gains ne peut pas être crédité.",
-        } as const;
-        const status =
-          result.reason === "user_not_found" ||
-          result.reason === "product_not_found"
-            ? 404
-            : 409;
-
-        return res.status(status).json({
-          code: result.reason,
-          message: messages[result.reason],
-        });
-      }
-
-      res.json(result);
-    }),
-  );
 
   app.get("/api/withdrawal-proofs", requireAuth, asyncRoute(async (req, res) => {
     const userId = req.session.userId!;
@@ -2526,13 +2494,13 @@ export async function registerRoutes(
         }
       }
 
-      const nextPayoutAt = new Date();
-      nextPayoutAt.setHours(nextPayoutAt.getHours() + 24);
+      const purchasedAt = new Date();
+      const nextPayoutAt = new Date(purchasedAt.getTime() + PRODUCT_CYCLE_DAY_MS);
 
       await storage.createUserProduct({
         userId: user.id,
         productId: product.id,
-        purchasedAt: new Date(),
+        purchasedAt,
         nextPayoutAt,
         cyclesCompleted: 0,
         isActive: true,
@@ -2833,6 +2801,11 @@ export async function registerRoutes(
 
   setInterval(async () => {
     try {
+      const pendingProducts = await storage.getProductsWithPendingReturns();
+      for (const product of pendingProducts) {
+        await storage.processPendingProductReturns(product.id);
+      }
+
       const activeProducts = await storage.getActiveUserProducts();
       const now = new Date();
 
@@ -2842,7 +2815,7 @@ export async function registerRoutes(
         }
       }
     } catch (error) {
-      console.error("Product maturity processing error:", error);
+      console.error("Product payout processing error:", error);
     }
   }, 60000);
 

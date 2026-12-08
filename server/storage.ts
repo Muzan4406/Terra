@@ -17,11 +17,12 @@ import {
   INITIAL_ACTIVITY_LAUNCH_VERSION,
   getProductPurchaseBlockReason,
 } from "@shared/product-purchase-policy";
+import { PRODUCT_CYCLE_DAY_MS } from "@shared/product-maturity";
 import {
-  getProductMaturityInfo,
-  PRODUCT_CYCLE_DAY_MS,
-} from "@shared/product-maturity";
-import { eq, and, asc, desc, inArray, sql, gte, lte, or, count, isNull, isNotNull } from "drizzle-orm";
+  calculateDailyProductCredit,
+  calculatePendingProductCredit,
+} from "./product-payouts";
+import { eq, and, asc, desc, inArray, sql, gte, gt, lte, or, count, isNull, isNotNull } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 
 export type PendingAshtechDeposit = Pick<
@@ -62,22 +63,6 @@ export type ProductPurchaseResult =
         | "activity_not_open_yet"
         | "wellness_in_progress"
         | "activity_already_purchased";
-    };
-
-export type ProductCollectionResult =
-  | {
-      success: true;
-      amount: number;
-      balance: number;
-    }
-  | {
-      success: false;
-      reason:
-        | "user_not_found"
-        | "product_not_found"
-        | "not_matured"
-        | "already_collected"
-        | "invalid_payout";
     };
 
 export type WithdrawalRequestResult =
@@ -179,12 +164,12 @@ export interface IStorage {
     referralPercentages: [number, number, number],
   ): Promise<ProductPurchaseResult>;
   processDueProductCycle(userProductId: string): Promise<number>;
-  collectMaturedProduct(
-    userId: string,
-    userProductId: string,
-  ): Promise<ProductCollectionResult>;
   
-  getUserProducts(userId: string): Promise<(UserProduct & { product: Product })[]>;
+  getUserProducts(
+    userId: string,
+  ): Promise<(UserProduct & { product: Product; creditedReturns: number })[]>;
+  getProductsWithPendingReturns(): Promise<{ id: string }[]>;
+  processPendingProductReturns(userProductId: string): Promise<number>;
   getUserTotalInvestment(userId: string): Promise<number>;
   createUserProduct(
     data: Omit<UserProduct, "id" | "pendingReturns"> & { pendingReturns?: number },
@@ -695,7 +680,7 @@ export class DatabaseStorage implements IStorage {
       }).where(eq(users.id, user.id));
 
       const purchasedAt = new Date();
-      const nextPayoutAt = new Date(purchasedAt.getTime() + 24 * 60 * 60 * 1000);
+      const nextPayoutAt = new Date(purchasedAt.getTime() + PRODUCT_CYCLE_DAY_MS);
       const [userProduct] = await tx.insert(userProducts).values({
         userId: user.id,
         productId: product.id,
@@ -780,140 +765,164 @@ export class DatabaseStorage implements IStorage {
 
       const completedCycles = investment.cyclesCompleted + 1;
       const isMatured = completedCycles >= product.duration;
-      const pendingReturns = isMatured
-        ? product.totalReturn
-        : Math.min(
-            product.totalReturn,
-            investment.pendingReturns + product.dailyReturn,
-          );
+      const [payoutSummary] = await tx
+        .select({
+          creditedReturns: sql<number>`COALESCE(SUM(${earnings.amount}), 0)`,
+        })
+        .from(earnings)
+        .where(and(
+          eq(earnings.userId, investment.userId),
+          eq(earnings.sourceId, investment.id),
+          eq(earnings.type, "product_payout"),
+        ));
+      const amount = calculateDailyProductCredit({
+        pendingReturns: investment.pendingReturns,
+        dailyReturn: product.dailyReturn,
+        totalReturn: product.totalReturn,
+        alreadyCredited: Number(payoutSummary?.creditedReturns ?? 0),
+        isFinalCycle: completedCycles >= product.duration,
+      });
       const nextPayoutAt = new Date(
-        investment.nextPayoutAt.getTime() + 24 * 60 * 60 * 1000,
+        investment.nextPayoutAt.getTime() + PRODUCT_CYCLE_DAY_MS,
       );
+
+      if (amount > 0) {
+        const [updatedUser] = await tx
+          .update(users)
+          .set({
+            balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${amount}`,
+            legacyWithdrawalBalance: 0,
+            totalEarnings: sql`${users.totalEarnings} + ${amount}`,
+            todayEarnings: sql`${users.todayEarnings} + ${amount}`,
+          })
+          .where(eq(users.id, investment.userId))
+          .returning({ id: users.id });
+        if (!updatedUser) return 0;
+
+        await tx.insert(earnings).values({
+          userId: investment.userId,
+          amount,
+          type: "product_payout",
+          description: `Gain journalier — ${product.name}`,
+          sourceId: investment.id,
+        });
+      }
 
       await tx.update(userProducts).set({
         cyclesCompleted: completedCycles,
         nextPayoutAt,
-        pendingReturns,
+        pendingReturns: 0,
         isActive: !isMatured,
       }).where(eq(userProducts.id, investment.id));
 
-      // Keep the mature amount pending until the user explicitly collects it.
-      return isMatured ? pendingReturns : 0;
+      return amount;
     });
   }
 
-  async collectMaturedProduct(
-    userId: string,
-    userProductId: string,
-  ): Promise<ProductCollectionResult> {
+  async getProductsWithPendingReturns(): Promise<{ id: string }[]> {
+    return db
+      .select({ id: userProducts.id })
+      .from(userProducts)
+      .where(gt(userProducts.pendingReturns, 0))
+      .orderBy(asc(userProducts.purchasedAt))
+      .limit(500);
+  }
+
+  async processPendingProductReturns(userProductId: string): Promise<number> {
     return db.transaction(async (tx) => {
-      const [user] = await tx
-        .select({ id: users.id })
-        .from(users)
-        .where(eq(users.id, userId))
-        .for("update");
-      if (!user) return { success: false, reason: "user_not_found" };
-
-      const [investment] = await tx
-        .select()
+      const [row] = await tx.select({
+        investment: userProducts,
+        product: products,
+      })
         .from(userProducts)
-        .where(
-          and(
-            eq(userProducts.id, userProductId),
-            eq(userProducts.userId, userId),
-          ),
-        )
+        .leftJoin(products, eq(userProducts.productId, products.id))
+        .where(and(
+          eq(userProducts.id, userProductId),
+          gt(userProducts.pendingReturns, 0),
+        ))
         .for("update");
-      if (!investment) return { success: false, reason: "product_not_found" };
+      if (!row) return 0;
 
-      const [currentProduct] = await tx
-        .select()
-        .from(products)
-        .where(eq(products.id, investment.productId));
+      const { investment } = row;
       const product = resolvePurchaseProduct(
-        currentProduct ?? null,
+        row.product,
         investment.productSnapshot,
         investment.productId,
       );
-      if (!product) return { success: false, reason: "product_not_found" };
+      if (!product) return 0;
 
-      const maturity = getProductMaturityInfo(
-        investment.purchasedAt,
-        product.duration,
-      );
-      if (!maturity.isMatured || !maturity.maturityAt) {
-        return { success: false, reason: "not_matured" };
-      }
-
-      if (!investment.isActive && investment.pendingReturns <= 0) {
-        return { success: false, reason: "already_collected" };
-      }
-
-      const [existingPayout] = await tx
-        .select({ id: earnings.id })
-        .from(earnings)
-        .where(
-          and(
-            eq(earnings.userId, userId),
-            eq(earnings.sourceId, userProductId),
-            eq(earnings.type, "product_payout"),
-          ),
-        )
-        .limit(1);
-      if (existingPayout) {
-        return { success: false, reason: "already_collected" };
-      }
-
-      const amount = Math.floor(product.totalReturn);
-      if (!Number.isSafeInteger(amount) || amount <= 0) {
-        return { success: false, reason: "invalid_payout" };
-      }
-
-      await tx.update(userProducts).set({
-        cyclesCompleted: product.duration,
-        nextPayoutAt: new Date(
-          maturity.maturityAt.getTime() + PRODUCT_CYCLE_DAY_MS,
-        ),
-        pendingReturns: 0,
-        isActive: false,
-      }).where(eq(userProducts.id, investment.id));
-
-      const [updatedUser] = await tx
-        .update(users)
-        .set({
-          balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${amount}`,
-          legacyWithdrawalBalance: 0,
-          totalEarnings: sql`${users.totalEarnings} + ${amount}`,
-          todayEarnings: sql`${users.todayEarnings} + ${amount}`,
+      const [payoutSummary] = await tx
+        .select({
+          creditedReturns: sql<number>`COALESCE(SUM(${earnings.amount}), 0)`,
         })
-        .where(eq(users.id, userId))
-        .returning({ balance: users.balance });
-      if (!updatedUser) return { success: false, reason: "user_not_found" };
-
-      await tx.insert(earnings).values({
-        userId,
-        amount,
-        type: "product_payout",
-        description: `Gains collectés — ${product.name}`,
-        sourceId: investment.id,
+        .from(earnings)
+        .where(and(
+          eq(earnings.userId, investment.userId),
+          eq(earnings.sourceId, investment.id),
+          eq(earnings.type, "product_payout"),
+        ));
+      const amount = calculatePendingProductCredit({
+        pendingReturns: investment.pendingReturns,
+        totalReturn: product.totalReturn,
+        alreadyCredited: Number(payoutSummary?.creditedReturns ?? 0),
       });
 
-      return {
-        success: true,
-        amount,
-        balance: updatedUser.balance,
-      };
+      if (amount > 0) {
+        const [updatedUser] = await tx
+          .update(users)
+          .set({
+            balance: sql`${users.balance} + ${users.legacyWithdrawalBalance} + ${amount}`,
+            legacyWithdrawalBalance: 0,
+            totalEarnings: sql`${users.totalEarnings} + ${amount}`,
+            todayEarnings: sql`${users.todayEarnings} + ${amount}`,
+          })
+          .where(eq(users.id, investment.userId))
+          .returning({ id: users.id });
+        if (!updatedUser) return 0;
+
+        await tx.insert(earnings).values({
+          userId: investment.userId,
+          amount,
+          type: "product_payout",
+          description: `Régularisation des gains journaliers — ${product.name}`,
+          sourceId: investment.id,
+        });
+      }
+
+      await tx.update(userProducts).set({ pendingReturns: 0 })
+        .where(eq(userProducts.id, investment.id));
+      return amount;
     });
   }
 
-  async getUserProducts(userId: string): Promise<(UserProduct & { product: Product })[]> {
-    const result = await db.select({
-      investment: userProducts,
-      product: products,
-    })
-    .from(userProducts)
-    .leftJoin(products, eq(userProducts.productId, products.id))
-    .where(eq(userProducts.userId, userId));
+  async getUserProducts(
+    userId: string,
+  ): Promise<(UserProduct & { product: Product; creditedReturns: number })[]> {
+    const [result, payoutTotals] = await Promise.all([
+      db.select({
+        investment: userProducts,
+        product: products,
+      })
+        .from(userProducts)
+        .leftJoin(products, eq(userProducts.productId, products.id))
+        .where(eq(userProducts.userId, userId)),
+      db.select({
+        sourceId: earnings.sourceId,
+        amount: sql<number>`COALESCE(SUM(${earnings.amount}), 0)`,
+      })
+        .from(earnings)
+        .where(and(
+          eq(earnings.userId, userId),
+          eq(earnings.type, "product_payout"),
+          isNotNull(earnings.sourceId),
+        ))
+        .groupBy(earnings.sourceId),
+    ]);
+    const creditedByProduct = new Map(
+      payoutTotals
+        .filter((row) => row.sourceId)
+        .map((row) => [row.sourceId!, Number(row.amount || 0)]),
+    );
     
     return result.flatMap(({ investment, product }) => {
       const resolvedProduct = resolvePurchaseProduct(
@@ -921,7 +930,13 @@ export class DatabaseStorage implements IStorage {
         investment.productSnapshot,
         investment.productId,
       );
-      return resolvedProduct ? [{ ...investment, product: resolvedProduct }] : [];
+      return resolvedProduct
+        ? [{
+            ...investment,
+            product: resolvedProduct,
+            creditedReturns: creditedByProduct.get(investment.id) ?? 0,
+          }]
+        : [];
     });
   }
 

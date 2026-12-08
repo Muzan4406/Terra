@@ -25,8 +25,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const fetchUser = async () => {
-    setAuthError(null);
+  const fetchUser = async (silent = false) => {
+    if (!silent) setAuthError(null);
     try {
       const res = await fetchSessionStatus();
 
@@ -43,20 +43,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const data = await res.json();
       setUser(data.user);
+      setAuthError(null);
     } catch (error) {
-      setAuthError(
-        error instanceof Error
-          ? error.message
-          : "Le serveur ne peut pas vérifier votre session pour le moment.",
-      );
+      if (!silent) {
+        setAuthError(
+          error instanceof Error
+            ? error.message
+            : "Le serveur ne peut pas vérifier votre session pour le moment.",
+        );
+      }
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchUser();
+    void fetchUser();
   }, []);
+
+  useEffect(() => {
+    if (!user) return;
+
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") {
+        void fetchUser(true);
+      }
+    };
+    const timer = window.setInterval(refreshWhenVisible, 60_000);
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refreshWhenVisible);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [user?.id]);
 
   const login = async (phone: string, country: string, password: string) => {
     const res = await apiRequest("POST", "/api/auth/login", { phone, country, password });
