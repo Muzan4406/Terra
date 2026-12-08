@@ -15,7 +15,7 @@ When the user provides visual references for authentication, apply them to both 
 
 **Why:** The user corrected a prior interpretation that updated navigation but left the login and registration pages untouched.
 
-**How to apply:** Check `/login` and `/register` when implementing authentication references, while keeping the Beko identity.
+**How to apply:** Check `/login` and `/register` when implementing authentication changes, using the current NBC identity on both pages.
 
 For app navigation, remove the five-button bottom navigation from all app pages. Keep the hamburger sidebar available throughout signed-in user and admin pages.
 

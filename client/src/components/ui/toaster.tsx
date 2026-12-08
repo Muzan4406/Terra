@@ -21,7 +21,7 @@ export function Toaster() {
           <Toast key={id} {...props}>
             <span
               className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full ${
-                isDestructive ? "bg-white/15 text-white" : "bg-[#e3f2e3] text-[#087c59]"
+                isDestructive ? "bg-white/15 text-white" : "bg-[#dff3fa] text-[#087395]"
               }`}
               aria-hidden="true"
             >
@@ -30,7 +30,7 @@ export function Toaster() {
             <div className="min-w-0 flex-1 grid gap-1">
               {title && <ToastTitle>{title}</ToastTitle>}
               {description && (
-                <ToastDescription className={isDestructive ? "text-white/85" : "text-[#5b7468]"}>
+                <ToastDescription className={isDestructive ? "text-white" : "text-[#40556a]"}>
                   {description}
                 </ToastDescription>
               )}

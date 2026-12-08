@@ -109,6 +109,18 @@
   line-height: 1.03;
 }
 
+.beko-page .beko-hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 19rem;
+  margin: 0;
+  color: #f9fff4;
+  font-size: clamp(1.65rem, 7vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.03;
+}
+
 .beko-hero p:not(.beko-eyebrow) {
   position: relative;
   z-index: 1;
@@ -1030,6 +1042,251 @@
   .beko-record-amount { font-size: .82rem; }
 }
 
+/* Referrals: a bright, editorial member ledger rather than a second dark dashboard. */
+.nbc-team-redesign {
+  --beko-ink: #192a3c;
+  --beko-muted: #607181;
+  --beko-deep: #202d48;
+  --beko-green: #147f70;
+  --beko-lime: #f1c84b;
+  --beko-paper: #f4f5f1;
+  --beko-card: #fffefa;
+  --beko-line: #dce2dd;
+  color: var(--beko-ink);
+  background:
+    radial-gradient(ellipse at 84% 2%, rgba(241, 200, 75, .2), transparent 19rem),
+    #e9eeec;
+}
+.nbc-team-redesign .beko-shell {
+  width: min(100%, 48rem);
+  background: #f5f6f2;
+  box-shadow: 0 0 70px rgba(22, 43, 57, .09);
+}
+.nbc-team-redesign .beko-topbar {
+  min-height: 4.75rem;
+  padding-inline: clamp(1.1rem, 4vw, 2rem);
+  background: #f9faf7;
+  border-color: #e1e6e1;
+}
+.nbc-team-redesign .beko-topbar h1 { font-size: 1.28rem; font-weight: 850; }
+.nbc-team-redesign .beko-action-icon {
+  color: #202d48;
+  background: #f5d66b;
+}
+.nbc-team-redesign .beko-hero {
+  min-height: 13.5rem;
+  padding: 2rem clamp(1.25rem, 5vw, 2.5rem);
+  background:
+    radial-gradient(circle at 84% 53%, rgba(240, 196, 73, .2), transparent 10rem),
+    linear-gradient(120deg, #1d2d49, #304963);
+}
+.nbc-team-redesign .beko-hero::after {
+  right: -1.5rem;
+  bottom: -5.5rem;
+  width: 17rem;
+  height: 17rem;
+  border-width: 1px;
+  border-radius: 49% 51% 48% 52%;
+  transform: rotate(-23deg);
+}
+.nbc-team-redesign .beko-eyebrow { color: #f2cf63; }
+.nbc-team-redesign .beko-hero h2 {
+  max-width: 28rem;
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  line-height: .99;
+  letter-spacing: -.06em;
+}
+.nbc-team-redesign .beko-hero p:not(.beko-eyebrow) { max-width: 26rem; color: #d5dee5; }
+.nbc-team-redesign .beko-content {
+  gap: 1.1rem;
+  padding: 1.15rem clamp(1rem, 4vw, 2rem) 2.5rem;
+}
+.nbc-team-redesign .beko-referral-card {
+  padding: 1.1rem;
+  border: 1px solid #d9dfd9;
+  border-radius: 1rem;
+  background: #fffefa;
+  box-shadow: 0 7px 20px rgba(27, 45, 60, .045);
+}
+.nbc-team-redesign .beko-referral-link { font-family: var(--font-mono); font-size: .7rem; }
+.nbc-team-redesign .beko-copy-button {
+  min-height: 2.55rem;
+  padding-inline: .85rem;
+  color: #192a3c;
+  background: #f1c84b;
+}
+.nbc-team-redesign .beko-team-total {
+  min-height: 6rem;
+  padding: 1rem 1.1rem;
+  border-color: #dce2dd;
+  border-radius: 1rem;
+  background: #fffefa;
+}
+.nbc-team-redesign .beko-team-total strong { color: #202d48; font-size: 1.35rem; }
+.nbc-team-redesign .beko-level-card {
+  padding: 1rem 1.1rem;
+  border-color: #dce2dd;
+  border-radius: 1rem;
+  background: #fffefa;
+  box-shadow: 0 6px 18px rgba(27, 45, 60, .045);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.nbc-team-redesign .beko-level-card:hover {
+  transform: translateY(-2px);
+  border-color: #aabbb5;
+  box-shadow: 0 12px 24px rgba(27, 45, 60, .09);
+}
+.nbc-team-redesign .beko-level-card::before { width: .25rem; background: #f1c84b; }
+.nbc-team-redesign .beko-level-card[data-level="2"]::before { background: #39a295; }
+.nbc-team-redesign .beko-level-card[data-level="3"]::before { background: #e08059; }
+.nbc-team-redesign .beko-level-medal {
+  width: 2.8rem; height: 2.8rem; color: #202d48; background: #f8e7a8;
+}
+.nbc-team-redesign .beko-level-card[data-level="2"] .beko-level-medal { color: #155c55; background: #d9eee9; }
+.nbc-team-redesign .beko-level-card[data-level="3"] .beko-level-medal { color: #86472f; background: #f8e0d4; }
+.nbc-team-redesign .beko-level-rate strong { color: #147f70; }
+.nbc-team-redesign .beko-level-stats { border-color: #e5e9e4; }
+.nbc-team-redesign .beko-level-stat span { color: #657584; }
+.nbc-team-redesign .beko-level-stat strong { color: #192a3c; }
+.nbc-team-loading { display: grid; gap: .75rem; }
+.nbc-team-skeleton {
+  display: block; height: 7.5rem; border-radius: 1rem;
+  background: linear-gradient(90deg, #e1e6e1 20%, #edf0eb 38%, #e1e6e1 62%);
+  background-size: 300% 100%;
+  animation: nbc-sheen 1.5s ease infinite;
+}
+.nbc-team-skeleton--title { height: 1.2rem; width: 45%; margin-bottom: .2rem; }
+@keyframes nbc-sheen { to { background-position-x: -300%; } }
+
+/* Authentication: two separate editorial compositions using the NBC peacock palette. */
+.nbc-auth-page {
+  --auth-ink: #202a43;
+  --auth-muted: #687589;
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: minmax(19rem, .9fr) minmax(25rem, 1.1fr);
+  align-items: stretch;
+  color: var(--auth-ink);
+  background: #f4f2eb;
+}
+.nbc-auth-intro {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(2rem, 6vw, 5rem);
+}
+.nbc-auth-logo-frame { position: relative; z-index: 1; width: 4.7rem; height: 4.7rem; margin-bottom: 2.7rem; }
+.nbc-auth-kicker {
+  position: relative; z-index: 1; margin: 0 0 1rem;
+  font-size: .68rem; font-weight: 850; letter-spacing: .18em; text-transform: uppercase;
+}
+.nbc-auth-intro h1 {
+  position: relative; z-index: 1; max-width: 34rem; margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5.4rem); font-weight: 850;
+  letter-spacing: -.075em; line-height: .93;
+}
+.nbc-auth-lede {
+  position: relative; z-index: 1; max-width: 25rem; margin: 1.35rem 0 0;
+  font-size: 1rem; font-weight: 550; line-height: 1.6;
+}
+.nbc-auth-ornament {
+  position: absolute; right: -4.5rem; bottom: 7%; width: 19rem; height: 19rem;
+  transform: rotate(-19deg);
+}
+.nbc-auth-ornament i {
+  position: absolute; left: 50%; bottom: 50%; width: 4.2rem; height: 8.3rem;
+  border: 1px solid currentColor; border-radius: 90% 90% 45% 45%;
+  transform-origin: 50% 100%; opacity: .26;
+}
+.nbc-auth-ornament i:nth-child(1) { transform: translateX(-50%) rotate(-62deg); }
+.nbc-auth-ornament i:nth-child(2) { transform: translateX(-50%) rotate(-38deg); }
+.nbc-auth-ornament i:nth-child(3) { transform: translateX(-50%) rotate(-14deg); }
+.nbc-auth-ornament i:nth-child(4) { transform: translateX(-50%) rotate(14deg); }
+.nbc-auth-ornament i:nth-child(5) { transform: translateX(-50%) rotate(38deg); }
+.nbc-auth-ornament i:nth-child(6) { transform: translateX(-50%) rotate(62deg); }
+.nbc-auth-side-note {
+  position: relative; z-index: 1; margin: 4rem 0 0;
+  font-size: .75rem; font-weight: 700; line-height: 1.5;
+}
+.nbc-auth-card.auth-form-panel {
+  align-self: center; width: min(calc(100% - 3rem), 31rem); max-width: 31rem;
+  margin: 2rem auto; padding: clamp(1.5rem, 4vw, 2.6rem);
+  border: 1px solid #e1dfd6; border-radius: 1.35rem;
+  background: #fffefa; box-shadow: 0 22px 60px rgba(32, 42, 67, .1);
+}
+.nbc-auth-form-heading { margin-bottom: 1.7rem; }
+.nbc-auth-form-heading > span {
+  color: #798395; font-size: .65rem; font-weight: 850; letter-spacing: .16em;
+}
+.nbc-auth-form-heading h2 { margin: .55rem 0 .25rem; font-size: 1.8rem; font-weight: 850; letter-spacing: -.055em; }
+.nbc-auth-form-heading p { margin: 0; color: var(--auth-muted); font-size: .86rem; font-weight: 550; }
+.nbc-auth-card .space-y-5 > :not([hidden]) ~ :not([hidden]),
+.nbc-auth-card .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.1rem; }
+.nbc-auth-card [data-slot="form-label"],
+.nbc-auth-card p.text-sm.text-gray-600 { color: #29364c; font-weight: 750; }
+.nbc-auth-card input { font-weight: 600; }
+.nbc-auth-card button[type="submit"] {
+  min-height: 3.35rem; margin-top: .75rem; border-radius: .85rem;
+  background: #202a43; box-shadow: 0 8px 18px rgba(32, 42, 67, .17);
+  font-weight: 800; letter-spacing: -.01em;
+}
+.nbc-auth-switch {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid #e8e7df;
+  color: #697688; font-size: .83rem; font-weight: 650;
+}
+.nbc-auth-switch a { color: #202a43; font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }
+.nbc-auth-page--login .nbc-auth-intro {
+  color: #f8f6ed;
+  background:
+    radial-gradient(ellipse at 78% 67%, rgba(241, 200, 75, .25), transparent 16rem),
+    linear-gradient(145deg, #1c2943, #263b5d 68%, #173d49);
+}
+.nbc-auth-page--login .nbc-auth-lede, .nbc-auth-page--login .nbc-auth-side-note { color: #d5deea; }
+.nbc-auth-page--login .nbc-auth-ornament { color: #f3cf58; }
+.nbc-auth-page--login .nbc-auth-logo-frame { padding: .3rem; border-radius: 1rem; background: #f6f3e9; }
+.nbc-auth-page--register {
+  grid-template-columns: minmax(25rem, 1.1fr) minmax(19rem, .9fr);
+  background: #f5f0e4;
+}
+.nbc-auth-page--register .nbc-auth-intro { grid-column: 2; grid-row: 1; color: #202a43; background: #f4e4ba; }
+.nbc-auth-page--register .nbc-auth-card { grid-column: 1; grid-row: 1; }
+.nbc-auth-page--register .nbc-auth-logo-frame { padding: .3rem; border-radius: 1rem; background: #fffaf0; }
+.nbc-auth-page--register .nbc-auth-kicker { color: #715c34; }
+.nbc-auth-page--register .nbc-auth-lede { color: #5b594f; }
+.nbc-auth-page--register .nbc-auth-ornament { color: #b67d31; }
+.nbc-signup-offer {
+  position: relative; z-index: 1; width: min(100%, 22rem); margin-top: 2.3rem;
+  padding: 1.1rem 1.25rem; border: 1px solid rgba(117, 84, 30, .2);
+  border-radius: 1rem; background: rgba(255, 250, 240, .66);
+}
+.nbc-signup-offer > span { display: block; color: #715c34; font-size: .62rem; font-weight: 850; letter-spacing: .16em; }
+.nbc-signup-offer strong { display: block; margin-top: .35rem; font-size: 2rem; font-weight: 900; letter-spacing: -.06em; }
+.nbc-signup-offer strong small { font-size: .78rem; letter-spacing: .05em; }
+.nbc-signup-offer p { margin: .2rem 0 0; color: #69604e; font-size: .74rem; font-weight: 600; }
+
+@media (max-width: 760px) {
+  .nbc-team-redesign .beko-shell { width: 100%; }
+  .nbc-auth-page, .nbc-auth-page--register { display: flex; flex-direction: column; }
+  .nbc-auth-intro { min-height: 18rem; padding: 1.5rem 1.5rem 2rem; }
+  .nbc-auth-logo-frame { width: 3.6rem; height: 3.6rem; margin-bottom: 1.35rem; }
+  .nbc-auth-intro h1 { font-size: clamp(2.4rem, 12vw, 3.75rem); }
+  .nbc-auth-lede { max-width: 23rem; margin-top: .8rem; font-size: .9rem; }
+  .nbc-auth-side-note { display: none; }
+  .nbc-auth-ornament { right: -6rem; bottom: -7rem; width: 15rem; height: 15rem; opacity: .8; }
+  .nbc-auth-card.auth-form-panel { width: min(calc(100% - 1.5rem), 33rem); margin: -1rem auto 1rem; padding: 1.45rem; }
+  .nbc-auth-page--register .nbc-auth-intro { order: 0; min-height: 20rem; }
+  .nbc-auth-page--register .nbc-auth-card { order: 1; }
+  .nbc-signup-offer { width: min(75%, 19rem); margin-top: 1.1rem; padding: .8rem 1rem; }
+  .nbc-signup-offer strong { font-size: 1.55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nbc-team-skeleton { animation: none; }
+}
+
 /* The withdrawal and referral pages take their cue from the earlier deep-blue references. */
 .beko-page--dark {
   --beko-ink: #f4f5fa;
@@ -1547,3 +1804,106 @@
 .beko-product-card.is-completed {
   opacity: .86;
 }
+
+.nbc-team-page {
+  min-height: 100dvh;
+  padding: clamp(1rem, 3.5vw, 2.75rem);
+  color: #202a43;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(35, 162, 199, .12), transparent 25rem),
+    #f3f5f8;
+}
+.nbc-team-layout { display: grid; width: min(100%, 65rem); gap: 1.25rem; margin-inline: auto; }
+.nbc-team-hero {
+  position: relative; display: flex; min-height: 15rem; align-items: center; justify-content: space-between;
+  overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1.5rem;
+  color: #fff; background: linear-gradient(125deg, #18243c, #253c5e 68%, #116b7d);
+}
+.nbc-team-hero::after {
+  position: absolute; right: -4rem; bottom: -11rem; width: 25rem; height: 25rem;
+  border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 2rem rgba(255,255,255,.035), 0 0 0 4rem rgba(255,255,255,.025); content: "";
+}
+.nbc-team-hero-copy { position: relative; z-index: 1; max-width: 38rem; }
+.nbc-team-eyebrow { margin: 0 0 .85rem; color: #f4d344; font-size: .67rem; font-weight: 850; letter-spacing: .16em; }
+.nbc-team-eyebrow span { padding-inline: .35rem; color: #08a5cf; }
+.nbc-team-hero h1 { margin: 0; color: #fff; font-size: clamp(2.25rem, 5.5vw, 4rem); font-weight: 850; letter-spacing: -.07em; line-height: .98; }
+.nbc-team-hero-copy>p:last-child { max-width: 27rem; margin: 1rem 0 0; color: #d2dbe8; font-size: .95rem; line-height: 1.55; }
+.nbc-team-hero-mark { position: relative; z-index: 1; display: grid; width: 6rem; height: 6rem; flex: 0 0 auto; place-items: center; margin-right: 2rem; border: 1px solid rgba(255,255,255,.22); border-radius: 1.6rem; color: #f5d144; background: rgba(255,255,255,.08); transform: rotate(-7deg); }
+.nbc-team-hero-mark svg { width: 2.5rem; height: 2.5rem; }
+.nbc-team-hero-mark span { position: absolute; right: -.55rem; bottom: -.55rem; display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; color: #202a43; background: #f5d144; font-size: .75rem; font-weight: 900; }
+.nbc-team-overview { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.nbc-team-metric { position: relative; display: grid; min-height: 9.5rem; grid-template-columns: auto 1fr; align-content: center; column-gap: .9rem; padding: 1.25rem; border: 1px solid #e1e5ec; border-radius: 1.15rem; background: #fff; box-shadow: 0 8px 24px rgba(27,42,66,.035); }
+.nbc-team-metric-icon { display: grid; width: 2.5rem; height: 2.5rem; grid-row: span 3; place-items: center; border-radius: .85rem; color: #086c8b; background: #e0f3f8; }
+.nbc-team-metric--commission .nbc-team-metric-icon { color: #7b6200; background: #fff2c4; }
+.nbc-team-metric-label { align-self: center; color: #657287; font-size: .78rem; font-weight: 700; }
+.nbc-team-metric strong { margin-top: .25rem; color: #202a43; font-size: clamp(1.45rem, 3vw, 2.1rem); font-weight: 850; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.nbc-team-metric small { margin-top: .15rem; color: #8791a0; font-size: .7rem; }
+.nbc-team-invite { padding: 1.3rem; border: 1px solid #e1e5ec; border-radius: 1.15rem; background: #fff; box-shadow: 0 8px 24px rgba(27,42,66,.035); }
+.nbc-team-invite-heading { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.nbc-team-invite-icon { display: grid; width: 2.6rem; height: 2.6rem; flex: 0 0 auto; place-items: center; border-radius: .85rem; color: #fff; background: #202a43; }
+.nbc-team-invite-heading p,.nbc-team-section-heading p { margin: 0 0 .2rem; color: #788496; font-size: .61rem; font-weight: 850; letter-spacing: .14em; }
+.nbc-team-invite-heading h2,.nbc-team-section-heading h2 { margin: 0; color: #202a43; font-size: 1.22rem; font-weight: 850; letter-spacing: -.045em; }
+.nbc-team-link-row { display: flex; min-width: 0; align-items: center; gap: .6rem; padding: .5rem; border: 1px solid #e2e6ed; border-radius: .9rem; background: #f7f8fa; }
+.nbc-team-link-row a { min-width: 0; flex: 1; overflow: hidden; padding-left: .45rem; color: #53647b; font: 500 .76rem var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.nbc-team-link-row button { display: inline-flex; min-height: 2.7rem; flex: 0 0 auto; align-items: center; justify-content: center; gap: .45rem; padding: 0 .9rem; border: 0; border-radius: .7rem; color: #202a43; background: #f3d34d; font-size: .75rem; font-weight: 850; }
+.nbc-team-link-row button:disabled { cursor: not-allowed; opacity: .55; }
+.nbc-team-invitation-code { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: .8rem 0 0; color: #728095; font-size: .74rem; }
+.nbc-team-invitation-code strong { padding: .25rem .55rem; border-radius: .5rem; color: #202a43; background: #eef1f5; font: 750 .76rem var(--font-mono); }
+.nbc-team-levels { display: grid; gap: .85rem; }
+.nbc-team-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding: .3rem .1rem; }
+.nbc-team-section-heading>span { color: #748095; font-size: .77rem; font-weight: 700; }
+.nbc-team-level-list { display: grid; gap: .75rem; }
+.nbc-team-level-card { display: block; padding: 1rem 1.1rem; border: 1px solid #e0e5ec; border-radius: 1rem; color: inherit; background: #fff; box-shadow: 0 6px 18px rgba(27,42,66,.035); text-decoration: none; transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease; }
+.nbc-team-level-card:hover { transform: translateY(-2px); border-color: #afbbc9; box-shadow: 0 12px 24px rgba(27,42,66,.08); }
+.nbc-team-level-main { display: flex; align-items: center; gap: .85rem; }
+.nbc-team-level-number { display: grid; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; place-items: center; border-radius: .8rem; color: #202a43; background: #fff0b9; font-size: .9rem; font-weight: 900; }
+.nbc-team-level-card[data-level="2"] .nbc-team-level-number { color: #075e77; background: #daf2f7; }
+.nbc-team-level-card[data-level="3"] .nbc-team-level-number { color: #694db2; background: #eee8fb; }
+.nbc-team-level-title { display: grid; min-width: 0; flex: 1; gap: .2rem; }
+.nbc-team-level-title strong { color: #202a43; font-size: .92rem; font-weight: 850; }
+.nbc-team-level-title small { overflow: hidden; color: #7b8797; font-size: .71rem; text-overflow: ellipsis; white-space: nowrap; }
+.nbc-team-level-rate { display: grid; justify-items: end; gap: .05rem; margin-right: .25rem; }
+.nbc-team-level-rate strong { color: #087d91; font-size: 1rem; font-weight: 900; }
+.nbc-team-level-rate small { color: #8490a0; font-size: .62rem; }
+.nbc-team-level-main>svg { flex: 0 0 auto; color: #7b8797; }
+.nbc-team-level-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin: .85rem 0 0; padding-top: .8rem; border-top: 1px solid #edf0f3; }
+.nbc-team-level-stats div { min-width: 0; }
+.nbc-team-level-stats dt { color: #8791a0; font-size: .63rem; }
+.nbc-team-level-stats dd { overflow: hidden; margin: .25rem 0 0; color: #27344b; font-size: .74rem; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.nbc-team-loading { display: grid; gap: .75rem; }
+.nbc-team-skeleton { display: block; height: 8rem; border-radius: 1rem; background: linear-gradient(90deg,#e3e7ed 20%,#f1f3f6 38%,#e3e7ed 62%); background-size: 300% 100%; animation: nbc-sheen 1.5s ease infinite; }
+.nbc-team-error { display: grid; justify-items: start; gap: .5rem; padding: 1.2rem; border: 1px solid #f0c7c7; border-radius: 1rem; color: #872f36; background: #fff4f4; }
+.nbc-team-error span { color: #6d5557; font-size: .84rem; }
+.nbc-team-error button { color: #202a43; font-size: .82rem; font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .nbc-team-page { padding: .75rem; }
+  .nbc-team-layout { gap: .8rem; }
+  .nbc-team-hero { min-height: 13rem; padding: 1.4rem; border-radius: 1.1rem; }
+  .nbc-team-hero h1 { font-size: clamp(2.05rem, 10vw, 3rem); }
+  .nbc-team-hero-copy>p:last-child { max-width: 19rem; font-size: .83rem; }
+  .nbc-team-hero-mark { width: 3.5rem; height: 3.5rem; margin-right: .1rem; border-radius: 1rem; }
+  .nbc-team-hero-mark svg { width: 1.7rem; height: 1.7rem; }
+  .nbc-team-hero-mark span { width: 1.45rem; height: 1.45rem; right: -.35rem; bottom: -.35rem; font-size: .62rem; }
+  .nbc-team-overview { gap: .6rem; }
+  .nbc-team-metric { min-height: 8rem; grid-template-columns: 1fr; gap: .3rem; padding: .85rem; }
+  .nbc-team-metric-icon { width: 2rem; height: 2rem; grid-row: auto; margin-bottom: .15rem; }
+  .nbc-team-metric-label { min-height: 2rem; font-size: .66rem; line-height: 1.3; }
+  .nbc-team-metric strong { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+  .nbc-team-metric small { font-size: .64rem; }
+  .nbc-team-invite { padding: .9rem; }
+  .nbc-team-link-row { align-items: stretch; flex-direction: column; }
+  .nbc-team-link-row a { padding: .55rem .35rem; font-size: .68rem; }
+  .nbc-team-link-row button { min-height: 2.65rem; }
+  .nbc-team-level-card { padding: .85rem; }
+  .nbc-team-level-main { gap: .55rem; }
+  .nbc-team-level-number { width: 2.35rem; height: 2.35rem; border-radius: .7rem; }
+  .nbc-team-level-title strong { font-size: .83rem; }
+  .nbc-team-level-title small { font-size: .63rem; }
+  .nbc-team-level-rate strong { font-size: .84rem; }
+  .nbc-team-level-rate small { font-size: .56rem; }
+  .nbc-team-level-main>svg { width: 1rem; }
+  .nbc-team-level-stats { gap: .4rem; }
+  .nbc-team-level-stats dt { font-size: .56rem; }
+  .nbc-team-level-stats dd { font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nbc-team-skeleton { animation: none; } }

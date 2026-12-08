@@ -71,16 +71,30 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="nbc-auth-page nbc-auth-page--register min-h-screen bg-white flex flex-col">
-      <div className="nbc-auth-intro px-6 pt-4 pb-2 max-w-md mx-auto w-full text-center">
-        <div className="nbc-auth-logo-frame mx-auto mb-1 h-24 w-24 isolate">
+    <div className="nbc-auth-page nbc-auth-page--register min-h-[100dvh]">
+      <div className="nbc-auth-intro">
+        <div className="nbc-auth-logo-frame isolate">
           <BrandLogo className="h-full w-full object-contain mix-blend-multiply" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Créer un compte</h1>
-        <p className="mt-2 text-sm text-gray-500">Quelques informations pour ouvrir votre espace personnel</p>
+        <p className="nbc-auth-kicker">NBC · communauté régionale</p>
+        <h1>Faites grandir<br />vos ambitions.</h1>
+        <p className="nbc-auth-lede">Ouvrez votre compte et commencez à piloter vos projets depuis un seul espace.</p>
+        <div className="nbc-signup-offer">
+          <span>BONUS DE BIENVENUE</span>
+          <strong>{signupBonus.toLocaleString("fr-FR")} <small>FCFA</small></strong>
+          <p>Crédité sur votre compte après inscription.</p>
+        </div>
+        <div className="nbc-auth-ornament" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i />
+        </div>
       </div>
 
-      <div className="nbc-auth-card auth-form-panel px-6 py-6 max-w-md mx-auto w-full">
+      <div className="nbc-auth-card auth-form-panel">
+        <div className="nbc-auth-form-heading">
+          <span>PREMIÈRE ÉTAPE</span>
+          <h2>Créer un compte</h2>
+          <p>Vos informations restent protégées.</p>
+        </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <FormField
@@ -231,13 +245,13 @@ export default function RegisterPage() {
           </form>
         </Form>
 
-        <div className="flex justify-between mt-6 text-sm">
+        <div className="nbc-auth-switch">
+          <span>Déjà membre ?</span>
           <Link href="/login">
-            <span className="text-gray-700 font-medium cursor-pointer" data-testid="link-login">
+            <span data-testid="link-login">
               Se connecter
             </span>
           </Link>
-          <span className="text-gray-500">Déjà un compte ?</span>
         </div>
       </div>
     </div>

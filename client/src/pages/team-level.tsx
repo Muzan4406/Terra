@@ -41,12 +41,12 @@ export default function TeamLevelPage() {
             <ArrowLeft size={19} />
           </Link>
           <h1>{levelName}</h1>
-          <span className="beko-brand">NBC</span>
+          <span className="beko-action-icon h-10 w-10" aria-hidden="true"><UsersRound size={19} /></span>
         </header>
         <main>
           <section className="beko-hero">
             <p className="beko-eyebrow">Détails du parrainage</p>
-            <h2>Membres du niveau {validLevel ? level : "—"}.</h2>
+            <h2>Les membres de<br />votre réseau.</h2>
             <p>Consultez leur date d’inscription, leur statut et leurs investissements.</p>
           </section>
           <div className="nbc-route-content beko-content">

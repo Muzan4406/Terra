@@ -52,16 +52,26 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="nbc-auth-page nbc-auth-page--login min-h-screen bg-white flex flex-col">
-      <div className="nbc-auth-intro px-6 pt-6 pb-2 max-w-md mx-auto w-full text-center">
-        <div className="nbc-auth-logo-frame mx-auto mb-2 h-28 w-28 isolate">
+    <div className="nbc-auth-page nbc-auth-page--login min-h-[100dvh]">
+      <div className="nbc-auth-intro">
+        <div className="nbc-auth-logo-frame isolate">
           <BrandLogo className="h-full w-full object-contain mix-blend-multiply" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Connexion</h1>
-        <p className="mt-2 text-sm text-gray-500">Accédez à votre espace personnel</p>
+        <p className="nbc-auth-kicker">Services financiers · Afrique de l’Ouest</p>
+        <h1>Vos projets<br />commencent ici.</h1>
+        <p className="nbc-auth-lede">Retrouvez votre espace NBC et reprenez le fil de vos opérations.</p>
+        <div className="nbc-auth-ornament" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i />
+        </div>
+        <p className="nbc-auth-side-note">Un espace simple pour gérer<br />votre argent au quotidien.</p>
       </div>
 
-      <div className="nbc-auth-card auth-form-panel px-6 py-8 max-w-md mx-auto w-full">
+      <div className="nbc-auth-card auth-form-panel">
+        <div className="nbc-auth-form-heading">
+          <span>BIENVENUE</span>
+          <h2>Connexion</h2>
+          <p>Accédez à votre compte sécurisé.</p>
+        </div>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
@@ -163,11 +173,11 @@ export default function LoginPage() {
           </form>
         </Form>
 
-        <div className="flex justify-between mt-8 text-sm">
-          <span className="text-gray-500">Nouveau ici ?</span>
+        <div className="nbc-auth-switch">
+          <span>Pas encore de compte ?</span>
           <Link href="/register">
-            <span className="text-gray-700 font-medium cursor-pointer" data-testid="link-register">
-              S'inscrire
+            <span data-testid="link-register">
+              Créer un compte
             </span>
           </Link>
         </div>

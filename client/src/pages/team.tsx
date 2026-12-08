@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
 import { useToast } from "@/hooks/use-toast";
 import { DEFAULT_BUSINESS_SETTINGS } from "@shared/schema";
-import { ArrowRight, Copy, UsersRound } from "lucide-react";
+import { ArrowRight, CircleDollarSign, Copy, Link2, UsersRound } from "lucide-react";
 import { Link } from "wouter";
 import "./beko-pages.css";
 
@@ -113,112 +113,115 @@ export default function TeamPage() {
   };
 
   return (
-    <div className="nbc-route-page nbc-route-page--team beko-page beko-page--dark">
-      <div className="beko-shell">
-        <header className="nbc-route-heading beko-topbar">
-          <span className="beko-brand">NBC</span>
-          <h1>Mon équipe</h1>
-          <span className="beko-action-icon h-10 w-10"><UsersRound size={19} /></span>
-        </header>
-        <main>
-          <section className="beko-hero">
-            <p className="beko-eyebrow">Votre réseau NBC</p>
-            <h2>Grandissons ensemble.</h2>
-            <p>Suivez les membres invités, leurs investissements et vos commissions par niveau.</p>
-          </section>
-          <div className="nbc-route-content beko-content">
-            <section className="beko-referral-card">
-              <p className="beko-referral-label">Votre lien de parrainage</p>
-              <div className="beko-referral-row">
-                <a
-                  className="beko-referral-value beko-referral-link"
-                  href={referralLink || undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={referralLink}
-                  data-testid="link-referral"
-                >
-                  {referralLink || "Lien indisponible"}
-                </a>
-                <button
-                  type="button"
-                  className="beko-copy-button"
-                  onClick={() => void copyReferralLink()}
-                  disabled={!referralLink}
-                  aria-label="Copier le lien de parrainage"
-                  data-testid="button-copy-referral-link"
-                >
-                  <Copy size={15} /> Copier le lien
-                </button>
-              </div>
-              <p className="beko-referral-code">Code d’invitation : <strong>{user?.referralCode || "—"}</strong></p>
-            </section>
-
-            <section className="beko-team-totals" aria-label="Résumé de l’équipe">
-              <div className="beko-team-total">
-                <span>Membres au total</span>
-                <strong>{isLoading ? "…" : totalMembers}</strong>
-              </div>
-              <div className="beko-team-total">
-                <span>Commissions reçues</span>
-                <strong>{isLoading ? "…" : `${formatMoney(stats?.totalCommissions ?? 0)} F`}</strong>
-              </div>
-            </section>
-
-            {isError ? (
-              <div className="beko-alert is-danger" role="alert">
-                <strong>Équipe indisponible</strong>
-                Impossible de charger les statistiques de votre équipe.
-                <button type="button" className="beko-inline-link mt-2 block" onClick={() => void refetch()}>
-                  Réessayer
-                </button>
-              </div>
-            ) : (
-              <section className="grid gap-3" aria-label="Niveaux de parrainage">
-                <div className="beko-section-heading">
-                  <h2>Votre équipe par niveau</h2>
-                  <span>{totalMembers} membre{totalMembers === 1 ? "" : "s"}</span>
-                </div>
-                {referralLevels.map((item) => (
-                  <Link
-                    key={item.level}
-                    href={`/team/level/${item.level}`}
-                    className="beko-level-card"
-                    data-level={item.level}
-                  >
-                    <div className="beko-level-head">
-                      <span className="beko-level-medal">{item.level}</span>
-                      <span className="beko-level-title">
-                        <strong>Niveau {item.level}</strong>
-                        <small>{item.count} membre{item.count === 1 ? "" : "s"} · {item.investors} investisseur{item.investors === 1 ? "" : "s"}</small>
-                      </span>
-                      <span className="beko-level-rate">
-                        <strong>{item.rate}%</strong>
-                        <small>commission</small>
-                      </span>
-                      <ArrowRight size={17} aria-hidden="true" />
-                    </div>
-                    <div className="beko-level-stats">
-                      <div className="beko-level-stat">
-                        <span>Investissements</span>
-                        <strong>{formatMoney(item.investment)} FCFA</strong>
-                      </div>
-                      <div className="beko-level-stat">
-                        <span>Vos commissions</span>
-                        <strong>{formatMoney(item.commission)} FCFA</strong>
-                      </div>
-                      <div className="beko-level-stat">
-                        <span>Membres actifs</span>
-                        <strong>{item.investors}</strong>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </section>
-            )}
+    <div className="nbc-team-page">
+      <main className="nbc-team-layout">
+        <section className="nbc-team-hero">
+          <div className="nbc-team-hero-copy">
+            <p className="nbc-team-eyebrow">NBC <span>•</span> VOTRE RÉSEAU</p>
+            <h1>Votre équipe.<br />Votre progression.</h1>
+            <p>Invitez des membres et suivez les résultats de votre réseau, niveau par niveau.</p>
           </div>
-        </main>
-      </div>
+          <div className="nbc-team-hero-mark" aria-hidden="true">
+            <UsersRound />
+            <span>3</span>
+          </div>
+        </section>
+
+        <section className="nbc-team-overview" aria-label="Résumé de l’équipe">
+          <article className="nbc-team-metric nbc-team-metric--members">
+            <span className="nbc-team-metric-icon"><UsersRound size={18} /></span>
+            <span className="nbc-team-metric-label">Membres dans votre réseau</span>
+            <strong>{isLoading ? "…" : totalMembers}</strong>
+            <small>sur les trois niveaux</small>
+          </article>
+          <article className="nbc-team-metric nbc-team-metric--commission">
+            <span className="nbc-team-metric-icon"><CircleDollarSign size={18} /></span>
+            <span className="nbc-team-metric-label">Commissions reçues</span>
+            <strong>{isLoading ? "…" : `${formatMoney(stats?.totalCommissions ?? 0)} F`}</strong>
+            <small>cumul du réseau</small>
+          </article>
+        </section>
+
+        <section className="nbc-team-invite" aria-labelledby="team-invite-title">
+          <div className="nbc-team-invite-heading">
+            <span className="nbc-team-invite-icon"><Link2 size={19} /></span>
+            <div>
+              <p>INVITATION PERSONNELLE</p>
+              <h2 id="team-invite-title">Partagez votre lien</h2>
+            </div>
+          </div>
+          <div className="nbc-team-link-row">
+            <a
+              href={referralLink || undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={referralLink}
+              data-testid="link-referral"
+            >
+              {referralLink || "Lien indisponible"}
+            </a>
+            <button
+              type="button"
+              onClick={() => void copyReferralLink()}
+              disabled={!referralLink}
+              aria-label="Copier le lien de parrainage"
+              data-testid="button-copy-referral-link"
+            >
+              <Copy size={16} /> Copier
+            </button>
+          </div>
+          <p className="nbc-team-invitation-code">Code d’invitation <strong>{user?.referralCode || "—"}</strong></p>
+        </section>
+
+        <section className="nbc-team-levels" aria-label="Niveaux de parrainage">
+          <div className="nbc-team-section-heading">
+            <div>
+              <p>VUE D’ENSEMBLE</p>
+              <h2>Résultats par niveau</h2>
+            </div>
+            <span>{isLoading ? "…" : `${totalMembers} membre${totalMembers === 1 ? "" : "s"}`}</span>
+          </div>
+          {isLoading ? (
+            <div className="nbc-team-loading" role="status" aria-label="Chargement des statistiques">
+              <span className="nbc-team-skeleton" />
+              <span className="nbc-team-skeleton" />
+              <span className="nbc-team-skeleton" />
+            </div>
+          ) : isError ? (
+            <div className="nbc-team-error" role="alert">
+              <strong>Équipe indisponible</strong>
+              <span>Impossible de charger les statistiques de votre équipe.</span>
+              <button type="button" onClick={() => void refetch()}>Réessayer</button>
+            </div>
+          ) : (
+            <div className="nbc-team-level-list">
+              {referralLevels.map((item) => (
+                <Link
+                  key={item.level}
+                  href={`/team/level/${item.level}`}
+                  className="nbc-team-level-card"
+                  data-level={item.level}
+                >
+                  <div className="nbc-team-level-main">
+                    <span className="nbc-team-level-number">0{item.level}</span>
+                    <span className="nbc-team-level-title">
+                      <strong>Niveau {item.level}</strong>
+                      <small>{item.count} membre{item.count === 1 ? "" : "s"} · {item.investors} investisseur{item.investors === 1 ? "" : "s"}</small>
+                    </span>
+                    <span className="nbc-team-level-rate"><strong>{item.rate}%</strong><small>commission</small></span>
+                    <ArrowRight size={19} aria-hidden="true" />
+                  </div>
+                  <dl className="nbc-team-level-stats">
+                    <div><dt>Investissements</dt><dd>{formatMoney(item.investment)} FCFA</dd></div>
+                    <div><dt>Commissions</dt><dd>{formatMoney(item.commission)} FCFA</dd></div>
+                    <div><dt>Membres actifs</dt><dd>{item.investors}</dd></div>
+                  </dl>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
     </div>
   );
 }
