@@ -5,7 +5,7 @@ import { useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Edit, Loader2, Package, AlertTriangle, Archive, RotateCcw, Plus } from "lucide-react";
+import { ArrowLeft, Edit, Loader2, Package, AlertTriangle, Archive, RotateCcw, Plus, Boxes, HeartPulse, Activity } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,7 +21,7 @@ import {
   type Product,
   type ProductCategory,
 } from "@shared/schema";
-import { getProductImageMap } from "@shared/product-images";
+import { BrandLogo } from "@/components/brand-logo";
 import {
   hasConsistentProductReturns,
   PRODUCT_RETURN_TERMS_ERROR,
@@ -196,8 +196,6 @@ export default function AdminProductsPage() {
     },
   });
 
-  const productImageMap = getProductImageMap(products ?? []);
-
   if (!user?.isAdmin) {
     navigate("/");
     return null;
@@ -290,22 +288,18 @@ export default function AdminProductsPage() {
           ) : products?.length ? (
             <div className="space-y-3">
               {products.map((product) => {
-                const imageUrl = productImageMap.get(product.id);
                 return (
                 <Card key={product.id}>
                   <CardContent className="flex items-center gap-3 p-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white">
-                      {imageUrl ? (
-                        <img src={imageUrl} alt={product.name} className="h-full w-full object-contain" loading="lazy" />
-                      ) : (
-                        <Package className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
-                      )}
+                    <div className="nbc-admin-product-mark" aria-hidden="true">
+                      <BrandLogo className="h-10 w-10 object-contain" alt="" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold">{product.name}</span>
                         <Badge variant="outline">Niveau {product.level}</Badge>
-                        <Badge variant="secondary">
+                        <Badge className={`nbc-category-badge nbc-category-badge--${product.category}`} variant="secondary">
+                          {product.category === "fixed" ? <Boxes aria-hidden="true" /> : product.category === "wellness" ? <HeartPulse aria-hidden="true" /> : <Activity aria-hidden="true" />}
                           {PRODUCT_CATEGORY_LABELS[product.category as ProductCategory]}
                         </Badge>
                         <Badge className={product.isActive ? "bg-green-600" : ""} variant={product.isActive ? "default" : "secondary"}>
@@ -367,11 +361,6 @@ export default function AdminProductsPage() {
             <DialogHeader>
               <DialogTitle>{editingProduct ? `Modifier ${editingProduct.name}` : "Créer un produit"}</DialogTitle>
             </DialogHeader>
-            {!editingProduct && (
-              <p className="text-sm text-muted-foreground">
-                La prochaine photo disponible de la catégorie sera attribuée automatiquement.
-              </p>
-            )}
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField
@@ -398,18 +387,23 @@ export default function AdminProductsPage() {
                     <FormItem>
                       <FormLabel>Catégorie</FormLabel>
                       <FormControl>
-                        <select
-                          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                          value={field.value}
-                          onChange={field.onChange}
-                          data-testid="select-product-category"
-                        >
-                          {PRODUCT_CATEGORIES.map((category) => (
-                            <option key={category} value={category}>
-                              {PRODUCT_CATEGORY_LABELS[category]}
-                            </option>
-                          ))}
-                        </select>
+                        <div className="nbc-category-picker" data-testid="select-product-category">
+                          {PRODUCT_CATEGORIES.map((category) => {
+                            const CategoryIcon = category === "fixed" ? Boxes : category === "wellness" ? HeartPulse : Activity;
+                            return (
+                              <button
+                                key={category}
+                                type="button"
+                                className={`nbc-category-option nbc-category-option--${category}`}
+                                aria-pressed={field.value === category}
+                                onClick={() => field.onChange(category)}
+                              >
+                                <CategoryIcon size={18} aria-hidden="true" />
+                                <span>{PRODUCT_CATEGORY_LABELS[category]}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>

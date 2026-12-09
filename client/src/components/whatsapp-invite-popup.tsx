@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, MessageCircle, UsersRound, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 
 interface WhatsAppInviteProps {
   isOpen: boolean;
@@ -15,8 +16,8 @@ export function WhatsAppInvitePopup({
   discussionGroup,
 }: WhatsAppInviteProps) {
   const links = [
-    { href: officialChannel?.trim(), label: "Rejoindre le canal officiel", Icon: MessageCircle },
-    { href: discussionGroup?.trim(), label: "Rejoindre le groupe de discussion", Icon: UsersRound },
+    { href: officialChannel?.trim(), label: "Rejoindre le canal officiel" },
+    { href: discussionGroup?.trim(), label: "Rejoindre le groupe de discussion" },
   ].filter((item): item is typeof item & { href: string } => Boolean(item.href));
 
   return (
@@ -58,7 +59,7 @@ export function WhatsAppInvitePopup({
               </button>
               <div className="mb-4 flex justify-center">
                 <div className="grid h-16 w-16 place-items-center rounded-[1.35rem] bg-[#e5f3ed] text-[#147f70]">
-                  <MessageCircle className="h-8 w-8" aria-hidden="true" />
+                  <SiWhatsapp className="h-8 w-8" aria-hidden="true" />
                 </div>
               </div>
               <h2 id="whatsapp-invite-title" className="mb-2 text-center text-xl font-extrabold text-[#202a43]">
@@ -68,7 +69,7 @@ export function WhatsAppInvitePopup({
                 Retrouvez les informations et échanges de la communauté NBC sur WhatsApp.
               </p>
               <div className="grid gap-2.5">
-                {links.map(({ href, label, Icon }) => (
+                {links.map(({ href, label }) => (
                   <a
                     key={href}
                     href={href}
@@ -77,7 +78,7 @@ export function WhatsAppInvitePopup({
                     onClick={onClose}
                     className="flex min-h-14 items-center gap-3 rounded-xl bg-[#147f70] px-4 py-3 font-bold text-white transition-colors hover:bg-[#106b5e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#147f70] focus-visible:ring-offset-2"
                   >
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <SiWhatsapp className="h-5 w-5 shrink-0" aria-hidden="true" />
                     <span className="flex-1 text-sm">{label}</span>
                     <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />
                   </a>

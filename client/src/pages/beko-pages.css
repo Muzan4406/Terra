@@ -2340,3 +2340,181 @@
   .nbc-team-level-card,
   .nbc-team-link-row button { transition: none; }
 }
+
+/* Owned products: an NBC investment register with a clear return ledger. */
+.beko-page--my-products {
+  --beko-ink: #1c2940;
+  --beko-muted: #69778a;
+  --beko-deep: #202f4d;
+  --beko-green: #126c60;
+  --beko-lime: #edc84f;
+  --beko-paper: #f0f2f5;
+  --beko-card: #fffefa;
+  --beko-line: #dce1e7;
+  color: var(--beko-ink);
+  background: radial-gradient(ellipse at 90% 0%, rgba(237, 200, 79, .15), transparent 23rem), #eceff2;
+}
+.beko-page--my-products .beko-shell { width: min(100%, 48rem); background: #f5f6f4; box-shadow: 0 0 70px rgba(28, 41, 64, .09); }
+.beko-page--my-products .beko-topbar { min-height: 4.65rem; padding-inline: clamp(1rem, 4vw, 1.75rem); border-color: #dce1e7; background: rgba(255, 254, 250, .92); }
+.beko-page--my-products .beko-topbar h1 { font-size: 1.22rem; font-weight: 850; }
+.beko-page--my-products .beko-back { color: #1d2c49; border-color: #e2c45b; background: #f1d36a; box-shadow: none; }
+.beko-page--my-products .beko-brand { color: #202f4d; }
+.beko-page--my-products .beko-content { gap: 1.15rem; padding: 1.1rem clamp(.85rem, 3.5vw, 1.5rem) 2rem; }
+.beko-page--my-products .beko-section-heading h2 { font-size: 1.03rem; color: #202f4d; }
+.nbc-investment-card {
+  overflow: hidden; border: 1px solid #dce1e7; border-radius: 1.15rem;
+  background: #fffefa; box-shadow: 0 7px 20px rgba(28, 41, 64, .055);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.nbc-investment-card:hover { transform: translateY(-2px); border-color: #c6b96f; box-shadow: 0 12px 26px rgba(28, 41, 64, .09); }
+.nbc-investment-head { display: flex; align-items: center; gap: .8rem; padding: 1rem 1rem .9rem; }
+.nbc-investment-brand {
+  display: grid; width: 3rem; height: 3rem; flex: 0 0 auto; place-items: center;
+  border: 1px solid #e5e1cf; border-radius: .9rem; background: #f7f5ec;
+}
+.nbc-investment-head h3 { color: #202f4d; letter-spacing: -.025em; }
+.nbc-investment-level { margin: .22rem 0 0; color: #718092; font-size: .7rem; font-weight: 600; }
+.nbc-investment-status {
+  display: inline-flex; align-items: center; gap: .25rem; padding: .25rem .48rem;
+  border-radius: 99px; color: #116354; background: #e1f1eb; font-size: .63rem; font-weight: 800;
+}
+.nbc-investment-status.is-completed { color: #665219; background: #f7edc9; }
+.nbc-investment-progress {
+  display: flex; align-items: center; justify-content: space-between; padding: .7rem 1rem;
+  border-block: 1px solid #e8e9e5; background: #f7f7f2;
+}
+.nbc-investment-progress > div { display: grid; gap: .08rem; }
+.nbc-investment-progress span:first-child { color: #718092; font-size: .66rem; font-weight: 650; }
+.nbc-investment-progress strong { color: #202f4d; font-size: 1.12rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+.nbc-investment-progress strong small { font-size: .68rem; font-weight: 700; }
+.nbc-investment-progress-icon {
+  display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: .75rem;
+  color: #605017; background: #f6e8ad;
+}
+.nbc-investment-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .45rem 1rem .75rem; }
+.nbc-investment-stat { min-width: 0; padding: .55rem .5rem .5rem 0; }
+.nbc-investment-stat:nth-child(even) { padding-left: .8rem; border-left: 1px solid #e8e9e5; }
+.nbc-investment-stat:nth-child(n+3) { border-top: 1px solid #e8e9e5; }
+.nbc-investment-stat span { display: block; color: #718092; font-size: .65rem; font-weight: 600; }
+.nbc-investment-stat strong { display: block; margin-top: .2rem; overflow-wrap: anywhere; color: #25344e; font-size: .83rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.nbc-investment-stat--gain strong { color: #137465; }
+.nbc-investment-foot { display: grid; gap: .5rem; padding: .8rem 1rem .95rem; border-top: 1px solid #e8e9e5; }
+.nbc-investment-date, .nbc-investment-end { display: flex; align-items: center; gap: .4rem; color: #718092; font-size: .68rem; }
+.nbc-investment-date strong { color: #25344e; font-weight: 700; }
+.nbc-next-payout {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .2rem .45rem;
+  padding: .6rem .7rem; border: 1px solid #e8e1c5; border-radius: .8rem;
+  color: #786326; background: #fcf8e9; font-size: .68rem; font-weight: 650;
+}
+.nbc-next-payout > strong { grid-column: 2; color: #283650; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.nbc-payout-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #c49b21; }
+.nbc-next-payout.is-completed { display: flex; border-color: #dce7df; color: #43695f; background: #edf5ef; }
+.nbc-next-payout.is-completed strong { margin-left: auto; }
+.nbc-investment-card.is-completed { border-top: 3px solid #e3c456; }
+
+/* The official WhatsApp brand mark appears for every configured/unavailable destination. */
+.beko-page .beko-whatsapp-brand {
+  display: grid; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; place-items: center;
+  border-radius: .9rem; color: #fff; background: #178b68;
+}
+.beko-page .beko-whatsapp-brand svg { width: 1.45rem; height: 1.45rem; }
+
+/* Dashboard balance: make the amount the unmistakable first read. */
+.dashboard-page .dashboard-balance-amount { display: grid; gap: .42rem; }
+.dashboard-page .dashboard-balance-grid { grid-template-columns: minmax(0, 1fr); }
+.dashboard-page .dashboard-balance-amount > span,
+.dashboard-page .dashboard-balance-amount > strong { display: block; }
+.dashboard-page .dashboard-balance-amount > span {
+  color: rgba(255, 255, 255, .78);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.dashboard-page .dashboard-balance-amount > strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .22rem .55rem;
+  color: #fff;
+  font-size: clamp(2.15rem, 9vw, 3.65rem);
+  font-weight: 850;
+  letter-spacing: -.07em;
+  line-height: .98;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.dashboard-page .dashboard-balance-amount > strong > span { overflow-wrap: anywhere; }
+.dashboard-page .dashboard-balance-amount small {
+  color: #f1d36a;
+  font-size: clamp(.82rem, 3.4vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: .025em;
+}
+
+/* Admin product catalogue: remove merchandising imagery; identify products through NBC. */
+.nbc-admin-route--products .nbc-admin-content { padding: clamp(.9rem, 3vw, 1.35rem); }
+.nbc-admin-route--products .nbc-admin-content > div.space-y-3 > .rounded-lg,
+.nbc-admin-route--products .nbc-admin-content > div.space-y-3 > [data-slot="card"] {
+  border-color: #dce1e7;
+  border-radius: 1rem;
+  background: #fffefa;
+  box-shadow: 0 5px 16px rgba(28, 41, 64, .045);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.nbc-admin-route--products .nbc-admin-content > div.space-y-3 > [data-slot="card"]:hover {
+  border-color: #d7c875;
+  box-shadow: 0 9px 20px rgba(28, 41, 64, .075);
+}
+.nbc-admin-product-mark {
+  display: grid;
+  width: 3.65rem;
+  height: 3.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e7e2ce;
+  border-radius: .9rem;
+  background: #f7f5ec;
+}
+.nbc-category-badge { display: inline-flex; align-items: center; gap: .3rem; }
+.nbc-category-badge svg { width: .78rem; height: .78rem; }
+.nbc-category-badge--fixed { color: #28496d; background: #e6edf6; }
+.nbc-category-badge--wellness { color: #176c5d; background: #e4f2ec; }
+.nbc-category-badge--activities { color: #765a15; background: #f8efcf; }
+.nbc-category-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+.nbc-category-option {
+  display: flex;
+  min-width: 0;
+  min-height: 4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .4rem;
+  padding: .65rem .7rem;
+  border: 1px solid #dce1e7;
+  border-radius: .8rem;
+  color: #5c6878;
+  background: #f8f9f8;
+  font-size: .67rem;
+  font-weight: 750;
+  text-align: left;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.nbc-category-option:hover { transform: translateY(-1px); border-color: #bcc6d1; }
+.nbc-category-option[aria-pressed="true"] { border-color: #293c5d; color: #233653; background: #eef1f5; box-shadow: inset 0 0 0 1px #293c5d; }
+.nbc-category-option--fixed[aria-pressed="true"] { border-color: #58769c; color: #28496d; background: #eaf0f7; box-shadow: inset 0 0 0 1px #58769c; }
+.nbc-category-option--wellness[aria-pressed="true"] { border-color: #3d8d7b; color: #176c5d; background: #e8f4ef; box-shadow: inset 0 0 0 1px #3d8d7b; }
+.nbc-category-option--activities[aria-pressed="true"] { border-color: #c3a743; color: #765a15; background: #fbf4dc; box-shadow: inset 0 0 0 1px #c3a743; }
+.nbc-admin-route--products .nbc-admin-content > .rounded-lg { color: #3e4b60; }
+@media (max-width: 420px) {
+  .nbc-category-picker { gap: .35rem; }
+  .nbc-category-option { padding-inline: .5rem; font-size: .61rem; }
+  .nbc-admin-product-mark { width: 2.9rem; height: 2.9rem; }
+  .nbc-admin-product-mark img { width: 2.3rem; height: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nbc-investment-card, .nbc-category-option,
+  .nbc-admin-route--products [data-slot="card"] { transition: none; }
+}

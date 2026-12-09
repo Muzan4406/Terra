@@ -14,7 +14,6 @@ import {
   type Deposit, type Product, type ProductCategory, type User,
 } from "@shared/schema";
 import { getWithdrawalHoursForCountry, isWithdrawalWindowOpen } from "@shared/withdrawal-time";
-import { getNextProductImage } from "@shared/product-images";
 import { PRODUCT_CYCLE_DAY_MS } from "@shared/product-maturity";
 import {
   hasConsistentProductReturns,
@@ -2086,19 +2085,13 @@ export async function registerRoutes(
     try {
       const input = productCreateSchema.parse(req.body);
       const existingProducts = await storage.getAllProducts();
-      const imageUrl = getNextProductImage(existingProducts, input.category);
-      if (!imageUrl) {
-        return res.status(409).json({
-          message: "Toutes les photos fournies pour cette catégorie sont déjà attribuées.",
-        });
-      }
 
       const level = existingProducts.reduce((highest, product) => Math.max(highest, product.level), 0) + 1;
       const { activityAvailableAt, ...productInput } = input;
       const createdProduct = await storage.createProduct({
         ...productInput,
         level,
-        imageUrl,
+        imageUrl: "/nbc-logo.png",
         activityAvailableAt:
           input.category === "activities" && activityAvailableAt
             ? new Date(activityAvailableAt)
@@ -2158,17 +2151,7 @@ export async function registerRoutes(
           nextCategory === "activities" ? requestedActivityAvailableAt : null,
       };
       if (updates.category && updates.category !== existingProduct.category && updates.imageUrl === undefined) {
-        const imageUrl = getNextProductImage(
-          await storage.getAllProducts(),
-          updates.category,
-          existingProduct.id,
-        );
-        if (!imageUrl) {
-          return res.status(409).json({
-            message: "Toutes les photos fournies pour cette catégorie sont déjà attribuées.",
-          });
-        }
-        normalizedUpdates.imageUrl = imageUrl;
+        normalizedUpdates.imageUrl = "/nbc-logo.png";
       }
 
       const product = await storage.updateProduct(req.params.id, normalizedUpdates);

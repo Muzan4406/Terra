@@ -5,7 +5,7 @@ import { WhatsAppInvitePopup } from "@/components/whatsapp-invite-popup";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { Link } from "wouter";
-import { ArrowRight, ChartNoAxesCombined, Info } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface PlatformSettings {
   customerService?: string | null;
@@ -68,7 +68,7 @@ export default function HomePage() {
         </section>
         <section className="dashboard-balance" aria-label="Résumé du compte">
           <div className="dashboard-balance-grid">
-            <div><span>Solde disponible</span><strong data-testid="text-account-balance">{formatNumber(user.balance)} <small>FCFA</small></strong></div>
+            <div className="dashboard-balance-amount"><span>Solde disponible</span><strong data-testid="text-account-balance"><span>{formatNumber(user.balance)}</span> <small>FCFA</small></strong></div>
           </div>
           <Link href="/account" className="dashboard-balance-link">Détails du compte <ArrowRight size={16}/></Link>
         </section>
@@ -80,10 +80,10 @@ export default function HomePage() {
             <img className="dashboard-quick-icon-image" src="/dashboard-withdraw-icon.png" alt="" width="280" height="280" /><span>Retrait</span><ArrowRight className="dashboard-quick-arrow" size={16} />
           </Link>
           <Link href="/invest" className="dashboard-quick-action">
-            <span className="dashboard-quick-icon"><ChartNoAxesCombined size={20} /></span><span>Investir</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+            <img className="dashboard-quick-icon-image" src="/dashboard-invest-icon.png" alt="" width="280" height="280" /><span>Investir</span><ArrowRight className="dashboard-quick-arrow" size={16} />
           </Link>
           <Link href="/about" className="dashboard-quick-action">
-            <span className="dashboard-quick-icon"><Info size={20} /></span><span>À propos</span><ArrowRight className="dashboard-quick-arrow" size={16} />
+            <img className="dashboard-quick-icon-image" src="/dashboard-about-icon.png" alt="" width="280" height="280" /><span>À propos</span><ArrowRight className="dashboard-quick-arrow" size={16} />
           </Link>
         </section>
         <section className="dashboard-showcase" aria-label="Images NBC">

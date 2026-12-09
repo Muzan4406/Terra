@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Headset, MessageCircle, UsersRound } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { Skeleton } from "@/components/ui/skeleton";
 import "./beko-pages.css";
 
@@ -19,21 +20,21 @@ export default function CustomerServicePage() {
       description: "Recevez les annonces et informations officielles de NBC.",
       href: settings?.officialChannel?.trim(),
       testId: "link-beko-whatsapp-channel",
-      Icon: MessageCircle,
+      Icon: SiWhatsapp,
     },
     {
       title: "Groupe de discussion WhatsApp",
       description: "Échangez avec la communauté NBC.",
       href: settings?.discussionGroup?.trim(),
       testId: "link-beko-whatsapp-group",
-      Icon: UsersRound,
+      Icon: SiWhatsapp,
     },
     {
       title: "Assistance WhatsApp",
       description: "Contactez directement notre équipe de support.",
       href: settings?.customerService?.trim(),
       testId: "link-beko-whatsapp-support",
-      Icon: Headset,
+      Icon: SiWhatsapp,
     },
   ];
 

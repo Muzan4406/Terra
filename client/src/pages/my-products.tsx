@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { getProductMaturityInfo } from "@shared/product-maturity";
+import { BrandLogo } from "@/components/brand-logo";
 import "./beko-pages.css";
 
 interface UserProduct {
@@ -145,67 +146,67 @@ export default function MyProductsPage() {
                       return (
                         <article
                           key={investment.id}
-                          className="beko-panel beko-product-card"
+                          className="nbc-investment-card"
                           data-testid={`card-product-${investment.id}`}
                         >
-                          <div className="beko-product-card-head">
-                            <span className="beko-action-icon h-11 w-11"><Package size={20} /></span>
+                          <div className="nbc-investment-head">
+                            <div className="nbc-investment-brand">
+                              <BrandLogo className="h-10 w-10 object-contain" alt="NBC" />
+                            </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="m-0 truncate text-base font-extrabold">{investment.product.name}</h3>
-                                <span className="beko-product-status">
-                                  <TrendingUp size={12} />
+                                <span className="nbc-investment-status">
+                                  <TrendingUp size={12} aria-hidden="true" />
                                   Actif
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs text-[#668078]">Produit niveau {investment.product.level}</p>
+                              <p className="nbc-investment-level">Niveau {investment.product.level}{investment.assignedByAdmin ? " · Attribué par NBC" : ""}</p>
                             </div>
                           </div>
 
-                          <div className="beko-product-days">
+                          <div className="nbc-investment-progress">
                             <div>
-                              <span>Jours restants</span>
-                              <strong data-testid="text-days-remaining">{maturity.daysRemaining}</strong>
+                              <span>Durée restante</span>
+                              <strong data-testid="text-days-remaining">{maturity.daysRemaining} <small>jours</small></strong>
                             </div>
-                            <span className="beko-product-days-icon"><Clock3 size={22} /></span>
+                            <span className="nbc-investment-progress-icon"><Clock3 size={19} /></span>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-3">
-                            <div className="beko-product-stat">
-                              <span>Montant investi</span>
+                          <div className="nbc-investment-stats">
+                            <div className="nbc-investment-stat">
+                              <span>Achat</span>
                               <strong>{formatMoney(investment.product.price)} FCFA</strong>
                             </div>
-                            <div className="beko-product-stat">
-                              <span>Gain journalier</span>
+                            <div className="nbc-investment-stat nbc-investment-stat--gain">
+                              <span>Gain quotidien</span>
                               <strong>+{formatMoney(investment.product.dailyReturn)} FCFA</strong>
                             </div>
-                            <div className="beko-product-stat">
-                              <span>Gains déjà versés</span>
+                            <div className="nbc-investment-stat">
+                              <span>Total crédité</span>
                               <strong data-testid="text-cumulative-revenue">{formatMoney(creditedReturns)} FCFA</strong>
                             </div>
-                            <div className="beko-product-stat">
+                            <div className="nbc-investment-stat">
                               <span>Total prévu</span>
                               <strong>{formatMoney(investment.product.totalReturn)} FCFA</strong>
                             </div>
                           </div>
 
-                          <div className="beko-product-lock-note">
-                            <CircleDollarSign size={18} aria-hidden="true" />
-                            <span>
-                              {pendingReturns > 0
-                                ? `Le reliquat de ${formatMoney(pendingReturns)} FCFA déjà accumulé est en cours de versement.`
-                                : `Chaque gain rejoint votre solde après 24 h. Le dernier versement complète le total prévu du cycle de ${duration} jours.`}
-                            </span>
+                          <div className="nbc-investment-foot">
+                            <div className="nbc-investment-date">
+                              <CalendarDays size={15} aria-hidden="true" />
+                              <span>Acheté le <strong>{formatDate(investment.purchasedAt)}</strong></span>
+                            </div>
+                            <div className="nbc-next-payout">
+                              <span className="nbc-payout-dot" />
+                              <span>{payoutDue ? "Versement en cours" : "Prochain versement"}</span>
+                              <strong>{payoutDue ? `${formatMoney(pendingReturns)} FCFA à créditer` : formatDateTime(investment.nextPayoutAt)}</strong>
+                            </div>
+                            <div className="nbc-investment-end">
+                              <Clock3 size={14} aria-hidden="true" />
+                              <span>Fin estimée : {getCycleEndDate(investment.purchasedAt, duration)}</span>
+                            </div>
                           </div>
-
-                          <div className="beko-product-dates">
-                            <span><CalendarDays size={14} /> Acheté le {formatDate(investment.purchasedAt)}</span>
-                            <span><Clock3 size={14} /> {payoutDue ? "Gain en cours de crédit" : `Prochain gain : ${formatDateTime(investment.nextPayoutAt)}`}</span>
-                            <span><CalendarDays size={14} /> Fin du cycle : {getCycleEndDate(investment.purchasedAt, duration)}</span>
-                          </div>
-                          {investment.assignedByAdmin && (
-                            <span className="beko-product-admin-note">Produit attribué par l’administration</span>
-                          )}
                         </article>
                       );
                     })}
@@ -226,43 +227,52 @@ export default function MyProductsPage() {
                       return (
                         <article
                           key={investment.id}
-                          className="beko-panel beko-product-card is-completed"
+                          className="nbc-investment-card is-completed"
                           data-testid={`card-product-completed-${investment.id}`}
                         >
-                          <div className="beko-product-card-head">
-                            <span className="beko-action-icon h-11 w-11"><CheckCircle2 size={20} /></span>
+                          <div className="nbc-investment-head">
+                            <div className="nbc-investment-brand">
+                              <BrandLogo className="h-10 w-10 object-contain" alt="NBC" />
+                            </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <h3 className="m-0 truncate text-base font-extrabold">{investment.product.name}</h3>
-                                <span className="beko-product-status is-completed">
-                                  <CheckCircle2 size={12} />
+                                <span className="nbc-investment-status is-completed">
+                                  <CheckCircle2 size={12} aria-hidden="true" />
                                   Terminé
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs text-[#668078]">Produit niveau {investment.product.level}</p>
+                              <p className="nbc-investment-level">Niveau {investment.product.level}{investment.assignedByAdmin ? " · Attribué par NBC" : ""}</p>
                             </div>
                           </div>
-                          <div className="grid grid-cols-2 gap-3">
-                            <div className="beko-product-stat">
-                              <span>Montant investi</span>
+                          <div className="nbc-investment-stats">
+                            <div className="nbc-investment-stat">
+                              <span>Achat</span>
                               <strong>{formatMoney(investment.product.price)} FCFA</strong>
                             </div>
-                            <div className="beko-product-stat">
-                              <span>Gains versés</span>
+                            <div className="nbc-investment-stat">
+                              <span>Gain quotidien</span>
+                              <strong>+{formatMoney(investment.product.dailyReturn)} FCFA</strong>
+                            </div>
+                            <div className="nbc-investment-stat">
+                              <span>Total crédité</span>
                               <strong>{formatMoney(creditedReturns)} FCFA</strong>
                             </div>
+                            <div className="nbc-investment-stat">
+                              <span>Total prévu</span>
+                              <strong>{formatMoney(investment.product.totalReturn)} FCFA</strong>
+                            </div>
                           </div>
-                          <div className="beko-product-lock-note">
-                            <CircleDollarSign size={18} aria-hidden="true" />
-                            <span>
-                              {pendingReturns > 0
-                                ? `Le reliquat de ${formatMoney(pendingReturns)} FCFA est en cours de versement automatique.`
-                                : "Les gains journaliers ont été ajoutés au solde. Aucun versement supplémentaire n’est dû à la fin du cycle."}
-                            </span>
-                          </div>
-                          <div className="beko-product-dates">
-                            <span><CalendarDays size={14} /> Acheté le {formatDate(investment.purchasedAt)}</span>
-                            <span><CheckCircle2 size={14} /> Cycle de {duration} jours terminé</span>
+                          <div className="nbc-investment-foot">
+                            <div className="nbc-investment-date">
+                              <CalendarDays size={15} aria-hidden="true" />
+                              <span>Acheté le <strong>{formatDate(investment.purchasedAt)}</strong></span>
+                            </div>
+                            <div className="nbc-next-payout is-completed">
+                              {pendingReturns > 0 ? <CircleDollarSign size={15} aria-hidden="true" /> : <CheckCircle2 size={15} aria-hidden="true" />}
+                              <span>{pendingReturns > 0 ? "Reliquat à créditer" : `Cycle de ${duration} jours terminé`}</span>
+                              {pendingReturns > 0 && <strong>{formatMoney(pendingReturns)} FCFA</strong>}
+                            </div>
                           </div>
                         </article>
                       );
