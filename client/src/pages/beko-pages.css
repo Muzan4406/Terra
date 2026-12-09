@@ -2419,37 +2419,6 @@
 }
 .beko-page .beko-whatsapp-brand svg { width: 1.45rem; height: 1.45rem; }
 
-/* Dashboard balance: make the amount the unmistakable first read. */
-.dashboard-page .dashboard-balance-amount { display: grid; gap: .42rem; }
-.dashboard-page .dashboard-balance-grid { grid-template-columns: minmax(0, 1fr); }
-.dashboard-page .dashboard-balance-amount > span,
-.dashboard-page .dashboard-balance-amount > strong { display: block; }
-.dashboard-page .dashboard-balance-amount > span {
-  color: rgba(255, 255, 255, .78);
-  font-size: .76rem;
-  font-weight: 700;
-  letter-spacing: .035em;
-}
-.dashboard-page .dashboard-balance-amount > strong {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .22rem .55rem;
-  color: #fff;
-  font-size: clamp(2.15rem, 9vw, 3.65rem);
-  font-weight: 850;
-  letter-spacing: -.07em;
-  line-height: .98;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-.dashboard-page .dashboard-balance-amount > strong > span { overflow-wrap: anywhere; }
-.dashboard-page .dashboard-balance-amount small {
-  color: #f1d36a;
-  font-size: clamp(.82rem, 3.4vw, 1.05rem);
-  font-weight: 800;
-  letter-spacing: .025em;
-}
-
 /* Admin product catalogue: remove merchandising imagery; identify products through NBC. */
 .nbc-admin-route--products .nbc-admin-content { padding: clamp(.9rem, 3vw, 1.35rem); }
 .nbc-admin-route--products .nbc-admin-content > div.space-y-3 > .rounded-lg,

@@ -2,15 +2,16 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
 import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
+  ChartNoAxesCombined,
+  CircleArrowDown,
+  CircleArrowUp,
   ClipboardCheck,
-  Clock3,
-  Home,
+  FileCheck2,
+  House,
   Menu,
+  ReceiptText,
   ShieldCheck,
-  TrendingUp,
-  User,
+  CircleUserRound,
   UsersRound,
 } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
@@ -23,14 +24,14 @@ import {
 } from "@/components/ui/sheet";
 
 const menuItems = [
-  { path: "/", label: "Accueil", icon: Home },
-  { path: "/deposit", label: "Dépôt", icon: ArrowDownToLine },
-  { path: "/withdraw", label: "Retrait", icon: ArrowUpFromLine },
-  { path: "/invest", label: "Investir", icon: TrendingUp },
-  { path: "/withdrawal-proofs", label: "Preuves de retrait", icon: ClipboardCheck },
+  { path: "/", label: "Accueil", icon: House },
+  { path: "/deposit", label: "Dépôt", icon: CircleArrowDown },
+  { path: "/withdraw", label: "Retrait", icon: CircleArrowUp },
+  { path: "/invest", label: "Investir", icon: ChartNoAxesCombined },
+  { path: "/withdrawal-proofs", label: "Preuves de retrait", icon: FileCheck2 },
   { path: "/team", label: "Équipe", icon: UsersRound },
-  { path: "/history", label: "Historique", icon: Clock3 },
-  { path: "/account", label: "Compte", icon: User },
+  { path: "/history", label: "Historique", icon: ReceiptText },
+  { path: "/account", label: "Compte", icon: CircleUserRound },
 ];
 
 interface AppSidebarProps {

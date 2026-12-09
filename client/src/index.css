@@ -1026,6 +1026,17 @@ strong, b, label { font-weight: 750; }
 .dashboard-balance-grid span { color:#c2cad9;font-size:.74rem; }
 .dashboard-balance-grid strong { margin-top:.4rem;overflow:hidden;font-size:clamp(1rem,3vw,1.45rem);font-variant-numeric:tabular-nums;text-overflow:ellipsis;white-space:nowrap; }
 .dashboard-balance-grid small { color:#c2cad9;font-size:.65rem;font-weight:500; }
+.dashboard-balance .dashboard-balance-grid { grid-template-columns:minmax(0,1fr); }
+.dashboard-balance .dashboard-balance-grid > .dashboard-balance-amount { grid-column:1/-1;min-width:0;width:100%;padding:.8rem 0 .65rem;border-top:1px solid hsl(0 0% 100% / .17); }
+.dashboard-balance .dashboard-balance-amount > span { display:block;color:#c2cad9;font-size:.82rem;font-weight:700;letter-spacing:.02em; }
+.dashboard-balance .dashboard-balance-amount > strong {
+  display:flex;min-width:0;align-items:baseline;flex-wrap:wrap;gap:.25rem .55rem;
+  margin:.55rem 0 0;overflow:visible;color:#fff;font-size:clamp(2rem,8vw,3.35rem);
+  font-weight:850;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums lining-nums;
+  text-overflow:clip;white-space:normal;text-decoration:none;
+}
+.dashboard-balance .dashboard-balance-amount > strong > span { display:inline-block;min-width:0;overflow:visible;color:#fff;font-size:inherit;overflow-wrap:anywhere;text-overflow:clip;white-space:normal; }
+.dashboard-balance .dashboard-balance-amount > strong > small { display:inline;color:#f1d36a;font-size:clamp(.82rem,3.4vw,1.05rem);font-weight:800;letter-spacing:.025em;white-space:nowrap; }
 .dashboard-balance-link { position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4rem;color:#f6d34a;font-size:.79rem;font-weight:700;text-decoration:none; }
 .dashboard-quick-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem; }
 .dashboard-quick-action { display:flex;min-height:4.75rem;align-items:center;gap:.72rem;padding:.8rem;border:1px solid hsl(var(--border));border-radius:1rem;background:hsl(var(--card));color:hsl(var(--foreground));font-size:.88rem;font-weight:800;text-decoration:none;box-shadow:0 6px 18px hsl(222 29% 15% / .045);transition:transform 160ms ease,border-color 160ms ease,box-shadow 160ms ease; }
