@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/lib/auth";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   ArrowLeft,
+  ArrowDownToLine,
   CalendarDays,
   CheckCircle2,
   Clock3,
   CircleDollarSign,
+  Loader2,
   Package,
   TrendingUp,
 } from "lucide-react";
 import { Link } from "wouter";
 import { getProductMaturityInfo } from "@shared/product-maturity";
 import { BrandLogo } from "@/components/brand-logo";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import "./beko-pages.css";
 
 interface UserProduct {
@@ -24,6 +29,7 @@ interface UserProduct {
   pendingReturns: number;
   creditedReturns: number;
   cyclesCompleted: number;
+  duePayoutAmount: number;
   isActive: boolean;
   assignedByAdmin: boolean;
   product: {
@@ -73,7 +79,8 @@ function getCycleEndDate(purchasedAt: string, durationDays: number) {
 }
 
 export default function MyProductsPage() {
-  const { user } = useAuth();
+  const { user, refetchUser } = useAuth();
+  const { toast } = useToast();
   const [nowMs, setNowMs] = useState(() => Date.now());
   const {
     data: products,
@@ -84,6 +91,41 @@ export default function MyProductsPage() {
     queryKey: ["/api/user/products"],
     enabled: Boolean(user),
     refetchInterval: 60_000,
+  });
+
+  const collectMutation = useMutation<
+    { amount: number },
+    Error,
+    string
+  >({
+    mutationFn: async (userProductId) => {
+      const response = await apiRequest(
+        "POST",
+        `/api/user/products/${encodeURIComponent(userProductId)}/collect`,
+      );
+      return response.json();
+    },
+    onSuccess: async ({ amount }) => {
+      await Promise.all([
+        refetch(),
+        refetchUser(),
+        queryClient.invalidateQueries({ queryKey: ["/api/user/products"] }),
+      ]);
+      toast({
+        title: amount > 0 ? "Gain quotidien crédité" : "Gain déjà actualisé",
+        description: amount > 0
+          ? `${formatMoney(amount)} FCFA ont été ajoutés à votre solde disponible.`
+          : "Le versement avait déjà été pris en compte.",
+      });
+    },
+    onError: async (error) => {
+      await Promise.all([refetch(), refetchUser()]);
+      toast({
+        title: "Collecte indisponible",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
   });
 
   useEffect(() => {
@@ -138,10 +180,14 @@ export default function MyProductsPage() {
                         duration,
                         new Date(nowMs),
                       );
-                      const payoutDue =
+                      const payoutIsDue =
                         new Date(investment.nextPayoutAt).getTime() <= nowMs;
                       const creditedReturns = Number(investment.creditedReturns) || 0;
                       const pendingReturns = Number(investment.pendingReturns) || 0;
+                      const duePayoutAmount = Number(investment.duePayoutAmount) || 0;
+                      const isCollecting =
+                        collectMutation.isPending &&
+                        collectMutation.variables === investment.id;
 
                       return (
                         <article
@@ -197,10 +243,36 @@ export default function MyProductsPage() {
                               <CalendarDays size={15} aria-hidden="true" />
                               <span>Acheté le <strong>{formatDate(investment.purchasedAt)}</strong></span>
                             </div>
-                            <div className="nbc-next-payout">
+                            <div className={`nbc-next-payout ${duePayoutAmount > 0 ? "is-due" : ""}`}>
                               <span className="nbc-payout-dot" />
-                              <span>{payoutDue ? "Versement en cours" : "Prochain versement"}</span>
-                              <strong>{payoutDue ? `${formatMoney(pendingReturns)} FCFA à créditer` : formatDateTime(investment.nextPayoutAt)}</strong>
+                              <span>
+                                {duePayoutAmount > 0
+                                  ? "Gain quotidien disponible"
+                                  : payoutIsDue
+                                    ? "Vérification du versement"
+                                    : "Prochain versement"}
+                              </span>
+                              <strong>
+                                {duePayoutAmount > 0
+                                  ? `${formatMoney(duePayoutAmount)} FCFA`
+                                  : payoutIsDue
+                                    ? "Mise à jour en cours"
+                                    : formatDateTime(investment.nextPayoutAt)}
+                              </strong>
+                              {duePayoutAmount > 0 && (
+                                <Button
+                                  type="button"
+                                  className="nbc-payout-collect"
+                                  disabled={collectMutation.isPending}
+                                  onClick={() => collectMutation.mutate(investment.id)}
+                                  data-testid={`button-collect-payout-${investment.id}`}
+                                >
+                                  {isCollecting
+                                    ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                                    : <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />}
+                                  {isCollecting ? "Crédit en cours…" : "Collecter le gain quotidien"}
+                                </Button>
+                              )}
                             </div>
                             <div className="nbc-investment-end">
                               <Clock3 size={14} aria-hidden="true" />

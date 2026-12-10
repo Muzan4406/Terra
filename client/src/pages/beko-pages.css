@@ -2408,6 +2408,16 @@
 }
 .nbc-next-payout > strong { grid-column: 2; color: #283650; font-size: .72rem; font-variant-numeric: tabular-nums; }
 .nbc-payout-dot { width: .45rem; height: .45rem; border-radius: 50%; background: #c49b21; }
+.nbc-next-payout.is-due { border-color: #b8d9cc; color: #176c5d; background: #edf7f2; }
+.nbc-next-payout.is-due > strong { color: #174f43; font-size: .88rem; }
+.nbc-payout-collect {
+  display: flex; grid-column: 1 / -1; width: 100%; min-height: 2.65rem;
+  align-items: center; justify-content: center; gap: .45rem; padding: .55rem .75rem;
+  border: 0; border-radius: .72rem; color: #fff; background: #147f70;
+  font-size: .76rem; font-weight: 800; cursor: pointer;
+}
+.nbc-payout-collect:hover:not(:disabled) { background: #106b5e; }
+.nbc-payout-collect:disabled { opacity: .65; cursor: wait; }
 .nbc-next-payout.is-completed { display: flex; border-color: #dce7df; color: #43695f; background: #edf5ef; }
 .nbc-next-payout.is-completed strong { margin-left: auto; }
 .nbc-investment-card.is-completed { border-top: 3px solid #e3c456; }

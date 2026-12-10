@@ -4,6 +4,7 @@ import { VIP_PRODUCTS } from "@shared/schema";
 import {
   calculateDailyProductCredit,
   calculatePendingProductCredit,
+  getDueProductPayoutAmount,
 } from "./product-payouts";
 
 test("each default VIP pays its configured daily amount on ordinary and final cycles", () => {
@@ -86,5 +87,51 @@ test("releases pending legacy gains once without adding a new daily cycle", () =
       alreadyCredited: 35_000,
     }),
     0,
+  );
+});
+
+test("a daily gain is collectable only after its 24-hour due time", () => {
+  const nextPayoutAt = new Date("2026-12-09T10:00:00.000Z");
+  const terms = {
+    isActive: true,
+    nextPayoutAt,
+    cyclesCompleted: 0,
+    duration: 120,
+    pendingReturns: 0,
+    dailyReturn: 700,
+    totalReturn: 84_000,
+    alreadyCredited: 0,
+  };
+
+  assert.equal(
+    getDueProductPayoutAmount({
+      ...terms,
+      now: new Date("2026-12-09T09:59:59.999Z"),
+    }),
+    0,
+  );
+  assert.equal(
+    getDueProductPayoutAmount({
+      ...terms,
+      now: new Date("2026-12-09T10:00:00.000Z"),
+    }),
+    700,
+  );
+});
+
+test("manual collection uses the remaining total on the final cycle", () => {
+  assert.equal(
+    getDueProductPayoutAmount({
+      isActive: true,
+      nextPayoutAt: new Date("2026-12-09T10:00:00.000Z"),
+      now: new Date("2026-12-10T10:00:00.000Z"),
+      cyclesCompleted: 119,
+      duration: 120,
+      pendingReturns: 0,
+      dailyReturn: 700,
+      totalReturn: 84_000,
+      alreadyCredited: 83_600,
+    }),
+    400,
   );
 });

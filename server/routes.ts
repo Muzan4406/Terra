@@ -844,6 +844,49 @@ export async function registerRoutes(
     res.json(userProducts);
   }));
 
+  app.post("/api/user/products/:id/collect", requireAuth, asyncRoute(async (req, res) => {
+    const userId = req.session.userId!;
+    const userProducts = await storage.getUserProducts(userId);
+    const investment = userProducts.find((item) => item.id === req.params.id);
+
+    if (!investment) {
+      return res.status(404).json({ message: "Investissement introuvable." });
+    }
+    if (!investment.isActive) {
+      return res.status(409).json({ message: "Ce produit est terminé." });
+    }
+    if (investment.duePayoutAmount <= 0) {
+      return res.status(409).json({
+        message: "Le prochain gain quotidien n’est pas encore disponible.",
+        nextPayoutAt: investment.nextPayoutAt,
+      });
+    }
+
+    await storage.processDueProductCycle(investment.id);
+
+    const refreshedProducts = await storage.getUserProducts(userId);
+    const refreshedInvestment = refreshedProducts.find((item) => item.id === investment.id);
+    if (
+      !refreshedInvestment ||
+      refreshedInvestment.cyclesCompleted <= investment.cyclesCompleted
+    ) {
+      return res.status(409).json({
+        message: "Ce gain a déjà été traité ou n’est plus disponible.",
+      });
+    }
+
+    const amount = Math.max(
+      0,
+      refreshedInvestment.creditedReturns - investment.creditedReturns,
+    );
+    return res.json({
+      success: true,
+      amount,
+      nextPayoutAt: refreshedInvestment.nextPayoutAt,
+      cyclesCompleted: refreshedInvestment.cyclesCompleted,
+    });
+  }));
+
   app.get("/api/withdrawal-proofs", requireAuth, asyncRoute(async (req, res) => {
     const userId = req.session.userId!;
     const [approvedWithdrawals, proofs] = await Promise.all([

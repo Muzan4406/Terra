@@ -2,6 +2,46 @@ function nonNegativeInteger(value: number) {
   return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
 }
 
+export function getDueProductPayoutAmount({
+  isActive,
+  nextPayoutAt,
+  now = new Date(),
+  cyclesCompleted,
+  duration,
+  pendingReturns,
+  dailyReturn,
+  totalReturn,
+  alreadyCredited,
+}: {
+  isActive: boolean;
+  nextPayoutAt: Date | string;
+  now?: Date;
+  cyclesCompleted: number;
+  duration: number;
+  pendingReturns: number;
+  dailyReturn: number;
+  totalReturn: number;
+  alreadyCredited: number;
+}) {
+  const nextPayoutTime = new Date(nextPayoutAt).getTime();
+  if (
+    !isActive ||
+    !Number.isFinite(nextPayoutTime) ||
+    nextPayoutTime > now.getTime() ||
+    cyclesCompleted >= duration
+  ) {
+    return 0;
+  }
+
+  return calculateDailyProductCredit({
+    pendingReturns,
+    dailyReturn,
+    totalReturn,
+    alreadyCredited,
+    isFinalCycle: cyclesCompleted + 1 >= duration,
+  });
+}
+
 export function calculateDailyProductCredit({
   pendingReturns,
   dailyReturn,

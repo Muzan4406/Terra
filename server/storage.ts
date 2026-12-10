@@ -22,6 +22,7 @@ import { hasConsistentProductReturns } from "@shared/product-returns";
 import {
   calculateDailyProductCredit,
   calculatePendingProductCredit,
+  getDueProductPayoutAmount,
 } from "./product-payouts";
 import { eq, and, asc, desc, inArray, sql, gte, gt, lte, or, count, isNull, isNotNull } from "drizzle-orm";
 import bcrypt from "bcryptjs";
@@ -902,7 +903,11 @@ export class DatabaseStorage implements IStorage {
 
   async getUserProducts(
     userId: string,
-  ): Promise<(UserProduct & { product: Product; creditedReturns: number })[]> {
+  ): Promise<(UserProduct & {
+    product: Product;
+    creditedReturns: number;
+    duePayoutAmount: number;
+  })[]> {
     const [result, payoutTotals] = await Promise.all([
       db.select({
         investment: userProducts,
@@ -928,20 +933,33 @@ export class DatabaseStorage implements IStorage {
         .filter((row) => row.sourceId)
         .map((row) => [row.sourceId!, Number(row.amount || 0)]),
     );
-    
+    const now = new Date();
+
     return result.flatMap(({ investment, product }) => {
       const resolvedProduct = resolvePurchaseProduct(
         product,
         investment.productSnapshot,
         investment.productId,
       );
-      return resolvedProduct
-        ? [{
-            ...investment,
-            product: resolvedProduct,
-            creditedReturns: creditedByProduct.get(investment.id) ?? 0,
-          }]
-        : [];
+      if (!resolvedProduct) return [];
+
+      const creditedReturns = creditedByProduct.get(investment.id) ?? 0;
+      return [{
+        ...investment,
+        product: resolvedProduct,
+        creditedReturns,
+        duePayoutAmount: getDueProductPayoutAmount({
+          isActive: investment.isActive,
+          nextPayoutAt: investment.nextPayoutAt,
+          now,
+          cyclesCompleted: investment.cyclesCompleted,
+          duration: resolvedProduct.duration,
+          pendingReturns: investment.pendingReturns,
+          dailyReturn: resolvedProduct.dailyReturn,
+          totalReturn: resolvedProduct.totalReturn,
+          alreadyCredited: creditedReturns,
+        }),
+      }];
     });
   }
 
