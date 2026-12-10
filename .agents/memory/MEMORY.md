@@ -9,3 +9,4 @@
 - [AshTech webhook signatures](ashtech-webhook-signatures.md) — signatures are account-optional; unsigned callbacks must only trigger server-side transaction verification.
 - [AshTech status aliases](ashtech-status-aliases.md) — verified transaction responses may use `success` where Direct API docs list `completed`.
 - [NBC WhatsApp support](whatsapp-support.md) — configure only a WhatsApp channel, discussion group, and public support link; preserve historical support data.
+- [Verrous des gains produits](product-payout-locking.md) — with a PostgreSQL LEFT JOIN payout query, lock only the user-product row.

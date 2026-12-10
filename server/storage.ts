@@ -758,7 +758,7 @@ export class DatabaseStorage implements IStorage {
           eq(userProducts.isActive, true),
           lte(userProducts.nextPayoutAt, now),
         ))
-        .for("update");
+        .for("update", { of: userProducts });
       if (!row) return 0;
 
       const { investment } = row;
@@ -848,7 +848,7 @@ export class DatabaseStorage implements IStorage {
           eq(userProducts.userId, userId),
           gt(userProducts.pendingReturns, 0),
         ))
-        .for("update");
+        .for("update", { of: userProducts });
       if (!row) return 0;
 
       const { investment } = row;
