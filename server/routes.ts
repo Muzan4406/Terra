@@ -852,23 +852,36 @@ export async function registerRoutes(
     if (!investment) {
       return res.status(404).json({ message: "Investissement introuvable." });
     }
-    if (!investment.isActive) {
-      return res.status(409).json({ message: "Ce produit est terminé." });
-    }
-    if (investment.duePayoutAmount <= 0) {
+    if (investment.collectablePayoutAmount <= 0) {
       return res.status(409).json({
-        message: "Le prochain gain quotidien n’est pas encore disponible.",
+        message: investment.isActive
+          ? "Le prochain gain quotidien n’est pas encore disponible."
+          : "Aucun gain en attente pour ce produit.",
         nextPayoutAt: investment.nextPayoutAt,
       });
     }
 
-    await storage.processDueProductCycle(investment.id);
+    const payoutTime = new Date(investment.nextPayoutAt).getTime();
+    const dailyCycleIsDue =
+      investment.isActive &&
+      investment.cyclesCompleted < investment.product.duration &&
+      Number.isFinite(payoutTime) &&
+      payoutTime <= Date.now();
+
+    if (dailyCycleIsDue) {
+      await storage.processDueProductCycle(investment.id, userId);
+    } else if (investment.pendingReturns > 0) {
+      await storage.processPendingProductReturns(investment.id, userId);
+    }
 
     const refreshedProducts = await storage.getUserProducts(userId);
     const refreshedInvestment = refreshedProducts.find((item) => item.id === investment.id);
     if (
       !refreshedInvestment ||
-      refreshedInvestment.cyclesCompleted <= investment.cyclesCompleted
+      (
+        refreshedInvestment.cyclesCompleted <= investment.cyclesCompleted &&
+        refreshedInvestment.creditedReturns <= investment.creditedReturns
+      )
     ) {
       return res.status(409).json({
         message: "Ce gain a déjà été traité ou n’est plus disponible.",
@@ -2855,26 +2868,6 @@ export async function registerRoutes(
     const usages = await storage.getBonusCodeUsages(req.params.id);
     res.json(usages);
   });
-
-  setInterval(async () => {
-    try {
-      const pendingProducts = await storage.getProductsWithPendingReturns();
-      for (const product of pendingProducts) {
-        await storage.processPendingProductReturns(product.id);
-      }
-
-      const activeProducts = await storage.getActiveUserProducts();
-      const now = new Date();
-
-      for (const up of activeProducts) {
-        if (new Date(up.nextPayoutAt) <= now && up.cyclesCompleted < up.product.duration) {
-          await storage.processDueProductCycle(up.id);
-        }
-      }
-    } catch (error) {
-      console.error("Product payout processing error:", error);
-    }
-  }, 60000);
 
   startAshtechReconciliationWorker(httpServer);
 

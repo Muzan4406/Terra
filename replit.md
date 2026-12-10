@@ -27,6 +27,7 @@ Terra is an investment platform for 4 French-speaking African countries: Burkina
 - **Withdrawal Hours**: 10h-17h
 - **Withdrawal Requirements**: User must have made a deposit AND purchased a VIP product
 - **Unified balance**: Deposits, bonuses, commissions, and investment gains share one available balance; purchases and withdrawals use that same balance.
+- **Product earnings**: Never credit product gains automatically. The user manually collects each daily gain after its 24-hour due time; outstanding legacy gains are also collected manually.
 - **Effective date**: Updated bonus, commission, minimum-withdrawal, and fee settings apply to future operations; existing balances, commissions, and withdrawal requests are not recalculated.
 - **Fixed products**: Repeat purchases are unlimited.
 - **Wellness products**: A user may buy another Wellness product only after the active one has completed.
@@ -83,6 +84,7 @@ Terra is an investment platform for 4 French-speaking African countries: Burkina
 ### User
 - GET /api/products - Get VIP products with ownership status
 - POST /api/products/purchase - Buy a VIP product
+- POST /api/user/products/:id/collect - Manually collect a due product gain
 - GET /api/wallets - Get user wallets
 - POST /api/wallets - Create wallet
 - DELETE /api/wallets/:id - Delete wallet
@@ -114,12 +116,7 @@ Terra is an investment platform for 4 French-speaking African countries: Burkina
 - **Burkina Faso**: Orange Money, Moov Money
 
 ## Daily Payouts
-The system runs a background job every 60 seconds that:
-1. Checks all active user products
-2. If 24 hours have passed since last payout
-3. Credits daily return to user balance
-4. Increments cycle count (max 100 days)
-5. Records earning in transaction history
+Product gains are never credited by a background job. A user manually collects each gain after its 24-hour cycle is due. The server checks ownership, due time, saved purchase terms, and remaining total before updating the unified balance and earnings history. Outstanding legacy gains are also manual; each due cycle can be collected only once.
 
 ## Development Commands
 - `npm run dev` - Start development server

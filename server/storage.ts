@@ -22,7 +22,7 @@ import { hasConsistentProductReturns } from "@shared/product-returns";
 import {
   calculateDailyProductCredit,
   calculatePendingProductCredit,
-  getDueProductPayoutAmount,
+  getCollectableProductPayoutAmount,
 } from "./product-payouts";
 import { eq, and, asc, desc, inArray, sql, gte, gt, lte, or, count, isNull, isNotNull } from "drizzle-orm";
 import bcrypt from "bcryptjs";
@@ -166,13 +166,13 @@ export interface IStorage {
     productId: string,
     referralPercentages: [number, number, number],
   ): Promise<ProductPurchaseResult>;
-  processDueProductCycle(userProductId: string): Promise<number>;
+  processDueProductCycle(userProductId: string, userId: string): Promise<number>;
   
   getUserProducts(
     userId: string,
   ): Promise<(UserProduct & { product: Product; creditedReturns: number })[]>;
   getProductsWithPendingReturns(): Promise<{ id: string }[]>;
-  processPendingProductReturns(userProductId: string): Promise<number>;
+  processPendingProductReturns(userProductId: string, userId: string): Promise<number>;
   getUserTotalInvestment(userId: string): Promise<number>;
   createUserProduct(
     data: Omit<UserProduct, "id" | "pendingReturns"> & { pendingReturns?: number },
@@ -743,7 +743,7 @@ export class DatabaseStorage implements IStorage {
     });
   }
 
-  async processDueProductCycle(userProductId: string): Promise<number> {
+  async processDueProductCycle(userProductId: string, userId: string): Promise<number> {
     return db.transaction(async (tx) => {
       const now = new Date();
       const [row] = await tx.select({
@@ -754,6 +754,7 @@ export class DatabaseStorage implements IStorage {
         .leftJoin(products, eq(userProducts.productId, products.id))
         .where(and(
           eq(userProducts.id, userProductId),
+          eq(userProducts.userId, userId),
           eq(userProducts.isActive, true),
           lte(userProducts.nextPayoutAt, now),
         ))
@@ -834,7 +835,7 @@ export class DatabaseStorage implements IStorage {
       .limit(500);
   }
 
-  async processPendingProductReturns(userProductId: string): Promise<number> {
+  async processPendingProductReturns(userProductId: string, userId: string): Promise<number> {
     return db.transaction(async (tx) => {
       const [row] = await tx.select({
         investment: userProducts,
@@ -844,6 +845,7 @@ export class DatabaseStorage implements IStorage {
         .leftJoin(products, eq(userProducts.productId, products.id))
         .where(and(
           eq(userProducts.id, userProductId),
+          eq(userProducts.userId, userId),
           gt(userProducts.pendingReturns, 0),
         ))
         .for("update");
@@ -906,7 +908,7 @@ export class DatabaseStorage implements IStorage {
   ): Promise<(UserProduct & {
     product: Product;
     creditedReturns: number;
-    duePayoutAmount: number;
+    collectablePayoutAmount: number;
   })[]> {
     const [result, payoutTotals] = await Promise.all([
       db.select({
@@ -948,7 +950,7 @@ export class DatabaseStorage implements IStorage {
         ...investment,
         product: resolvedProduct,
         creditedReturns,
-        duePayoutAmount: getDueProductPayoutAmount({
+        collectablePayoutAmount: getCollectableProductPayoutAmount({
           isActive: investment.isActive,
           nextPayoutAt: investment.nextPayoutAt,
           now,

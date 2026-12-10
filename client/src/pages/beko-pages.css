@@ -2418,8 +2418,9 @@
 }
 .nbc-payout-collect:hover:not(:disabled) { background: #106b5e; }
 .nbc-payout-collect:disabled { opacity: .65; cursor: wait; }
-.nbc-next-payout.is-completed { display: flex; border-color: #dce7df; color: #43695f; background: #edf5ef; }
-.nbc-next-payout.is-completed strong { margin-left: auto; }
+.nbc-next-payout.is-completed { display: grid; grid-template-columns: auto 1fr; border-color: #dce7df; color: #43695f; background: #edf5ef; }
+.nbc-next-payout.is-completed strong { grid-column: 2; margin-left: 0; }
+.nbc-next-payout.is-completed.is-due { border-color: #b8d9cc; color: #176c5d; background: #edf7f2; }
 .nbc-investment-card.is-completed { border-top: 3px solid #e3c456; }
 
 /* The official WhatsApp brand mark appears for every configured/unavailable destination. */

@@ -29,7 +29,7 @@ interface UserProduct {
   pendingReturns: number;
   creditedReturns: number;
   cyclesCompleted: number;
-  duePayoutAmount: number;
+  collectablePayoutAmount: number;
   isActive: boolean;
   assignedByAdmin: boolean;
   product: {
@@ -112,7 +112,7 @@ export default function MyProductsPage() {
         queryClient.invalidateQueries({ queryKey: ["/api/user/products"] }),
       ]);
       toast({
-        title: amount > 0 ? "Gain quotidien crédité" : "Gain déjà actualisé",
+        title: amount > 0 ? "Gain crédité" : "Gain déjà actualisé",
         description: amount > 0
           ? `${formatMoney(amount)} FCFA ont été ajoutés à votre solde disponible.`
           : "Le versement avait déjà été pris en compte.",
@@ -183,8 +183,8 @@ export default function MyProductsPage() {
                       const payoutIsDue =
                         new Date(investment.nextPayoutAt).getTime() <= nowMs;
                       const creditedReturns = Number(investment.creditedReturns) || 0;
-                      const pendingReturns = Number(investment.pendingReturns) || 0;
-                      const duePayoutAmount = Number(investment.duePayoutAmount) || 0;
+                      const collectableAmount =
+                        Number(investment.collectablePayoutAmount) || 0;
                       const isCollecting =
                         collectMutation.isPending &&
                         collectMutation.variables === investment.id;
@@ -243,23 +243,23 @@ export default function MyProductsPage() {
                               <CalendarDays size={15} aria-hidden="true" />
                               <span>Acheté le <strong>{formatDate(investment.purchasedAt)}</strong></span>
                             </div>
-                            <div className={`nbc-next-payout ${duePayoutAmount > 0 ? "is-due" : ""}`}>
+                            <div className={`nbc-next-payout ${collectableAmount > 0 ? "is-due" : ""}`}>
                               <span className="nbc-payout-dot" />
                               <span>
-                                {duePayoutAmount > 0
-                                  ? "Gain quotidien disponible"
+                                {collectableAmount > 0
+                                  ? payoutIsDue ? "Gain quotidien à collecter" : "Reliquat à collecter"
                                   : payoutIsDue
-                                    ? "Vérification du versement"
+                                    ? "Gain dû, actualisation nécessaire"
                                     : "Prochain versement"}
                               </span>
                               <strong>
-                                {duePayoutAmount > 0
-                                  ? `${formatMoney(duePayoutAmount)} FCFA`
+                                {collectableAmount > 0
+                                  ? `${formatMoney(collectableAmount)} FCFA`
                                   : payoutIsDue
-                                    ? "Mise à jour en cours"
+                                    ? "Réessayez dans un instant"
                                     : formatDateTime(investment.nextPayoutAt)}
                               </strong>
-                              {duePayoutAmount > 0 && (
+                              {collectableAmount > 0 && (
                                 <Button
                                   type="button"
                                   className="nbc-payout-collect"
@@ -270,7 +270,11 @@ export default function MyProductsPage() {
                                   {isCollecting
                                     ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                                     : <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />}
-                                  {isCollecting ? "Crédit en cours…" : "Collecter le gain quotidien"}
+                                  {isCollecting
+                                    ? "Crédit en cours…"
+                                    : payoutIsDue
+                                      ? "Collecter le gain quotidien"
+                                      : "Collecter les gains en attente"}
                                 </Button>
                               )}
                             </div>
@@ -295,6 +299,11 @@ export default function MyProductsPage() {
                       const duration = Math.max(1, Number(investment.product.duration) || 1);
                       const creditedReturns = Number(investment.creditedReturns) || 0;
                       const pendingReturns = Number(investment.pendingReturns) || 0;
+                      const collectableAmount =
+                        Number(investment.collectablePayoutAmount) || 0;
+                      const isCollecting =
+                        collectMutation.isPending &&
+                        collectMutation.variables === investment.id;
 
                       return (
                         <article
@@ -340,10 +349,24 @@ export default function MyProductsPage() {
                               <CalendarDays size={15} aria-hidden="true" />
                               <span>Acheté le <strong>{formatDate(investment.purchasedAt)}</strong></span>
                             </div>
-                            <div className="nbc-next-payout is-completed">
+                            <div className={`nbc-next-payout is-completed ${collectableAmount > 0 ? "is-due" : ""}`}>
                               {pendingReturns > 0 ? <CircleDollarSign size={15} aria-hidden="true" /> : <CheckCircle2 size={15} aria-hidden="true" />}
-                              <span>{pendingReturns > 0 ? "Reliquat à créditer" : `Cycle de ${duration} jours terminé`}</span>
-                              {pendingReturns > 0 && <strong>{formatMoney(pendingReturns)} FCFA</strong>}
+                              <span>{collectableAmount > 0 ? "Reliquat à collecter" : `Cycle de ${duration} jours terminé`}</span>
+                              {collectableAmount > 0 && <strong>{formatMoney(collectableAmount)} FCFA</strong>}
+                              {collectableAmount > 0 && (
+                                <Button
+                                  type="button"
+                                  className="nbc-payout-collect"
+                                  disabled={collectMutation.isPending}
+                                  onClick={() => collectMutation.mutate(investment.id)}
+                                  data-testid={`button-collect-payout-${investment.id}`}
+                                >
+                                  {isCollecting
+                                    ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                                    : <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />}
+                                  {isCollecting ? "Crédit en cours…" : "Collecter les gains en attente"}
+                                </Button>
+                              )}
                             </div>
                           </div>
                         </article>

@@ -1,5 +1,5 @@
 - [NBC identity and navigation](site-identity-removal.md) — keep NBC branding, title-only page headers, signed-in navigation, and evidence uploads.
-- [Unified account balance](separated-account-balances.md) — deposits, earnings, bonuses, purchases, and withdrawals all use one spendable balance.
+- [Unified balance and manual gains](separated-account-balances.md) — product earnings enter the shared balance only after the user manually collects them following 24 hours.
 - [Conditions des achats existants](purchased-product-terms.md) — modifier ou retirer un produit du catalogue ne doit pas changer les achats déjà souscrits.
 - [Accès par plan fixe](fixed-plan-access.md) — chaque utilisateur doit avoir au moins un plan fixe actif pour accéder aux produits Bien-être et aux Activités.
 - [Support message ordering](support-message-ordering.md) — use per-call timestamps so same-transaction acknowledgements sort after user messages.

@@ -2,7 +2,7 @@ function nonNegativeInteger(value: number) {
   return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
 }
 
-export function getDueProductPayoutAmount({
+export function getCollectableProductPayoutAmount({
   isActive,
   nextPayoutAt,
   now = new Date(),
@@ -24,21 +24,26 @@ export function getDueProductPayoutAmount({
   alreadyCredited: number;
 }) {
   const nextPayoutTime = new Date(nextPayoutAt).getTime();
-  if (
-    !isActive ||
-    !Number.isFinite(nextPayoutTime) ||
-    nextPayoutTime > now.getTime() ||
-    cyclesCompleted >= duration
-  ) {
-    return 0;
+  const dailyCycleIsDue =
+    isActive &&
+    cyclesCompleted < duration &&
+    Number.isFinite(nextPayoutTime) &&
+    nextPayoutTime <= now.getTime();
+
+  if (dailyCycleIsDue) {
+    return calculateDailyProductCredit({
+      pendingReturns,
+      dailyReturn,
+      totalReturn,
+      alreadyCredited,
+      isFinalCycle: cyclesCompleted + 1 >= duration,
+    });
   }
 
-  return calculateDailyProductCredit({
+  return calculatePendingProductCredit({
     pendingReturns,
-    dailyReturn,
     totalReturn,
     alreadyCredited,
-    isFinalCycle: cyclesCompleted + 1 >= duration,
   });
 }
 
